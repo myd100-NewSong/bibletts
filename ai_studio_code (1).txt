@@ -1,0 +1,64 @@
+name: Generate Bible Audio (Supertonic)
+
+on:
+  workflow_dispatch:
+    inputs:
+      start_day:
+        description: "시작 일차 (1~104)"
+        required: true
+        default: "1"
+      end_day:
+        description: "끝 일차 (1~104, 1주=4일)"
+        required: true
+        default: "4"
+      voice:
+        description: "목소리"
+        required: true
+        default: "M2"
+        type: choice
+        options: ["M2", "M4", "F5", "F1", "M1", "M3", "M5", "F2", "F3", "F4"]
+      speed:
+        description: "말 속도 (예: 1.00)"
+        required: false
+        default: "1.00"
+      steps:
+        description: "음질 정밀도 (기본 6)"
+        required: false
+        default: "6"
+
+jobs:
+  build-audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Generate MP3 & ZIP
+        run: |
+          python scripts/generate_audio.py \
+            --bible bible.json \
+            --schedule schedule_2027.json \
+            --start-day "${{ inputs.start_day }}" \
+            --end-day "${{ inputs.end_day }}" \
+            --voice "${{ inputs.voice }}" \
+            --speed "${{ inputs.speed }}" \
+            --steps "${{ inputs.steps }}" \
+            --out-dir dist_audio
+
+      - name: Upload ZIP Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bible-audio-day${{ inputs.start_day }}-${{ inputs.end_day }}
+          path: dist_audio/*.zip
+          retention-days: 14
