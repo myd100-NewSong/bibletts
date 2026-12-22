@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Make Audio Bible — 성경 음원 자동 생성기</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; background: #f6f7f9; margin: 0; padding: 24px; color: #222; }
+    .card { max-width: 640px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    h1 { margin: 0 0 6px; font-size: 22px; }
+    .sub { color: #666; font-size: 14px; margin-bottom: 20px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+    label { font-size: 14px; font-weight: 600; display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 120px; }
+    input, select { padding: 9px 10px; border: 1px solid #d0d5dd; border-radius: 8px; font-size: 14px; }
+    button { padding: 10px 16px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; background: #2563eb; color: #fff; }
+    button.secondary { background: #e5e7eb; color: #222; }
+    button:hover { opacity: 0.92; }
+    .status-box { margin-top: 16px; padding: 14px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 14px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎙️ Make Audio Bible</h1>
+    <div class="sub">Supertonic TTS · GitHub Actions 백그라운드 음원 생성기 (1년 2회독 · 104일 기준)</div>
+
+    <div class="row">
+      <label style="flex:3;">GitHub PAT (브라우저에만 저장 · Actions Read/Write 권한)
+        <input id="gh-pat" type="password" placeholder="github_pat_..." />
+      </label>
+      <button class="secondary" style="margin-top:18px;" onclick="savePat()">토큰 저장</button>
+    </div>
+
+    <div class="row">
+      <label>주차 선택 (1주 = 4일)
+        <select id="tts-week" onchange="applyWeekPreset()"></select>
+      </label>
+      <label>목소리
+        <select id="tts-voice">
+          <option value="M2">남성 M2 (기본)</option>
+          <option value="M4">남성 M4</option>
+          <option value="F5">여성 F5 (기본)</option>
+          <option value="F1">여성 F1</option>
+          <option value="M1">남성 M1</option>
+          <option value="M3">남성 M3</option>
+          <option value="M5">남성 M5</option>
+          <option value="F2">여성 F2</option>
+          <option value="F3">여성 F3</option>
+          <option value="F4">여성 F4</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="row">
+      <label>시작 일차 (1~104)
+        <input id="tts-start" type="number" min="1" max="104" value="1" />
+      </label>
+      <label>끝 일차 (1~104)
+        <input id="tts-end" type="number" min="1" max="104" value="4" />
+      </label>
+      <label>말 속도
+        <input id="tts-speed" type="number" step="0.02" min="0.75" max="1.25" value="1.00" />
+      </label>
+    </div>
+
+    <div class="row">
+      <button style="width:100%;" onclick="triggerTtsWorkflow()">🚀 백그라운드 음원 생성 시작</button>
+    </div>
+
+    <div id="tts-status" class="status-box">대기 중 — 주차를 선택하고 생성 시작을 누르세요.</div>
+  </div>
+
+  <script>
+    const GH_OWNER = "myd100-newsong";
+    const GH_REPO = "make-audio-bible"; // 실제 만든 저장소 이름과 일치시키세요
+    const WORKFLOW_FILE = "tts-generate.yml";
+
+    (function init() {
+      const pat = localStorage.getItem("gh_make_audio_bible_pat");
+      if (pat) document.getElementById("gh-pat").value = pat;
+
+      const weekSel = document.getElementById("tts-week");
+      for (let w = 1; w <= 26; w++) {
+        const s = (w - 1) * 4 + 1;
+        const e = w * 4;
+        const opt = document.createElement("option");
+        opt.value = `${s}-${e}`;
+        opt.textContent = `${w}주차 (day${s} ~ day${e})`;
+        weekSel.appendChild(opt);
+      }
+    })();
+
+    function savePat() {
+      localStorage.setItem("gh_make_audio_bible_pat", document.getElementById("gh-pat").value.trim());
+      alert("브라우저(localStorage)에 안전하게 저장되었습니다.");
+    }
+
+    function applyWeekPreset() {
+      const [s, e] = document.getElementById("tts-week").value.split("-");
+      document.getElementById("tts-start").value = s;
+      document.getElementById("tts-end").value = e;
+    }
+
+    async function triggerTtsWorkflow() {
+      const pat = document.getElementById("gh-pat").value.trim();
+      if (!pat) return alert("GitHub PAT 토큰을 먼저 입력해 주세요.");
+
+      const start_day = document.getElementById("tts-start").value;
+      const end_day = document.getElementById("tts-end").value;
+      const voice = document.getElementById("tts-voice").value;
+      const speed = document.getElementById("tts-speed").value;
+      const statusEl = document.getElementById("tts-status");
+
+      statusEl.textContent = "⏳ GitHub Actions 작업 요청 중...";
+      const res = await fetch(
+        `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${WORKFLOW_FILE}/dispatches`,
+        {
+          method: "POST",
+          headers: { Authorization: `Bearer ${pat}`, Accept: "application/vnd.github+json" },
+          body: JSON.stringify({ ref: "main", inputs: { start_day, end_day, voice, speed } })
+        }
+      );
+      if (!res.ok) {
+        statusEl.textContent = `❌ 요청 실패 (${res.status}) — 저장소명(${GH_REPO}) 또는 토큰 권한(Actions: Read & Write)을 확인하세요.`;
+        return;
+      }
+      statusEl.textContent = "✅ 백그라운드 생성 시작됨! 이제 맥북을 덮거나 창을 닫으셔도 됩니다. 상태 확인 중...";
+      setTimeout(() => pollLatestRun(pat), 4000);
+    }
+
+    async function pollLatestRun(pat) {
+      const statusEl = document.getElementById("tts-status");
+      const res = await fetch(
+        `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${WORKFLOW_FILE}/runs?per_page=1`,
+        { headers: { Authorization: `Bearer ${pat}`, Accept: "application/vnd.github+json" } }
+      );
+      const data = await res.json();
+      const run = data.workflow_runs?.[0];
+      if (!run) return;
+
+      if (run.status !== "completed") {
+        statusEl.innerHTML = `🔄 생성 진행 중 (${run.status})... <a href="${run.html_url}" target="_blank">실시간 로그 보기</a>`;
+        setTimeout(() => pollLatestRun(pat), 10000);
+      } else if (run.conclusion === "success") {
+        statusEl.innerHTML = `🎉 <b>생성 완료!</b> 👉 <a href="${run.html_url}" target="_blank"><b>여기를 눌러 페이지 하단 Artifacts에서 ZIP 다운로드</b></a>`;
+      } else {
+        statusEl.innerHTML = `❌ 실패 (${run.conclusion}) — <a href="${run.html_url}" target="_blank">오류 로그 확인</a>`;
+      }
+    }
+  </script>
+</body>
+</html>
