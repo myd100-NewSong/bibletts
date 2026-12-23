@@ -1,2706 +1,2186 @@
 [
   {
     "date": "2027-01-01",
-    "weekday": "금",
     "day": 1,
     "round": 1,
-    "roundDay": 1,
-    "displayDay": "1독 1일차",
-    "audioFile": "day1",
-    "step": "Step 1 (상)",
-    "part": "Part I. 초대 그리스도인이 현대 그리스도인에게",
-    "title": "베드로전서 1-5장, 마가복음 1-7장",
-    "chapters": 12
+    "audio": "day1.mp3",
+    "title": "베드로전서 1-5장, 마가복음 1-3장"
+  },
+  {
+    "date": "2027-01-02",
+    "day": 2,
+    "round": 1,
+    "audio": "day2.mp3",
+    "title": "마가복음 4-11장"
   },
   {
     "date": "2027-01-04",
-    "weekday": "월",
-    "day": 2,
+    "day": 3,
     "round": 1,
-    "roundDay": 2,
-    "displayDay": "1독 2일차",
-    "audioFile": "day2",
-    "step": "Step 1 (하)",
-    "part": "Part I. 초대 그리스도인이 현대 그리스도인에게",
-    "title": "마가복음 8-16장, 베드로후서 1-3장",
-    "chapters": 12
+    "audio": "day3.mp3",
+    "title": "마가복음 12-16장, 베드로후서 1-3장"
   },
   {
     "date": "2027-01-05",
-    "weekday": "화",
-    "day": 3,
+    "day": 4,
     "round": 1,
-    "roundDay": 3,
-    "displayDay": "1독 3일차",
-    "audioFile": "day3",
-    "step": "Step 2 (상)",
-    "part": "Part I. 초대 그리스도인이 현대 그리스도인에게",
-    "title": "빌립보서 1-4장, 데살로니가전서 1-5장, 데살로니가후서 1-2장",
-    "chapters": 11
+    "audio": "day4.mp3",
+    "title": "빌립보서 1-4장, 데살로니가전서 1-4장"
+  },
+  {
+    "date": "2027-01-06",
+    "day": 5,
+    "round": 1,
+    "audio": "day5.mp3",
+    "title": "데살로니가전서 5장, 데살로니가후서 1-3장, 디모데전서 1-3장"
   },
   {
     "date": "2027-01-07",
-    "weekday": "목",
-    "day": 4,
+    "day": 6,
     "round": 1,
-    "roundDay": 4,
-    "displayDay": "1독 4일차",
-    "audioFile": "day4",
-    "step": "Step 2 (하)",
-    "part": "Part I. 초대 그리스도인이 현대 그리스도인에게",
-    "title": "데살로니가후서 3장, 디모데전서 1-6장, 디모데후서 1-4장",
-    "chapters": 11
+    "audio": "day6.mp3",
+    "title": "디모데전서 4-6장, 디모데후서 1-4장"
   },
   {
     "date": "2027-01-08",
-    "weekday": "금",
-    "day": 5,
+    "day": 7,
     "round": 1,
-    "roundDay": 5,
-    "displayDay": "1독 5일차",
-    "audioFile": "day5",
-    "step": "Step 3 (상)",
-    "part": "Part II. 인생 최대의 질문들",
-    "title": "전도서 1-11장",
-    "chapters": 11
+    "audio": "day7.mp3",
+    "title": "전도서 1-8장"
+  },
+  {
+    "date": "2027-01-09",
+    "day": 8,
+    "round": 1,
+    "audio": "day8.mp3",
+    "title": "전도서 9-12장, 시편 37-39편"
   },
   {
     "date": "2027-01-11",
-    "weekday": "월",
-    "day": 6,
+    "day": 9,
     "round": 1,
-    "roundDay": 6,
-    "displayDay": "1독 6일차",
-    "audioFile": "day6",
-    "step": "Step 3 (하)",
-    "part": "Part II. 인생 최대의 질문들",
-    "title": "전도서 12장, 시편 37-39장, 시편 41장, 욥기 1-3장, 시편 49장, 시편 73장, 시편 88장",
-    "chapters": 11
+    "audio": "day9.mp3",
+    "title": "시편 41편, 욥기 1-3장, 시편 49편, 시편 73편, 시편 88편"
   },
   {
     "date": "2027-01-12",
-    "weekday": "화",
-    "day": 7,
+    "day": 10,
     "round": 1,
-    "roundDay": 7,
-    "displayDay": "1독 7일차",
-    "audioFile": "day7",
-    "step": "Step 4 (상)",
-    "part": "Part II. 인생 최대의 질문들",
-    "title": "욥기 4-14장",
-    "chapters": 11
+    "audio": "day10.mp3",
+    "title": "욥기 4-11장"
+  },
+  {
+    "date": "2027-01-13",
+    "day": 11,
+    "round": 1,
+    "audio": "day11.mp3",
+    "title": "욥기 12-19장"
   },
   {
     "date": "2027-01-14",
-    "weekday": "목",
-    "day": 8,
+    "day": 12,
     "round": 1,
-    "roundDay": 8,
-    "displayDay": "1독 8일차",
-    "audioFile": "day8",
-    "step": "Step 4 (하)",
-    "part": "Part II. 인생 최대의 질문들",
-    "title": "욥기 15-26장",
-    "chapters": 12
+    "audio": "day12.mp3",
+    "title": "욥기 20-26장"
   },
   {
     "date": "2027-01-15",
-    "weekday": "금",
-    "day": 9,
+    "day": 13,
     "round": 1,
-    "roundDay": 9,
-    "displayDay": "1독 9일차",
-    "audioFile": "day9",
-    "step": "Step 5 (상)",
-    "part": "Part II. 인생 최대의 질문들",
-    "title": "에베소서 1-6장, 욥기 27-31장",
-    "chapters": 11
+    "audio": "day13.mp3",
+    "title": "에베소서 1-6장, 욥기 27-28장"
+  },
+  {
+    "date": "2027-01-16",
+    "day": 14,
+    "round": 1,
+    "audio": "day14.mp3",
+    "title": "욥기 29-35장"
   },
   {
     "date": "2027-01-18",
-    "weekday": "월",
-    "day": 10,
+    "day": 15,
     "round": 1,
-    "roundDay": 10,
-    "displayDay": "1독 10일차",
-    "audioFile": "day10",
-    "step": "Step 5 (하)",
-    "part": "Part II. 인생 최대의 질문들",
-    "title": "욥기 32-42장",
-    "chapters": 11
+    "audio": "day15.mp3",
+    "title": "욥기 36-42장"
   },
   {
     "date": "2027-01-19",
-    "weekday": "화",
-    "day": 11,
+    "day": 16,
     "round": 1,
-    "roundDay": 11,
-    "displayDay": "1독 11일차",
-    "audioFile": "day11",
-    "step": "Step 6 (상)",
-    "part": "Part II. 인생 최대의 질문들",
-    "title": "창세기 1-2장, 시편 1장, 시편 8장, 시편 19장, 시편 104장, 시편 148장, 창세기 3장, 시편 14장, 창세기 4장",
-    "chapters": 10
+    "audio": "day16.mp3",
+    "title": "창세기 1-2장, 시편 1편, 시편 8편, 시편 19편, 시편 104편, 시편 148편"
+  },
+  {
+    "date": "2027-01-20",
+    "day": 17,
+    "round": 1,
+    "audio": "day17.mp3",
+    "title": "창세기 3장, 시편 14편, 창세기 4-5장, 시편 10편, 창세기 6-7장"
   },
   {
     "date": "2027-01-21",
-    "weekday": "목",
-    "day": 12,
+    "day": 18,
     "round": 1,
-    "roundDay": 12,
-    "displayDay": "1독 12일차",
-    "audioFile": "day12",
-    "step": "Step 6 (하)",
-    "part": "Part II. 인생 최대의 질문들",
-    "title": "창세기 5장, 시편 10장, 창세기 6-7장, 시편 29장, 창세기 8-9장, 시편 9장, 시편 32-33장, 시편 65장",
-    "chapters": 11
+    "audio": "day18.mp3",
+    "title": "시편 29편, 창세기 8-9장, 시편 9편, 시편 32-33편, 시편 65편"
   },
   {
     "date": "2027-01-22",
-    "weekday": "금",
-    "day": 13,
+    "day": 19,
     "round": 1,
-    "roundDay": 13,
-    "displayDay": "1독 13일차",
-    "audioFile": "day13",
-    "step": "Step 7 (상)",
-    "part": "Part II. 인생 최대의 질문들",
-    "title": "요한복음 1-11장",
-    "chapters": 11
+    "audio": "day19.mp3",
+    "title": "요한복음 1-8장"
+  },
+  {
+    "date": "2027-01-23",
+    "day": 20,
+    "round": 1,
+    "audio": "day20.mp3",
+    "title": "요한복음 9-16장"
   },
   {
     "date": "2027-01-25",
-    "weekday": "월",
-    "day": 14,
+    "day": 21,
     "round": 1,
-    "roundDay": 14,
-    "displayDay": "1독 14일차",
-    "audioFile": "day14",
-    "step": "Step 7 (하)",
-    "part": "Part II. 인생 최대의 질문들",
-    "title": "요한복음 12-21장, 시편 22장, 시편 69장",
-    "chapters": 12
+    "audio": "day21.mp3",
+    "title": "요한복음 17-21장, 시편 22편, 시편 69편"
   },
   {
     "date": "2027-01-26",
-    "weekday": "화",
-    "day": 15,
+    "day": 22,
     "round": 1,
-    "roundDay": 15,
-    "displayDay": "1독 15일차",
-    "audioFile": "day15",
-    "step": "Step 8 (상)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "시편 2장, 창세기 10-19장",
-    "chapters": 11
+    "audio": "day22.mp3",
+    "title": "시편 2편, 창세기 10-16장"
+  },
+  {
+    "date": "2027-01-27",
+    "day": 23,
+    "round": 1,
+    "audio": "day23.mp3",
+    "title": "창세기 17-20장, 로마서 1-4장"
   },
   {
     "date": "2027-01-28",
-    "weekday": "목",
-    "day": 16,
+    "day": 24,
     "round": 1,
-    "roundDay": 16,
-    "displayDay": "1독 16일차",
-    "audioFile": "day16",
-    "step": "Step 8 (하)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "창세기 20장, 로마서 1-11장",
-    "chapters": 12
+    "audio": "day24.mp3",
+    "title": "로마서 5-11장"
   },
   {
     "date": "2027-01-29",
-    "weekday": "금",
-    "day": 17,
+    "day": 25,
     "round": 1,
-    "roundDay": 17,
-    "displayDay": "1독 17일차",
-    "audioFile": "day17",
-    "step": "Step 9 (상)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "갈라디아서 1-6장, 창세기 21-25장",
-    "chapters": 11
+    "audio": "day25.mp3",
+    "title": "갈라디아서 1-6장, 창세기 21-22장"
+  },
+  {
+    "date": "2027-01-30",
+    "day": 26,
+    "round": 1,
+    "audio": "day26.mp3",
+    "title": "창세기 23-27장, 로마서 12-13장"
   },
   {
     "date": "2027-02-01",
-    "weekday": "월",
-    "day": 18,
+    "day": 27,
     "round": 1,
-    "roundDay": 18,
-    "displayDay": "1독 18일차",
-    "audioFile": "day18",
-    "step": "Step 9 (하)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "창세기 26-27장, 로마서 12-16장, 시편 15장, 시편 131장, 시편 67장, 시편 86장",
-    "chapters": 11
+    "audio": "day27.mp3",
+    "title": "로마서 14-16장, 시편 15편, 시편 131편, 시편 67편, 시편 86편"
   },
   {
     "date": "2027-02-02",
-    "weekday": "화",
-    "day": 19,
+    "day": 28,
     "round": 1,
-    "roundDay": 19,
-    "displayDay": "1독 19일차",
-    "audioFile": "day19",
-    "step": "Step 10 (상)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "창세기 28-38장",
-    "chapters": 11
+    "audio": "day28.mp3",
+    "title": "창세기 28-35장"
+  },
+  {
+    "date": "2027-02-03",
+    "day": 29,
+    "round": 1,
+    "audio": "day29.mp3",
+    "title": "창세기 36-43장"
   },
   {
     "date": "2027-02-04",
-    "weekday": "목",
-    "day": 20,
+    "day": 30,
     "round": 1,
-    "roundDay": 20,
-    "displayDay": "1독 20일차",
-    "audioFile": "day20",
-    "step": "Step 10 (하)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "창세기 39-50장",
-    "chapters": 12
+    "audio": "day30.mp3",
+    "title": "창세기 44-50장"
   },
   {
     "date": "2027-02-05",
-    "weekday": "금",
-    "day": 21,
+    "day": 31,
     "round": 1,
-    "roundDay": 21,
-    "displayDay": "1독 21일차",
-    "audioFile": "day21",
-    "step": "Step 11 (상)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "출애굽기 1-11장",
-    "chapters": 11
+    "audio": "day31.mp3",
+    "title": "출애굽기 1-8장"
+  },
+  {
+    "date": "2027-02-06",
+    "day": 32,
+    "round": 1,
+    "audio": "day32.mp3",
+    "title": "출애굽기 9-15장, 시편 114편"
   },
   {
     "date": "2027-02-08",
-    "weekday": "월",
-    "day": 22,
+    "day": 33,
     "round": 1,
-    "roundDay": 22,
-    "displayDay": "1독 22일차",
-    "audioFile": "day22",
-    "step": "Step 11 (하)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "출애굽기 12-15장, 시편 114장, 시편 136장, 시편 77장, 출애굽기 16-18장, 시편 105장, 시편 78장",
-    "chapters": 12
+    "audio": "day33.mp3",
+    "title": "시편 136편, 시편 77편, 출애굽기 16-18장, 시편 105편, 시편 78편"
   },
   {
     "date": "2027-02-09",
-    "weekday": "화",
-    "day": 23,
+    "day": 34,
     "round": 1,
-    "roundDay": 23,
-    "displayDay": "1독 23일차",
-    "audioFile": "day23",
-    "step": "Step 12 (상)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "출애굽기 19-24장, 시편 99장, 출애굽기 25-29장",
-    "chapters": 12
+    "audio": "day34.mp3",
+    "title": "출애굽기 19-24장, 시편 99편, 출애굽기 25장"
+  },
+  {
+    "date": "2027-02-10",
+    "day": 35,
+    "round": 1,
+    "audio": "day35.mp3",
+    "title": "출애굽기 26-33장"
   },
   {
     "date": "2027-02-11",
-    "weekday": "목",
-    "day": 24,
+    "day": 36,
     "round": 1,
-    "roundDay": 24,
-    "displayDay": "1독 24일차",
-    "audioFile": "day24",
-    "step": "Step 12 (하)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "출애굽기 30-34장, 시편 97장, 출애굽기 35-40장",
-    "chapters": 12
+    "audio": "day36.mp3",
+    "title": "출애굽기 34장, 시편 97편, 출애굽기 35-40장"
   },
   {
     "date": "2027-02-12",
-    "weekday": "금",
-    "day": 25,
+    "day": 37,
     "round": 1,
-    "roundDay": 25,
-    "displayDay": "1독 25일차",
-    "audioFile": "day25",
-    "step": "Step 13 (상)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "히브리서 1-5장, 시편 95장, 시편 110장, 히브리서 6-9장",
-    "chapters": 11
+    "audio": "day37.mp3",
+    "title": "히브리서 1-5장, 시편 95편, 시편 110편, 히브리서 6장"
+  },
+  {
+    "date": "2027-02-13",
+    "day": 38,
+    "round": 1,
+    "audio": "day38.mp3",
+    "title": "히브리서 7-13장"
   },
   {
     "date": "2027-02-15",
-    "weekday": "월",
-    "day": 26,
+    "day": 39,
     "round": 1,
-    "roundDay": 26,
-    "displayDay": "1독 26일차",
-    "audioFile": "day26",
-    "step": "Step 13 (하)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "히브리서 10-13장, 야고보서 1-5장, 시편 117장, 시편 119장",
-    "chapters": 11
+    "audio": "day39.mp3",
+    "title": "야고보서 1-5장, 시편 117편, 시편 119편"
   },
   {
     "date": "2027-02-16",
-    "weekday": "화",
-    "day": 27,
+    "day": 40,
     "round": 1,
-    "roundDay": 27,
-    "displayDay": "1독 27일차",
-    "audioFile": "day27",
-    "step": "Step 14 (상)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "골로새서 1-4장, 레위기 1-5장, 시편 20장, 레위기 6장",
-    "chapters": 11
+    "audio": "day40.mp3",
+    "title": "골로새서 1-4장, 레위기 1-4장"
+  },
+  {
+    "date": "2027-02-17",
+    "day": 41,
+    "round": 1,
+    "audio": "day41.mp3",
+    "title": "레위기 5장, 시편 20편, 레위기 6-9장, 시편 50편, 레위기 10장"
   },
   {
     "date": "2027-02-18",
-    "weekday": "목",
-    "day": 28,
+    "day": 42,
     "round": 1,
-    "roundDay": 28,
-    "displayDay": "1독 28일차",
-    "audioFile": "day28",
-    "step": "Step 14 (하)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "레위기 7-9장, 시편 50장, 레위기 10-16장, 시편 103장",
-    "chapters": 12
+    "audio": "day42.mp3",
+    "title": "레위기 11-16장, 시편 103편"
   },
   {
     "date": "2027-02-19",
-    "weekday": "금",
-    "day": 29,
+    "day": 43,
     "round": 1,
-    "roundDay": 29,
-    "displayDay": "1독 29일차",
-    "audioFile": "day29",
-    "step": "Step 15 (상)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "요한일서 1-5장, 레위기 17-21장",
-    "chapters": 10
+    "audio": "day43.mp3",
+    "title": "요한1서 1-5장, 레위기 17-18장"
+  },
+  {
+    "date": "2027-02-20",
+    "day": 44,
+    "round": 1,
+    "audio": "day44.mp3",
+    "title": "레위기 19-25장"
   },
   {
     "date": "2027-02-22",
-    "weekday": "월",
-    "day": 30,
+    "day": 45,
     "round": 1,
-    "roundDay": 30,
-    "displayDay": "1독 30일차",
-    "audioFile": "day30",
-    "step": "Step 15 (하)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "레위기 22-25장, 빌레몬서 1장, 레위기 26-27장, 요한이서 1장, 요한삼서 1장, 잠언 31장",
-    "chapters": 10
+    "audio": "day45.mp3",
+    "title": "빌레몬서 1장, 레위기 26-27장, 요한2서 1장, 요한3서 1장, 잠언 31장"
   },
   {
     "date": "2027-02-23",
-    "weekday": "화",
-    "day": 31,
+    "day": 46,
     "round": 1,
-    "roundDay": 31,
-    "displayDay": "1독 31일차",
-    "audioFile": "day31",
-    "step": "Step 16 (상)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "민수기 1-4장, 고린도전서 1-6장, 민수기 5-6장",
-    "chapters": 12
+    "audio": "day46.mp3",
+    "title": "민수기 1-4장, 고린도전서 1-4장"
+  },
+  {
+    "date": "2027-02-24",
+    "day": 47,
+    "round": 1,
+    "audio": "day47.mp3",
+    "title": "고린도전서 5-6장, 민수기 5-10장"
   },
   {
     "date": "2027-02-25",
-    "weekday": "목",
-    "day": 32,
+    "day": 48,
     "round": 1,
-    "roundDay": 32,
-    "displayDay": "1독 32일차",
-    "audioFile": "day32",
-    "step": "Step 16 (하)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "민수기 7-17장, 유다서 1장",
-    "chapters": 12
+    "audio": "day48.mp3",
+    "title": "민수기 11-17장, 유다서 1장"
   },
   {
     "date": "2027-02-26",
-    "weekday": "금",
-    "day": 33,
+    "day": 49,
     "round": 1,
-    "roundDay": 33,
-    "displayDay": "1독 33일차",
-    "audioFile": "day33",
-    "step": "Step 17 (상)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "민수기 18-24장, 고린도전서 7-10장",
-    "chapters": 11
+    "audio": "day49.mp3",
+    "title": "민수기 18-24장, 고린도전서 7장"
+  },
+  {
+    "date": "2027-02-27",
+    "day": 50,
+    "round": 1,
+    "audio": "day50.mp3",
+    "title": "고린도전서 8-10장, 민수기 25-29장"
   },
   {
     "date": "2027-03-01",
-    "weekday": "월",
-    "day": 34,
+    "day": 51,
     "round": 1,
-    "roundDay": 34,
-    "displayDay": "1독 34일차",
-    "audioFile": "day34",
-    "step": "Step 17 (하)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "민수기 25-36장",
-    "chapters": 12
+    "audio": "day51.mp3",
+    "title": "민수기 30-36장"
   },
   {
     "date": "2027-03-02",
-    "weekday": "화",
-    "day": 35,
+    "day": 52,
     "round": 1,
-    "roundDay": 35,
-    "displayDay": "1독 35일차",
-    "audioFile": "day35",
-    "step": "Step 18 (상)",
-    "part": "Part IV. 하나님의 통치 안에 거하는 삶",
-    "title": "시편 81장, 고린도후서 1-10장",
-    "chapters": 11
+    "audio": "day52.mp3",
+    "title": "시편 81편, 고린도후서 1-7장"
+  },
+  {
+    "date": "2027-03-03",
+    "day": 53,
+    "round": 1,
+    "audio": "day53.mp3",
+    "title": "고린도후서 8-13장, 시편 68편"
   },
   {
     "date": "2027-03-04",
-    "weekday": "목",
-    "day": 36,
+    "day": 54,
     "round": 1,
-    "roundDay": 36,
-    "displayDay": "1독 36일차",
-    "audioFile": "day36",
-    "step": "Step 18 (하)",
-    "part": "Part IV. 하나님의 통치 안에 거하는 삶",
-    "title": "고린도후서 11-13장, 시편 68장, 시편 107장, 고린도전서 11-16장",
-    "chapters": 11
+    "audio": "day54.mp3",
+    "title": "시편 107편, 고린도전서 11-16장"
   },
   {
     "date": "2027-03-05",
-    "weekday": "금",
-    "day": 37,
+    "day": 55,
     "round": 1,
-    "roundDay": 37,
-    "displayDay": "1독 37일차",
-    "audioFile": "day37",
-    "step": "Step 19 (상)",
-    "part": "Part IV. 하나님의 통치 안에 거하는 삶",
-    "title": "시편 90장, 신명기 1-3장, 잠언 1-4장, 신명기 4-6장",
-    "chapters": 11
+    "audio": "day55.mp3",
+    "title": "시편 90편, 신명기 1-3장, 잠언 1-4장"
+  },
+  {
+    "date": "2027-03-06",
+    "day": 56,
+    "round": 1,
+    "audio": "day56.mp3",
+    "title": "신명기 4-6장, 잠언 5-7장, 신명기 7-8장"
   },
   {
     "date": "2027-03-08",
-    "weekday": "월",
-    "day": 38,
+    "day": 57,
     "round": 1,
-    "roundDay": 38,
-    "displayDay": "1독 38일차",
-    "audioFile": "day38",
-    "step": "Step 19 (하)",
-    "part": "Part IV. 하나님의 통치 안에 거하는 삶",
-    "title": "잠언 5-7장, 신명기 7-11장, 잠언 8-10장, 시편 91장",
-    "chapters": 12
+    "audio": "day57.mp3",
+    "title": "신명기 9-11장, 잠언 8-10장, 시편 91편"
   },
   {
     "date": "2027-03-09",
-    "weekday": "화",
-    "day": 39,
+    "day": 58,
     "round": 1,
-    "roundDay": 39,
-    "displayDay": "1독 39일차",
-    "audioFile": "day39",
-    "step": "Step 20 (상)",
-    "part": "Part IV. 하나님의 통치 안에 거하는 삶",
-    "title": "신명기 12-16장, 잠언 11-13장, 신명기 17-19장",
-    "chapters": 11
+    "audio": "day58.mp3",
+    "title": "신명기 12-16장, 잠언 11-13장"
+  },
+  {
+    "date": "2027-03-10",
+    "day": 59,
+    "round": 1,
+    "audio": "day59.mp3",
+    "title": "신명기 17-22장, 잠언 14-15장"
   },
   {
     "date": "2027-03-11",
-    "weekday": "목",
-    "day": 40,
+    "day": 60,
     "round": 1,
-    "roundDay": 40,
-    "displayDay": "1독 40일차",
-    "audioFile": "day40",
-    "step": "Step 20 (하)",
-    "part": "Part IV. 하나님의 통치 안에 거하는 삶",
-    "title": "신명기 20-22장, 잠언 14-15장, 신명기 23-26장, 잠언 16-18장",
-    "chapters": 12
+    "audio": "day60.mp3",
+    "title": "신명기 23-26장, 잠언 16-18장"
   },
   {
     "date": "2027-03-12",
-    "weekday": "금",
-    "day": 41,
+    "day": 61,
     "round": 1,
-    "roundDay": 41,
-    "displayDay": "1독 41일차",
-    "audioFile": "day41",
-    "step": "Step 21 (상)",
-    "part": "Part IV. 하나님의 통치 안에 거하는 삶",
-    "title": "신명기 27-30장, 잠언 19-24장, 신명기 31장",
-    "chapters": 11
+    "audio": "day61.mp3",
+    "title": "신명기 27-30장, 잠언 19-22장"
+  },
+  {
+    "date": "2027-03-13",
+    "day": 62,
+    "round": 1,
+    "audio": "day62.mp3",
+    "title": "잠언 23-24장, 신명기 31-32장, 잠언 25-28장"
   },
   {
     "date": "2027-03-15",
-    "weekday": "월",
-    "day": 42,
+    "day": 63,
     "round": 1,
-    "roundDay": 42,
-    "displayDay": "1독 42일차",
-    "audioFile": "day42",
-    "step": "Step 21 (하)",
-    "part": "Part IV. 하나님의 통치 안에 거하는 삶",
-    "title": "신명기 32장, 잠언 25-30장, 신명기 33-34장, 시편 111-112장, 시편 116장",
-    "chapters": 12
+    "audio": "day63.mp3",
+    "title": "잠언 29-30장, 신명기 33-34장, 시편 111-112편, 시편 116편"
   },
   {
     "date": "2027-03-16",
-    "weekday": "화",
-    "day": 43,
+    "day": 64,
     "round": 1,
-    "roundDay": 43,
-    "displayDay": "1독 43일차",
-    "audioFile": "day43",
-    "step": "Step 22 (상)",
-    "part": "Part IV. 하나님의 통치 안에 거하는 삶",
-    "title": "여호수아 1-12장",
-    "chapters": 12
+    "audio": "day64.mp3",
+    "title": "여호수아 1-8장"
+  },
+  {
+    "date": "2027-03-17",
+    "day": 65,
+    "round": 1,
+    "audio": "day65.mp3",
+    "title": "여호수아 9-16장"
   },
   {
     "date": "2027-03-18",
-    "weekday": "목",
-    "day": 44,
+    "day": 66,
     "round": 1,
-    "roundDay": 44,
-    "displayDay": "1독 44일차",
-    "audioFile": "day44",
-    "step": "Step 22 (하)",
-    "part": "Part IV. 하나님의 통치 안에 거하는 삶",
-    "title": "여호수아 13-24장",
-    "chapters": 12
+    "audio": "day66.mp3",
+    "title": "여호수아 17-24장"
   },
   {
     "date": "2027-03-19",
-    "weekday": "금",
-    "day": 45,
+    "day": 67,
     "round": 1,
-    "roundDay": 45,
-    "displayDay": "1독 45일차",
-    "audioFile": "day45",
-    "step": "Step 23 (상)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "사사기 1-11장",
-    "chapters": 11
+    "audio": "day67.mp3",
+    "title": "사사기 1-8장"
+  },
+  {
+    "date": "2027-03-20",
+    "day": 68,
+    "round": 1,
+    "audio": "day68.mp3",
+    "title": "사사기 9-15장"
   },
   {
     "date": "2027-03-22",
-    "weekday": "월",
-    "day": 46,
+    "day": 69,
     "round": 1,
-    "roundDay": 46,
-    "displayDay": "1독 46일차",
-    "audioFile": "day46",
-    "step": "Step 23 (하)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "사사기 12-16장, 시편 106장, 사사기 17-21장",
-    "chapters": 11
+    "audio": "day69.mp3",
+    "title": "사사기 16장, 시편 106편, 사사기 17-21장"
   },
   {
     "date": "2027-03-23",
-    "weekday": "화",
-    "day": 47,
+    "day": 70,
     "round": 1,
-    "roundDay": 47,
-    "displayDay": "1독 47일차",
-    "audioFile": "day47",
-    "step": "Step 24 (상)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "룻기 1-4장, 사무엘상 1-2장, 시편 113장, 사무엘상 3-6장",
-    "chapters": 11
+    "audio": "day70.mp3",
+    "title": "룻기 1-4장, 사무엘상 1-2장, 시편 113편, 사무엘상 3장"
+  },
+  {
+    "date": "2027-03-24",
+    "day": 71,
+    "round": 1,
+    "audio": "day71.mp3",
+    "title": "사무엘상 4-10장"
   },
   {
     "date": "2027-03-25",
-    "weekday": "목",
-    "day": 48,
+    "day": 72,
     "round": 1,
-    "roundDay": 48,
-    "displayDay": "1독 48일차",
-    "audioFile": "day48",
-    "step": "Step 24 (하)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "사무엘상 7-16장, 시편 23장",
-    "chapters": 11
+    "audio": "day72.mp3",
+    "title": "사무엘상 11-16장, 시편 23편"
   },
   {
     "date": "2027-03-26",
-    "weekday": "금",
-    "day": 49,
+    "day": 73,
     "round": 1,
-    "roundDay": 49,
-    "displayDay": "1독 49일차",
-    "audioFile": "day49",
-    "step": "Step 25 (상)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "역대상 1-2장, 마태복음 1-9장",
-    "chapters": 11
+    "audio": "day73.mp3",
+    "title": "역대상 1-2장, 마태복음 1-6장"
+  },
+  {
+    "date": "2027-03-27",
+    "day": 74,
+    "round": 1,
+    "audio": "day74.mp3",
+    "title": "마태복음 7-13장"
   },
   {
     "date": "2027-03-29",
-    "weekday": "월",
-    "day": 50,
+    "day": 75,
     "round": 1,
-    "roundDay": 50,
-    "displayDay": "1독 50일차",
-    "audioFile": "day50",
-    "step": "Step 25 (하)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "마태복음 10-20장",
-    "chapters": 11
+    "audio": "day75.mp3",
+    "title": "마태복음 14-20장"
   },
   {
     "date": "2027-03-30",
-    "weekday": "화",
-    "day": 51,
+    "day": 76,
     "round": 1,
-    "roundDay": 51,
-    "displayDay": "1독 51일차",
-    "audioFile": "day51",
-    "step": "Step 26 (상)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "시편 118장, 마태복음 21-28장, 역대상 3-5장",
-    "chapters": 12
+    "audio": "day76.mp3",
+    "title": "시편 118편, 마태복음 21-27장"
+  },
+  {
+    "date": "2027-03-31",
+    "day": 77,
+    "round": 1,
+    "audio": "day77.mp3",
+    "title": "마태복음 28장, 역대상 3-9장"
   },
   {
     "date": "2027-04-01",
-    "weekday": "목",
-    "day": 52,
+    "day": 78,
     "round": 1,
-    "roundDay": 52,
-    "displayDay": "1독 52일차",
-    "audioFile": "day52",
-    "step": "Step 26 (하)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "역대상 6-9장, 시편 139장, 사무엘상 17-19장, 시편 59장, 사무엘상 20장, 시편 11장, 시편 141장",
-    "chapters": 12
+    "audio": "day78.mp3",
+    "title": "시편 139편, 사무엘상 17-19장, 시편 59편, 사무엘상 20장, 시편 11편, 시편 141편"
   },
   {
     "date": "2027-04-02",
-    "weekday": "금",
-    "day": 53,
+    "day": 79,
     "round": 1,
-    "roundDay": 53,
-    "displayDay": "1독 53일차",
-    "audioFile": "day53",
-    "step": "Step 27 (상)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "사무엘상 21장, 시편 56장, 시편 34장, 시편 27장, 사무엘상 22장, 시편 142장, 시편 52장, 시편 58장, 시편 12장, 사무엘상 23장, 시편 54장, 시편 70장",
-    "chapters": 12
+    "audio": "day79.mp3",
+    "title": "사무엘상 21장, 시편 56편, 시편 34편, 시편 27편, 사무엘상 22장, 시편 142편, 시편 52편, 시편 58편"
+  },
+  {
+    "date": "2027-04-03",
+    "day": 80,
+    "round": 1,
+    "audio": "day80.mp3",
+    "title": "시편 12편, 사무엘상 23장, 시편 54편, 시편 70편, 사무엘상 24장, 시편 57편, 시편 31편, 시편 26편"
   },
   {
     "date": "2027-04-05",
-    "weekday": "월",
-    "day": 54,
+    "day": 81,
     "round": 1,
-    "roundDay": 54,
-    "displayDay": "1독 54일차",
-    "audioFile": "day54",
-    "step": "Step 27 (하)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "사무엘상 24장, 시편 57장, 시편 31장, 시편 26장, 시편 40장, 사무엘상 25장, 시편 53장, 사무엘상 26장, 시편 7장, 시편 17장, 시편 35-36장",
-    "chapters": 12
+    "audio": "day81.mp3",
+    "title": "시편 40편, 사무엘상 25장, 시편 53편, 사무엘상 26장, 시편 7편, 시편 17편, 시편 35-36편"
   },
   {
     "date": "2027-04-06",
-    "weekday": "화",
-    "day": 55,
+    "day": 82,
     "round": 1,
-    "roundDay": 55,
-    "displayDay": "1독 55일차",
-    "audioFile": "day55",
-    "step": "Step 28 (상)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "사무엘상 27-30장, 시편 6장, 시편 13장, 사무엘상 31장, 시편 28장, 사무엘하 1장, 역대상 10장, 사무엘하 2장",
-    "chapters": 11
+    "audio": "day82.mp3",
+    "title": "사무엘상 27-30장, 시편 6편, 시편 13편, 사무엘상 31장, 시편 28편"
+  },
+  {
+    "date": "2027-04-07",
+    "day": 83,
+    "round": 1,
+    "audio": "day83.mp3",
+    "title": "사무엘하 1장, 역대상 10장, 사무엘하 2-5장, 역대상 11-12장"
   },
   {
     "date": "2027-04-08",
-    "weekday": "목",
-    "day": 56,
+    "day": 84,
     "round": 1,
-    "roundDay": 56,
-    "displayDay": "1독 56일차",
-    "audioFile": "day56",
-    "step": "Step 28 (하)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "사무엘하 3-5장, 역대상 11-15장, 사무엘하 6장, 역대상 16장, 시편 98장, 시편 16장",
-    "chapters": 12
+    "audio": "day84.mp3",
+    "title": "역대상 13-15장, 사무엘하 6장, 역대상 16장, 시편 98편, 시편 16편"
   },
   {
     "date": "2027-04-09",
-    "weekday": "금",
-    "day": 57,
+    "day": 85,
     "round": 1,
-    "roundDay": 57,
-    "displayDay": "1독 57일차",
-    "audioFile": "day57",
-    "step": "Step 29 (상)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "시편 24장, 사무엘하 7장, 역대상 17장, 시편 89장, 시편 132장, 시편 101장, 시편 96장, 사무엘하 8-10장, 역대상 18장",
-    "chapters": 11
+    "audio": "day85.mp3",
+    "title": "시편 24편, 사무엘하 7장, 역대상 17장, 시편 89편, 시편 132편, 시편 101편, 시편 96편, 사무엘하 8장"
+  },
+  {
+    "date": "2027-04-10",
+    "day": 86,
+    "round": 1,
+    "audio": "day86.mp3",
+    "title": "사무엘하 9-10장, 역대상 18-20장, 시편 60편, 시편 21편"
   },
   {
     "date": "2027-04-12",
-    "weekday": "월",
-    "day": 58,
+    "day": 87,
     "round": 1,
-    "roundDay": 58,
-    "displayDay": "1독 58일차",
-    "audioFile": "day58",
-    "step": "Step 29 (하)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "역대상 19-20장, 시편 60장, 시편 21장, 시편 66장, 사무엘하 11-12장, 시편 51장, 시편 25장, 역대상 21-22장",
-    "chapters": 11
+    "audio": "day87.mp3",
+    "title": "시편 66편, 사무엘하 11-12장, 시편 51편, 시편 25편, 역대상 21-22장"
   },
   {
     "date": "2027-04-13",
-    "weekday": "화",
-    "day": 59,
+    "day": 88,
     "round": 1,
-    "roundDay": 59,
-    "displayDay": "1독 59일차",
-    "audioFile": "day59",
-    "step": "Step 30 (상)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "사무엘하 13-14장, 시편 62장, 시편 64장, 사무엘하 15장, 시편 3장, 사무엘하 16장, 시편 63장, 시편 55장, 시편 109장, 사무엘하 17장",
-    "chapters": 11
+    "audio": "day88.mp3",
+    "title": "사무엘하 13-14장, 시편 62편, 시편 64편, 사무엘하 15장, 시편 3편, 사무엘하 16장, 시편 63편"
+  },
+  {
+    "date": "2027-04-14",
+    "day": 89,
+    "round": 1,
+    "audio": "day89.mp3",
+    "title": "시편 55편, 시편 109편, 사무엘하 17장, 시편 4편, 사무엘하 18장, 시편 143편, 사무엘하 19장"
   },
   {
     "date": "2027-04-15",
-    "weekday": "목",
-    "day": 60,
+    "day": 90,
     "round": 1,
-    "roundDay": 60,
-    "displayDay": "1독 60일차",
-    "audioFile": "day60",
-    "step": "Step 30 (하)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "시편 4장, 사무엘하 18장, 시편 143장, 사무엘하 19장, 시편 5장, 시편 61장, 시편 71장, 사무엘하 20-22장, 시편 18장",
-    "chapters": 11
+    "audio": "day90.mp3",
+    "title": "시편 5편, 시편 61편, 시편 71편, 사무엘하 20-22장, 시편 18편"
   },
   {
     "date": "2027-04-16",
-    "weekday": "금",
-    "day": 61,
+    "day": 91,
     "round": 1,
-    "roundDay": 61,
-    "displayDay": "1독 61일차",
-    "audioFile": "day61",
-    "step": "Step 31 (상)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "사무엘하 23-24장, 시편 30장, 시편 144장, 시편 140장, 시편 138장, 역대상 23-27장",
-    "chapters": 11
+    "audio": "day91.mp3",
+    "title": "사무엘하 23-24장, 시편 30편, 시편 144편, 시편 140편, 시편 138편, 역대상 23-24장"
+  },
+  {
+    "date": "2027-04-17",
+    "day": 92,
+    "round": 1,
+    "audio": "day92.mp3",
+    "title": "역대상 25-29장, 시편 145편, 열왕기상 1-2장"
   },
   {
     "date": "2027-04-19",
-    "weekday": "월",
-    "day": 62,
+    "day": 93,
     "round": 1,
-    "roundDay": 62,
-    "displayDay": "1독 62일차",
-    "audioFile": "day62",
-    "step": "Step 31 (하)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "역대상 28-29장, 시편 145장, 열왕기상 1-3장, 시편 72장, 열왕기상 4-8장",
-    "chapters": 12
+    "audio": "day93.mp3",
+    "title": "열왕기상 3장, 시편 72편, 열왕기상 4-8장"
   },
   {
     "date": "2027-04-20",
-    "weekday": "화",
-    "day": 63,
+    "day": 94,
     "round": 1,
-    "roundDay": 63,
-    "displayDay": "1독 63일차",
-    "audioFile": "day63",
-    "step": "Step 32 (상)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "시편 93장, 아가 1-8장, 역대하 1-2장",
-    "chapters": 11
+    "audio": "day94.mp3",
+    "title": "시편 93편, 아가 1-7장"
+  },
+  {
+    "date": "2027-04-21",
+    "day": 95,
+    "round": 1,
+    "audio": "day95.mp3",
+    "title": "아가 8장, 역대하 1-6장"
   },
   {
     "date": "2027-04-22",
-    "weekday": "목",
-    "day": 64,
+    "day": 96,
     "round": 1,
-    "roundDay": 64,
-    "displayDay": "1독 64일차",
-    "audioFile": "day64",
-    "step": "Step 32 (하)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "역대하 3-9장, 열왕기상 9-10장, 시편 45장, 열왕기상 11장",
-    "chapters": 11
+    "audio": "day96.mp3",
+    "title": "역대하 7-9장, 열왕기상 9-10장, 시편 45편, 열왕기상 11장"
   },
   {
     "date": "2027-04-23",
-    "weekday": "금",
-    "day": 65,
+    "day": 97,
     "round": 1,
-    "roundDay": 65,
-    "displayDay": "1독 65일차",
-    "audioFile": "day65",
-    "step": "Step 33 (상)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "열왕기상 12장, 역대하 10-11장, 열왕기상 13-14장, 역대하 12-13장, 열왕기상 15장, 역대하 14-16장",
-    "chapters": 11
+    "audio": "day97.mp3",
+    "title": "열왕기상 12장, 역대하 10-11장, 열왕기상 13-14장, 역대하 12-13장, 열왕기상 15장"
+  },
+  {
+    "date": "2027-04-24",
+    "day": 98,
+    "round": 1,
+    "audio": "day98.mp3",
+    "title": "역대하 14-16장, 열왕기상 16-20장"
   },
   {
     "date": "2027-04-26",
-    "weekday": "월",
-    "day": 66,
+    "day": 99,
     "round": 1,
-    "roundDay": 66,
-    "displayDay": "1독 66일차",
-    "audioFile": "day66",
-    "step": "Step 33 (하)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "열왕기상 16-21장, 역대하 17장, 열왕기상 22장, 역대하 18-20장, 시편 83장",
-    "chapters": 12
+    "audio": "day99.mp3",
+    "title": "열왕기상 21장, 역대하 17장, 열왕기상 22장, 역대하 18-20장, 시편 83편"
   },
   {
     "date": "2027-04-27",
-    "weekday": "화",
-    "day": 67,
+    "day": 100,
     "round": 1,
-    "roundDay": 67,
-    "displayDay": "1독 67일차",
-    "audioFile": "day67",
-    "step": "Step 34 (상)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "열왕기하 1-8장, 역대하 21-22장, 열왕기하 9장",
-    "chapters": 11
+    "audio": "day100.mp3",
+    "title": "열왕기하 1-8장"
+  },
+  {
+    "date": "2027-04-28",
+    "day": 101,
+    "round": 1,
+    "audio": "day101.mp3",
+    "title": "역대하 21-22장, 열왕기하 9-11장, 역대하 23장, 열왕기하 12장, 역대하 24장"
   },
   {
     "date": "2027-04-29",
-    "weekday": "목",
-    "day": 68,
+    "day": 102,
     "round": 1,
-    "roundDay": 68,
-    "displayDay": "1독 68일차",
-    "audioFile": "day68",
-    "step": "Step 34 (하)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "열왕기하 10-11장, 역대하 23장, 열왕기하 12장, 역대하 24장, 열왕기하 13-14장, 역대하 25장, 요나 1-4장",
-    "chapters": 12
+    "audio": "day102.mp3",
+    "title": "열왕기하 13-14장, 역대하 25장, 요나 1-4장"
   },
   {
     "date": "2027-04-30",
-    "weekday": "금",
-    "day": 69,
+    "day": 103,
     "round": 1,
-    "roundDay": 69,
-    "displayDay": "1독 69일차",
-    "audioFile": "day69",
-    "step": "Step 35 (상)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "역대하 26장, 열왕기하 15장, 아모스 1-5장, 시편 82장, 아모스 6-9장",
-    "chapters": 12
+    "audio": "day103.mp3",
+    "title": "역대하 26장, 열왕기하 15장, 아모스 1-5장, 시편 82편, 아모스 6장"
+  },
+  {
+    "date": "2027-05-01",
+    "day": 104,
+    "round": 1,
+    "audio": "day104.mp3",
+    "title": "아모스 7-9장, 호세아 1-3장, 이사야 1-2장"
   },
   {
     "date": "2027-05-03",
-    "weekday": "월",
-    "day": 70,
+    "day": 105,
     "round": 1,
-    "roundDay": 70,
-    "displayDay": "1독 70일차",
-    "audioFile": "day70",
-    "step": "Step 35 (하)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "호세아 1-3장, 이사야 1-6장, 미가 1-4장",
-    "chapters": 13
+    "audio": "day105.mp3",
+    "title": "이사야 3-6장, 미가 1-4장"
   },
   {
     "date": "2027-05-04",
-    "weekday": "화",
-    "day": 71,
+    "day": 106,
     "round": 1,
-    "roundDay": 71,
-    "displayDay": "1독 71일차",
-    "audioFile": "day71",
-    "step": "Step 36 (상)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "역대하 27-28장, 열왕기하 16장, 이사야 7-8장, 미가 5-7장, 시편 46장, 이사야 9-11장",
-    "chapters": 12
+    "audio": "day106.mp3",
+    "title": "역대하 27-28장, 열왕기하 16장, 이사야 7-8장, 미가 5-7장, 시편 46편"
+  },
+  {
+    "date": "2027-05-05",
+    "day": 107,
+    "round": 1,
+    "audio": "day107.mp3",
+    "title": "이사야 9-12장, 호세아 4-7장"
   },
   {
     "date": "2027-05-06",
-    "weekday": "목",
-    "day": 72,
+    "day": 108,
     "round": 1,
-    "roundDay": 72,
-    "displayDay": "1독 72일차",
-    "audioFile": "day72",
-    "step": "Step 36 (하)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "이사야 12장, 호세아 4-14장, 열왕기하 17장",
-    "chapters": 13
+    "audio": "day108.mp3",
+    "title": "호세아 8-14장, 열왕기하 17장"
   },
   {
     "date": "2027-05-07",
-    "weekday": "금",
-    "day": 73,
+    "day": 109,
     "round": 1,
-    "roundDay": 73,
-    "displayDay": "1독 73일차",
-    "audioFile": "day73",
-    "step": "Step 37 (상)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "역대하 29-31장, 열왕기하 18장, 시편 42-44장, 시편 80장, 이사야 13-14장",
-    "chapters": 10
+    "audio": "day109.mp3",
+    "title": "역대하 29-31장, 열왕기하 18장, 시편 42-44편"
+  },
+  {
+    "date": "2027-05-08",
+    "day": 110,
+    "round": 1,
+    "audio": "day110.mp3",
+    "title": "시편 80편, 이사야 13-18장"
   },
   {
     "date": "2027-05-10",
-    "weekday": "월",
-    "day": 74,
+    "day": 111,
     "round": 1,
-    "roundDay": 74,
-    "displayDay": "1독 74일차",
-    "audioFile": "day74",
-    "step": "Step 37 (하)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "이사야 15-23장, 시편 47장, 시편 75장",
-    "chapters": 11
+    "audio": "day111.mp3",
+    "title": "이사야 19-23장, 시편 47편, 시편 75편"
   },
   {
     "date": "2027-05-11",
-    "weekday": "화",
-    "day": 75,
+    "day": 112,
     "round": 1,
-    "roundDay": 75,
-    "displayDay": "1독 75일차",
-    "audioFile": "day75",
-    "step": "Step 38 (상)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "역대하 32장, 이사야 24-34장",
-    "chapters": 12
+    "audio": "day112.mp3",
+    "title": "역대하 32장, 이사야 24-30장"
+  },
+  {
+    "date": "2027-05-12",
+    "day": 113,
+    "round": 1,
+    "audio": "day113.mp3",
+    "title": "이사야 31-36장, 열왕기하 19장, 이사야 37장"
   },
   {
     "date": "2027-05-13",
-    "weekday": "목",
-    "day": 76,
+    "day": 114,
     "round": 1,
-    "roundDay": 76,
-    "displayDay": "1독 76일차",
-    "audioFile": "day76",
-    "step": "Step 38 (하)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "이사야 35-36장, 열왕기하 19장, 이사야 37장, 시편 48장, 시편 76장, 시편 115장, 이사야 38-39장, 열왕기하 20-21장, 역대하 33장",
-    "chapters": 12
+    "audio": "day114.mp3",
+    "title": "시편 48편, 시편 76편, 시편 115편, 이사야 38-39장, 열왕기하 20-21장, 역대하 33장"
   },
   {
     "date": "2027-05-14",
-    "weekday": "금",
-    "day": 77,
+    "day": 115,
     "round": 1,
-    "roundDay": 77,
-    "displayDay": "1독 77일차",
-    "audioFile": "day77",
-    "step": "Step 39 (상)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "스바냐 1-3장, 예레미야 1-6장, 나훔 1장",
-    "chapters": 10
+    "audio": "day115.mp3",
+    "title": "스바냐 1-3장, 예레미야 1-4장"
+  },
+  {
+    "date": "2027-05-15",
+    "day": 116,
+    "round": 1,
+    "audio": "day116.mp3",
+    "title": "예레미야 5-6장, 나훔 1-3장, 역대하 34장, 열왕기하 22장"
   },
   {
     "date": "2027-05-17",
-    "weekday": "월",
-    "day": 78,
+    "day": 117,
     "round": 1,
-    "roundDay": 78,
-    "displayDay": "1독 78일차",
-    "audioFile": "day78",
-    "step": "Step 39 (하)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "나훔 2-3장, 역대하 34장, 열왕기하 22-23장, 역대하 35장, 하박국 1-3장, 시편 94장",
-    "chapters": 10
+    "audio": "day117.mp3",
+    "title": "열왕기하 23장, 역대하 35장, 하박국 1-3장, 시편 94편"
   },
   {
     "date": "2027-05-18",
-    "weekday": "화",
-    "day": 79,
+    "day": 118,
     "round": 1,
-    "roundDay": 79,
-    "displayDay": "1독 79일차",
-    "audioFile": "day79",
-    "step": "Step 40 (상)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "예레미야 22장, 예레미야 26장, 예레미야 7-15장",
-    "chapters": 11
+    "audio": "day118.mp3",
+    "title": "예레미야 22장, 예레미야 26장, 예레미야 7-12장"
+  },
+  {
+    "date": "2027-05-19",
+    "day": 119,
+    "round": 1,
+    "audio": "day119.mp3",
+    "title": "예레미야 13-19장"
   },
   {
     "date": "2027-05-20",
-    "weekday": "목",
-    "day": 80,
+    "day": 120,
     "round": 1,
-    "roundDay": 80,
-    "displayDay": "1독 80일차",
-    "audioFile": "day80",
-    "step": "Step 40 (하)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "예레미야 16-20장, 예레미야 23장, 예레미야 25장, 예레미야 45장, 예레미야 36장, 예레미야 35장, 열왕기하 24장",
-    "chapters": 11
+    "audio": "day120.mp3",
+    "title": "예레미야 20장, 예레미야 23장, 예레미야 25장, 예레미야 45장, 예레미야 36장, 예레미야 35장, 열왕기하 24장"
   },
   {
     "date": "2027-05-21",
-    "weekday": "금",
-    "day": 81,
+    "day": 121,
     "round": 1,
-    "roundDay": 81,
-    "displayDay": "1독 81일차",
-    "audioFile": "day81",
-    "step": "Step 41 (상)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "예레미야 24장, 예레미야 29장, 다니엘 1-4장, 예레미야 27-28장, 에스겔 1-3장",
-    "chapters": 11
+    "audio": "day121.mp3",
+    "title": "예레미야 24장, 예레미야 29장, 다니엘 1-4장, 예레미야 27-28장"
+  },
+  {
+    "date": "2027-05-22",
+    "day": 122,
+    "round": 1,
+    "audio": "day122.mp3",
+    "title": "에스겔 1-8장"
   },
   {
     "date": "2027-05-24",
-    "weekday": "월",
-    "day": 82,
+    "day": 123,
     "round": 1,
-    "roundDay": 82,
-    "displayDay": "1독 82일차",
-    "audioFile": "day82",
-    "step": "Step 41 (하)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "에스겔 4-15장",
-    "chapters": 12
+    "audio": "day123.mp3",
+    "title": "에스겔 9-15장"
   },
   {
     "date": "2027-05-25",
-    "weekday": "화",
-    "day": 83,
+    "day": 124,
     "round": 1,
-    "roundDay": 83,
-    "displayDay": "1독 83일차",
-    "audioFile": "day83",
-    "step": "Step 42 (상)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "에스겔 16-24장, 예레미야 21장, 예레미야 34장, 예레미야 37장",
-    "chapters": 12
+    "audio": "day124.mp3",
+    "title": "에스겔 16-24장"
+  },
+  {
+    "date": "2027-05-26",
+    "day": 125,
+    "round": 1,
+    "audio": "day125.mp3",
+    "title": "예레미야 21장, 예레미야 34장, 예레미야 37장, 에스겔 25-29장"
   },
   {
     "date": "2027-05-27",
-    "weekday": "목",
-    "day": 84,
+    "day": 126,
     "round": 1,
-    "roundDay": 84,
-    "displayDay": "1독 84일차",
-    "audioFile": "day84",
-    "step": "Step 42 (하)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "에스겔 25-32장, 예레미야 30-33장, 예레미야 38장",
-    "chapters": 13
+    "audio": "day126.mp3",
+    "title": "에스겔 30-32장, 예레미야 30-33장, 예레미야 38장"
   },
   {
     "date": "2027-05-28",
-    "weekday": "금",
-    "day": 85,
+    "day": 127,
     "round": 1,
-    "roundDay": 85,
-    "displayDay": "1독 85일차",
-    "audioFile": "day85",
-    "step": "Step 43 (상)",
-    "part": "Part VII. 절망 속에서 보는 소망",
-    "title": "예레미야 39장, 열왕기하 25장, 시편 74장, 시편 79장, 오바댜 1장, 시편 137장, 예레미야 40-44장",
-    "chapters": 11
+    "audio": "day127.mp3",
+    "title": "예레미야 39장, 열왕기하 25장, 시편 74편, 시편 79편, 오바댜 1장, 시편 137편, 예레미야 40-41장"
+  },
+  {
+    "date": "2027-05-29",
+    "day": 128,
+    "round": 1,
+    "audio": "day128.mp3",
+    "title": "예레미야 42-44장, 예레미야 46-50장"
   },
   {
     "date": "2027-05-31",
-    "weekday": "월",
-    "day": 86,
+    "day": 129,
     "round": 1,
-    "roundDay": 86,
-    "displayDay": "1독 86일차",
-    "audioFile": "day86",
-    "step": "Step 43 (하)",
-    "part": "Part VII. 절망 속에서 보는 소망",
-    "title": "예레미야 46-52장, 예레미야애가 1-5장",
-    "chapters": 12
+    "audio": "day129.mp3",
+    "title": "예레미야 51-52장, 예레미야애가 1-5장"
   },
   {
     "date": "2027-06-01",
-    "weekday": "화",
-    "day": 87,
+    "day": 130,
     "round": 1,
-    "roundDay": 87,
-    "displayDay": "1독 87일차",
-    "audioFile": "day87",
-    "step": "Step 44 (상)",
-    "part": "Part VII. 절망 속에서 보는 소망",
-    "title": "다니엘 7-8장, 요한계시록 1-10장",
-    "chapters": 12
+    "audio": "day130.mp3",
+    "title": "다니엘 7-8장, 요한계시록 1-6장"
+  },
+  {
+    "date": "2027-06-02",
+    "day": 131,
+    "round": 1,
+    "audio": "day131.mp3",
+    "title": "요한계시록 7-14장"
   },
   {
     "date": "2027-06-03",
-    "weekday": "목",
-    "day": 88,
+    "day": 132,
     "round": 1,
-    "roundDay": 88,
-    "displayDay": "1독 88일차",
-    "audioFile": "day88",
-    "step": "Step 44 (하)",
-    "part": "Part VII. 절망 속에서 보는 소망",
-    "title": "요한계시록 11-22장",
-    "chapters": 12
+    "audio": "day132.mp3",
+    "title": "요한계시록 15-22장"
   },
   {
     "date": "2027-06-04",
-    "weekday": "금",
-    "day": 89,
+    "day": 133,
     "round": 1,
-    "roundDay": 89,
-    "displayDay": "1독 89일차",
-    "audioFile": "day89",
-    "step": "Step 45 (상)",
-    "part": "Part VII. 절망 속에서 보는 소망",
-    "title": "에스겔 33-42장",
-    "chapters": 10
+    "audio": "day133.mp3",
+    "title": "에스겔 33-39장"
+  },
+  {
+    "date": "2027-06-05",
+    "day": 134,
+    "round": 1,
+    "audio": "day134.mp3",
+    "title": "에스겔 40-46장"
   },
   {
     "date": "2027-06-07",
-    "weekday": "월",
-    "day": 90,
+    "day": 135,
     "round": 1,
-    "roundDay": 90,
-    "displayDay": "1독 90일차",
-    "audioFile": "day90",
-    "step": "Step 45 (하)",
-    "part": "Part VII. 절망 속에서 보는 소망",
-    "title": "에스겔 43-48장, 다니엘 5-6장, 다니엘 9장, 시편 102장, 역대하 36장",
-    "chapters": 11
+    "audio": "day135.mp3",
+    "title": "에스겔 47-48장, 다니엘 5-6장, 다니엘 9장, 시편 102편, 역대하 36장"
   },
   {
     "date": "2027-06-08",
-    "weekday": "화",
-    "day": 91,
+    "day": 136,
     "round": 1,
-    "roundDay": 91,
-    "displayDay": "1독 91일차",
-    "audioFile": "day91",
-    "step": "Step 46 (상)",
-    "part": "Part VII. 절망 속에서 보는 소망",
-    "title": "이사야 40-45장, 에스라 1장, 시편 126장, 이사야 46-48장",
-    "chapters": 11
+    "audio": "day136.mp3",
+    "title": "이사야 40-45장, 에스라 1장, 시편 126편"
+  },
+  {
+    "date": "2027-06-09",
+    "day": 137,
+    "round": 1,
+    "audio": "day137.mp3",
+    "title": "이사야 46-53장"
   },
   {
     "date": "2027-06-10",
-    "weekday": "목",
-    "day": 92,
+    "day": 138,
     "round": 1,
-    "roundDay": 92,
-    "displayDay": "1독 92일차",
-    "audioFile": "day92",
-    "step": "Step 46 (하)",
-    "part": "Part VII. 절망 속에서 보는 소망",
-    "title": "이사야 49-55장, 시편 84장, 에스라 2장, 시편 122장, 에스라 3장, 시편 85장",
-    "chapters": 12
+    "audio": "day138.mp3",
+    "title": "이사야 54-55장, 시편 84편, 에스라 2장, 시편 122편, 에스라 3장, 시편 85편"
   },
   {
     "date": "2027-06-11",
-    "weekday": "금",
-    "day": 93,
+    "day": 139,
     "round": 1,
-    "roundDay": 93,
-    "displayDay": "1독 93일차",
-    "audioFile": "day93",
-    "step": "Step 47 (상)",
-    "part": "Part VII. 절망 속에서 보는 소망",
-    "title": "에스라 4장, 시편 124장, 시편 146장, 학개 1장, 시편 127장, 학개 2장, 스가랴 1-5장",
-    "chapters": 11
+    "audio": "day139.mp3",
+    "title": "에스라 4장, 시편 124편, 시편 146편, 학개 1장, 시편 127편, 학개 2장, 스가랴 1-2장"
+  },
+  {
+    "date": "2027-06-12",
+    "day": 140,
+    "round": 1,
+    "audio": "day140.mp3",
+    "title": "스가랴 3-6장, 시편 121편, 에스라 5장, 스가랴 7-8장"
   },
   {
     "date": "2027-06-14",
-    "weekday": "월",
-    "day": 94,
+    "day": 141,
     "round": 1,
-    "roundDay": 94,
-    "displayDay": "1독 94일차",
-    "audioFile": "day94",
-    "step": "Step 47 (하)",
-    "part": "Part VII. 절망 속에서 보는 소망",
-    "title": "스가랴 6장, 시편 121장, 에스라 5장, 스가랴 7-8장, 시편 128장, 에스라 6장, 시편 147장, 시편 87장, 시편 100장, 시편 134장, 시편 92장",
-    "chapters": 12
+    "audio": "day141.mp3",
+    "title": "시편 128편, 에스라 6장, 시편 147편, 시편 87편, 시편 100편, 시편 134편, 시편 92편"
   },
   {
     "date": "2027-06-15",
-    "weekday": "화",
-    "day": 95,
+    "day": 142,
     "round": 1,
-    "roundDay": 95,
-    "displayDay": "1독 95일차",
-    "audioFile": "day95",
-    "step": "Step 48 (상)",
-    "part": "Part VIII. 메시아가 오시다",
-    "title": "시편 120장, 에스더 1-4장, 시편 129장, 에스더 5-10장",
-    "chapters": 12
+    "audio": "day142.mp3",
+    "title": "시편 120편, 에스더 1-4장, 시편 129편, 에스더 5-7장"
+  },
+  {
+    "date": "2027-06-16",
+    "day": 143,
+    "round": 1,
+    "audio": "day143.mp3",
+    "title": "에스더 8-10장, 시편 125편, 이사야 56-59장"
   },
   {
     "date": "2027-06-17",
-    "weekday": "목",
-    "day": 96,
+    "day": 144,
     "round": 1,
-    "roundDay": 96,
-    "displayDay": "1독 96일차",
-    "audioFile": "day96",
-    "step": "Step 48 (하)",
-    "part": "Part VIII. 메시아가 오시다",
-    "title": "시편 125장, 이사야 56-59장, 시편 130장, 이사야 60-66장",
-    "chapters": 13
+    "audio": "day144.mp3",
+    "title": "시편 130편, 이사야 60-66장"
   },
   {
     "date": "2027-06-18",
-    "weekday": "금",
-    "day": 97,
+    "day": 145,
     "round": 1,
-    "roundDay": 97,
-    "displayDay": "1독 97일차",
-    "audioFile": "day97",
-    "step": "Step 49 (상)",
-    "part": "Part VIII. 메시아가 오시다",
-    "title": "에스라 7-10장, 시편 133장, 느헤미야 1-2장, 시편 123장, 느헤미야 3-5장",
-    "chapters": 11
+    "audio": "day145.mp3",
+    "title": "에스라 7-10장, 시편 133편, 느헤미야 1-2장, 시편 123편"
+  },
+  {
+    "date": "2027-06-19",
+    "day": 146,
+    "round": 1,
+    "audio": "day146.mp3",
+    "title": "느헤미야 3-6장, 시편 108편, 느헤미야 7-9장"
   },
   {
     "date": "2027-06-21",
-    "weekday": "월",
-    "day": 98,
+    "day": 147,
     "round": 1,
-    "roundDay": 98,
-    "displayDay": "1독 98일차",
-    "audioFile": "day98",
-    "step": "Step 49 (하)",
-    "part": "Part VIII. 메시아가 오시다",
-    "title": "느헤미야 6장, 시편 108장, 느헤미야 7-13장, 시편 135장, 시편 149-150장",
-    "chapters": 12
+    "audio": "day147.mp3",
+    "title": "느헤미야 10-13장, 시편 135편, 시편 149-150편"
   },
   {
     "date": "2027-06-22",
-    "weekday": "화",
-    "day": 99,
+    "day": 148,
     "round": 1,
-    "roundDay": 99,
-    "displayDay": "1독 99일차",
-    "audioFile": "day99",
-    "step": "Step 50 (상)",
-    "part": "Part VIII. 메시아가 오시다",
-    "title": "다니엘 10-12장, 스가랴 9-14장, 말라기 1-3장",
-    "chapters": 12
+    "audio": "day148.mp3",
+    "title": "다니엘 10-12장, 스가랴 9-14장"
+  },
+  {
+    "date": "2027-06-23",
+    "day": 149,
+    "round": 1,
+    "audio": "day149.mp3",
+    "title": "말라기 1-4장, 요엘 1-3장, 누가복음 1장"
   },
   {
     "date": "2027-06-24",
-    "weekday": "목",
-    "day": 100,
+    "day": 150,
     "round": 1,
-    "roundDay": 100,
-    "displayDay": "1독 100일차",
-    "audioFile": "day100",
-    "step": "Step 50 (하)",
-    "part": "Part VIII. 메시아가 오시다",
-    "title": "말라기 4장, 요엘 1-3장, 누가복음 1-9장",
-    "chapters": 13
+    "audio": "day150.mp3",
+    "title": "누가복음 2-9장"
   },
   {
     "date": "2027-06-25",
-    "weekday": "금",
-    "day": 101,
+    "day": 151,
     "round": 1,
-    "roundDay": 101,
-    "displayDay": "1독 101일차",
-    "audioFile": "day101",
-    "step": "Step 51 (상)",
-    "part": "Part VIII. 메시아가 오시다",
-    "title": "누가복음 10-20장",
-    "chapters": 11
+    "audio": "day151.mp3",
+    "title": "누가복음 10-17장"
+  },
+  {
+    "date": "2027-06-26",
+    "day": 152,
+    "round": 1,
+    "audio": "day152.mp3",
+    "title": "누가복음 18-24장, 사도행전 1장"
   },
   {
     "date": "2027-06-28",
-    "weekday": "월",
-    "day": 102,
+    "day": 153,
     "round": 1,
-    "roundDay": 102,
-    "displayDay": "1독 102일차",
-    "audioFile": "day102",
-    "step": "Step 51 (하)",
-    "part": "Part VIII. 메시아가 오시다",
-    "title": "누가복음 21-24장, 사도행전 1-8장",
-    "chapters": 12
+    "audio": "day153.mp3",
+    "title": "사도행전 2-8장"
   },
   {
     "date": "2027-06-29",
-    "weekday": "화",
-    "day": 103,
+    "day": 154,
     "round": 1,
-    "roundDay": 103,
-    "displayDay": "1독 103일차",
-    "audioFile": "day103",
-    "step": "Step 52 (상)",
-    "part": "Part VIII. 메시아가 오시다",
-    "title": "사도행전 9-19장",
-    "chapters": 11
+    "audio": "day154.mp3",
+    "title": "사도행전 9-16장"
+  },
+  {
+    "date": "2027-06-30",
+    "day": 155,
+    "round": 1,
+    "audio": "day155.mp3",
+    "title": "사도행전 17-24장"
   },
   {
     "date": "2027-07-01",
-    "weekday": "목",
-    "day": 104,
+    "day": 156,
     "round": 1,
-    "roundDay": 104,
-    "displayDay": "1독 104일차",
-    "audioFile": "day104",
-    "step": "Step 52 (하)",
-    "part": "Part VIII. 메시아가 오시다",
-    "title": "사도행전 20-28장, 디도서 1-3장",
-    "chapters": 12
+    "audio": "day156.mp3",
+    "title": "사도행전 25-28장, 디도서 1-3장"
   },
   {
     "date": "2027-07-02",
-    "weekday": "금",
-    "day": 105,
+    "day": 157,
     "round": 2,
-    "roundDay": 1,
-    "displayDay": "2독 1일차",
-    "audioFile": "day1",
-    "step": "Step 1 (상)",
-    "part": "Part I. 초대 그리스도인이 현대 그리스도인에게",
-    "title": "베드로전서 1-5장, 마가복음 1-7장",
-    "chapters": 12
+    "audio": "day157.mp3",
+    "title": "베드로전서 1-5장, 마가복음 1-3장"
+  },
+  {
+    "date": "2027-07-03",
+    "day": 158,
+    "round": 2,
+    "audio": "day158.mp3",
+    "title": "마가복음 4-11장"
   },
   {
     "date": "2027-07-05",
-    "weekday": "월",
-    "day": 106,
+    "day": 159,
     "round": 2,
-    "roundDay": 2,
-    "displayDay": "2독 2일차",
-    "audioFile": "day2",
-    "step": "Step 1 (하)",
-    "part": "Part I. 초대 그리스도인이 현대 그리스도인에게",
-    "title": "마가복음 8-16장, 베드로후서 1-3장",
-    "chapters": 12
+    "audio": "day159.mp3",
+    "title": "마가복음 12-16장, 베드로후서 1-3장"
   },
   {
     "date": "2027-07-06",
-    "weekday": "화",
-    "day": 107,
+    "day": 160,
     "round": 2,
-    "roundDay": 3,
-    "displayDay": "2독 3일차",
-    "audioFile": "day3",
-    "step": "Step 2 (상)",
-    "part": "Part I. 초대 그리스도인이 현대 그리스도인에게",
-    "title": "빌립보서 1-4장, 데살로니가전서 1-5장, 데살로니가후서 1-2장",
-    "chapters": 11
+    "audio": "day160.mp3",
+    "title": "빌립보서 1-4장, 데살로니가전서 1-4장"
+  },
+  {
+    "date": "2027-07-07",
+    "day": 161,
+    "round": 2,
+    "audio": "day161.mp3",
+    "title": "데살로니가전서 5장, 데살로니가후서 1-3장, 디모데전서 1-3장"
   },
   {
     "date": "2027-07-08",
-    "weekday": "목",
-    "day": 108,
+    "day": 162,
     "round": 2,
-    "roundDay": 4,
-    "displayDay": "2독 4일차",
-    "audioFile": "day4",
-    "step": "Step 2 (하)",
-    "part": "Part I. 초대 그리스도인이 현대 그리스도인에게",
-    "title": "데살로니가후서 3장, 디모데전서 1-6장, 디모데후서 1-4장",
-    "chapters": 11
+    "audio": "day162.mp3",
+    "title": "디모데전서 4-6장, 디모데후서 1-4장"
   },
   {
     "date": "2027-07-09",
-    "weekday": "금",
-    "day": 109,
+    "day": 163,
     "round": 2,
-    "roundDay": 5,
-    "displayDay": "2독 5일차",
-    "audioFile": "day5",
-    "step": "Step 3 (상)",
-    "part": "Part II. 인생 최대의 질문들",
-    "title": "전도서 1-11장",
-    "chapters": 11
+    "audio": "day163.mp3",
+    "title": "전도서 1-8장"
+  },
+  {
+    "date": "2027-07-10",
+    "day": 164,
+    "round": 2,
+    "audio": "day164.mp3",
+    "title": "전도서 9-12장, 시편 37-39편"
   },
   {
     "date": "2027-07-12",
-    "weekday": "월",
-    "day": 110,
+    "day": 165,
     "round": 2,
-    "roundDay": 6,
-    "displayDay": "2독 6일차",
-    "audioFile": "day6",
-    "step": "Step 3 (하)",
-    "part": "Part II. 인생 최대의 질문들",
-    "title": "전도서 12장, 시편 37-39장, 시편 41장, 욥기 1-3장, 시편 49장, 시편 73장, 시편 88장",
-    "chapters": 11
+    "audio": "day165.mp3",
+    "title": "시편 41편, 욥기 1-3장, 시편 49편, 시편 73편, 시편 88편"
   },
   {
     "date": "2027-07-13",
-    "weekday": "화",
-    "day": 111,
+    "day": 166,
     "round": 2,
-    "roundDay": 7,
-    "displayDay": "2독 7일차",
-    "audioFile": "day7",
-    "step": "Step 4 (상)",
-    "part": "Part II. 인생 최대의 질문들",
-    "title": "욥기 4-14장",
-    "chapters": 11
+    "audio": "day166.mp3",
+    "title": "욥기 4-11장"
+  },
+  {
+    "date": "2027-07-14",
+    "day": 167,
+    "round": 2,
+    "audio": "day167.mp3",
+    "title": "욥기 12-19장"
   },
   {
     "date": "2027-07-15",
-    "weekday": "목",
-    "day": 112,
+    "day": 168,
     "round": 2,
-    "roundDay": 8,
-    "displayDay": "2독 8일차",
-    "audioFile": "day8",
-    "step": "Step 4 (하)",
-    "part": "Part II. 인생 최대의 질문들",
-    "title": "욥기 15-26장",
-    "chapters": 12
+    "audio": "day168.mp3",
+    "title": "욥기 20-26장"
   },
   {
     "date": "2027-07-16",
-    "weekday": "금",
-    "day": 113,
+    "day": 169,
     "round": 2,
-    "roundDay": 9,
-    "displayDay": "2독 9일차",
-    "audioFile": "day9",
-    "step": "Step 5 (상)",
-    "part": "Part II. 인생 최대의 질문들",
-    "title": "에베소서 1-6장, 욥기 27-31장",
-    "chapters": 11
+    "audio": "day169.mp3",
+    "title": "에베소서 1-6장, 욥기 27-28장"
+  },
+  {
+    "date": "2027-07-17",
+    "day": 170,
+    "round": 2,
+    "audio": "day170.mp3",
+    "title": "욥기 29-35장"
   },
   {
     "date": "2027-07-19",
-    "weekday": "월",
-    "day": 114,
+    "day": 171,
     "round": 2,
-    "roundDay": 10,
-    "displayDay": "2독 10일차",
-    "audioFile": "day10",
-    "step": "Step 5 (하)",
-    "part": "Part II. 인생 최대의 질문들",
-    "title": "욥기 32-42장",
-    "chapters": 11
+    "audio": "day171.mp3",
+    "title": "욥기 36-42장"
   },
   {
     "date": "2027-07-20",
-    "weekday": "화",
-    "day": 115,
+    "day": 172,
     "round": 2,
-    "roundDay": 11,
-    "displayDay": "2독 11일차",
-    "audioFile": "day11",
-    "step": "Step 6 (상)",
-    "part": "Part II. 인생 최대의 질문들",
-    "title": "창세기 1-2장, 시편 1장, 시편 8장, 시편 19장, 시편 104장, 시편 148장, 창세기 3장, 시편 14장, 창세기 4장",
-    "chapters": 10
+    "audio": "day172.mp3",
+    "title": "창세기 1-2장, 시편 1편, 시편 8편, 시편 19편, 시편 104편, 시편 148편"
+  },
+  {
+    "date": "2027-07-21",
+    "day": 173,
+    "round": 2,
+    "audio": "day173.mp3",
+    "title": "창세기 3장, 시편 14편, 창세기 4-5장, 시편 10편, 창세기 6-7장"
   },
   {
     "date": "2027-07-22",
-    "weekday": "목",
-    "day": 116,
+    "day": 174,
     "round": 2,
-    "roundDay": 12,
-    "displayDay": "2독 12일차",
-    "audioFile": "day12",
-    "step": "Step 6 (하)",
-    "part": "Part II. 인생 최대의 질문들",
-    "title": "창세기 5장, 시편 10장, 창세기 6-7장, 시편 29장, 창세기 8-9장, 시편 9장, 시편 32-33장, 시편 65장",
-    "chapters": 11
+    "audio": "day174.mp3",
+    "title": "시편 29편, 창세기 8-9장, 시편 9편, 시편 32-33편, 시편 65편"
   },
   {
     "date": "2027-07-23",
-    "weekday": "금",
-    "day": 117,
+    "day": 175,
     "round": 2,
-    "roundDay": 13,
-    "displayDay": "2독 13일차",
-    "audioFile": "day13",
-    "step": "Step 7 (상)",
-    "part": "Part II. 인생 최대의 질문들",
-    "title": "요한복음 1-11장",
-    "chapters": 11
+    "audio": "day175.mp3",
+    "title": "요한복음 1-8장"
+  },
+  {
+    "date": "2027-07-24",
+    "day": 176,
+    "round": 2,
+    "audio": "day176.mp3",
+    "title": "요한복음 9-16장"
   },
   {
     "date": "2027-07-26",
-    "weekday": "월",
-    "day": 118,
+    "day": 177,
     "round": 2,
-    "roundDay": 14,
-    "displayDay": "2독 14일차",
-    "audioFile": "day14",
-    "step": "Step 7 (하)",
-    "part": "Part II. 인생 최대의 질문들",
-    "title": "요한복음 12-21장, 시편 22장, 시편 69장",
-    "chapters": 12
+    "audio": "day177.mp3",
+    "title": "요한복음 17-21장, 시편 22편, 시편 69편"
   },
   {
     "date": "2027-07-27",
-    "weekday": "화",
-    "day": 119,
+    "day": 178,
     "round": 2,
-    "roundDay": 15,
-    "displayDay": "2독 15일차",
-    "audioFile": "day15",
-    "step": "Step 8 (상)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "시편 2장, 창세기 10-19장",
-    "chapters": 11
+    "audio": "day178.mp3",
+    "title": "시편 2편, 창세기 10-16장"
+  },
+  {
+    "date": "2027-07-28",
+    "day": 179,
+    "round": 2,
+    "audio": "day179.mp3",
+    "title": "창세기 17-20장, 로마서 1-4장"
   },
   {
     "date": "2027-07-29",
-    "weekday": "목",
-    "day": 120,
+    "day": 180,
     "round": 2,
-    "roundDay": 16,
-    "displayDay": "2독 16일차",
-    "audioFile": "day16",
-    "step": "Step 8 (하)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "창세기 20장, 로마서 1-11장",
-    "chapters": 12
+    "audio": "day180.mp3",
+    "title": "로마서 5-11장"
   },
   {
     "date": "2027-07-30",
-    "weekday": "금",
-    "day": 121,
+    "day": 181,
     "round": 2,
-    "roundDay": 17,
-    "displayDay": "2독 17일차",
-    "audioFile": "day17",
-    "step": "Step 9 (상)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "갈라디아서 1-6장, 창세기 21-25장",
-    "chapters": 11
+    "audio": "day181.mp3",
+    "title": "갈라디아서 1-6장, 창세기 21-22장"
+  },
+  {
+    "date": "2027-07-31",
+    "day": 182,
+    "round": 2,
+    "audio": "day182.mp3",
+    "title": "창세기 23-27장, 로마서 12-13장"
   },
   {
     "date": "2027-08-02",
-    "weekday": "월",
-    "day": 122,
+    "day": 183,
     "round": 2,
-    "roundDay": 18,
-    "displayDay": "2독 18일차",
-    "audioFile": "day18",
-    "step": "Step 9 (하)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "창세기 26-27장, 로마서 12-16장, 시편 15장, 시편 131장, 시편 67장, 시편 86장",
-    "chapters": 11
+    "audio": "day183.mp3",
+    "title": "로마서 14-16장, 시편 15편, 시편 131편, 시편 67편, 시편 86편"
   },
   {
     "date": "2027-08-03",
-    "weekday": "화",
-    "day": 123,
+    "day": 184,
     "round": 2,
-    "roundDay": 19,
-    "displayDay": "2독 19일차",
-    "audioFile": "day19",
-    "step": "Step 10 (상)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "창세기 28-38장",
-    "chapters": 11
+    "audio": "day184.mp3",
+    "title": "창세기 28-35장"
+  },
+  {
+    "date": "2027-08-04",
+    "day": 185,
+    "round": 2,
+    "audio": "day185.mp3",
+    "title": "창세기 36-43장"
   },
   {
     "date": "2027-08-05",
-    "weekday": "목",
-    "day": 124,
+    "day": 186,
     "round": 2,
-    "roundDay": 20,
-    "displayDay": "2독 20일차",
-    "audioFile": "day20",
-    "step": "Step 10 (하)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "창세기 39-50장",
-    "chapters": 12
+    "audio": "day186.mp3",
+    "title": "창세기 44-50장"
   },
   {
     "date": "2027-08-06",
-    "weekday": "금",
-    "day": 125,
+    "day": 187,
     "round": 2,
-    "roundDay": 21,
-    "displayDay": "2독 21일차",
-    "audioFile": "day21",
-    "step": "Step 11 (상)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "출애굽기 1-11장",
-    "chapters": 11
+    "audio": "day187.mp3",
+    "title": "출애굽기 1-8장"
+  },
+  {
+    "date": "2027-08-07",
+    "day": 188,
+    "round": 2,
+    "audio": "day188.mp3",
+    "title": "출애굽기 9-15장, 시편 114편"
   },
   {
     "date": "2027-08-09",
-    "weekday": "월",
-    "day": 126,
+    "day": 189,
     "round": 2,
-    "roundDay": 22,
-    "displayDay": "2독 22일차",
-    "audioFile": "day22",
-    "step": "Step 11 (하)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "출애굽기 12-15장, 시편 114장, 시편 136장, 시편 77장, 출애굽기 16-18장, 시편 105장, 시편 78장",
-    "chapters": 12
+    "audio": "day189.mp3",
+    "title": "시편 136편, 시편 77편, 출애굽기 16-18장, 시편 105편, 시편 78편"
   },
   {
     "date": "2027-08-10",
-    "weekday": "화",
-    "day": 127,
+    "day": 190,
     "round": 2,
-    "roundDay": 23,
-    "displayDay": "2독 23일차",
-    "audioFile": "day23",
-    "step": "Step 12 (상)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "출애굽기 19-24장, 시편 99장, 출애굽기 25-29장",
-    "chapters": 12
+    "audio": "day190.mp3",
+    "title": "출애굽기 19-24장, 시편 99편, 출애굽기 25장"
+  },
+  {
+    "date": "2027-08-11",
+    "day": 191,
+    "round": 2,
+    "audio": "day191.mp3",
+    "title": "출애굽기 26-33장"
   },
   {
     "date": "2027-08-12",
-    "weekday": "목",
-    "day": 128,
+    "day": 192,
     "round": 2,
-    "roundDay": 24,
-    "displayDay": "2독 24일차",
-    "audioFile": "day24",
-    "step": "Step 12 (하)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "출애굽기 30-34장, 시편 97장, 출애굽기 35-40장",
-    "chapters": 12
+    "audio": "day192.mp3",
+    "title": "출애굽기 34장, 시편 97편, 출애굽기 35-40장"
   },
   {
     "date": "2027-08-13",
-    "weekday": "금",
-    "day": 129,
+    "day": 193,
     "round": 2,
-    "roundDay": 25,
-    "displayDay": "2독 25일차",
-    "audioFile": "day25",
-    "step": "Step 13 (상)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "히브리서 1-5장, 시편 95장, 시편 110장, 히브리서 6-9장",
-    "chapters": 11
+    "audio": "day193.mp3",
+    "title": "히브리서 1-5장, 시편 95편, 시편 110편, 히브리서 6장"
+  },
+  {
+    "date": "2027-08-14",
+    "day": 194,
+    "round": 2,
+    "audio": "day194.mp3",
+    "title": "히브리서 7-13장"
   },
   {
     "date": "2027-08-16",
-    "weekday": "월",
-    "day": 130,
+    "day": 195,
     "round": 2,
-    "roundDay": 26,
-    "displayDay": "2독 26일차",
-    "audioFile": "day26",
-    "step": "Step 13 (하)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "히브리서 10-13장, 야고보서 1-5장, 시편 117장, 시편 119장",
-    "chapters": 11
+    "audio": "day195.mp3",
+    "title": "야고보서 1-5장, 시편 117편, 시편 119편"
   },
   {
     "date": "2027-08-17",
-    "weekday": "화",
-    "day": 131,
+    "day": 196,
     "round": 2,
-    "roundDay": 27,
-    "displayDay": "2독 27일차",
-    "audioFile": "day27",
-    "step": "Step 14 (상)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "골로새서 1-4장, 레위기 1-5장, 시편 20장, 레위기 6장",
-    "chapters": 11
+    "audio": "day196.mp3",
+    "title": "골로새서 1-4장, 레위기 1-4장"
+  },
+  {
+    "date": "2027-08-18",
+    "day": 197,
+    "round": 2,
+    "audio": "day197.mp3",
+    "title": "레위기 5장, 시편 20편, 레위기 6-9장, 시편 50편, 레위기 10장"
   },
   {
     "date": "2027-08-19",
-    "weekday": "목",
-    "day": 132,
+    "day": 198,
     "round": 2,
-    "roundDay": 28,
-    "displayDay": "2독 28일차",
-    "audioFile": "day28",
-    "step": "Step 14 (하)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "레위기 7-9장, 시편 50장, 레위기 10-16장, 시편 103장",
-    "chapters": 12
+    "audio": "day198.mp3",
+    "title": "레위기 11-16장, 시편 103편"
   },
   {
     "date": "2027-08-20",
-    "weekday": "금",
-    "day": 133,
+    "day": 199,
     "round": 2,
-    "roundDay": 29,
-    "displayDay": "2독 29일차",
-    "audioFile": "day29",
-    "step": "Step 15 (상)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "요한일서 1-5장, 레위기 17-21장",
-    "chapters": 10
+    "audio": "day199.mp3",
+    "title": "요한1서 1-5장, 레위기 17-18장"
+  },
+  {
+    "date": "2027-08-21",
+    "day": 200,
+    "round": 2,
+    "audio": "day200.mp3",
+    "title": "레위기 19-25장"
   },
   {
     "date": "2027-08-23",
-    "weekday": "월",
-    "day": 134,
+    "day": 201,
     "round": 2,
-    "roundDay": 30,
-    "displayDay": "2독 30일차",
-    "audioFile": "day30",
-    "step": "Step 15 (하)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "레위기 22-25장, 빌레몬서 1장, 레위기 26-27장, 요한이서 1장, 요한삼서 1장, 잠언 31장",
-    "chapters": 10
+    "audio": "day201.mp3",
+    "title": "빌레몬서 1장, 레위기 26-27장, 요한2서 1장, 요한3서 1장, 잠언 31장"
   },
   {
     "date": "2027-08-24",
-    "weekday": "화",
-    "day": 135,
+    "day": 202,
     "round": 2,
-    "roundDay": 31,
-    "displayDay": "2독 31일차",
-    "audioFile": "day31",
-    "step": "Step 16 (상)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "민수기 1-4장, 고린도전서 1-6장, 민수기 5-6장",
-    "chapters": 12
+    "audio": "day202.mp3",
+    "title": "민수기 1-4장, 고린도전서 1-4장"
+  },
+  {
+    "date": "2027-08-25",
+    "day": 203,
+    "round": 2,
+    "audio": "day203.mp3",
+    "title": "고린도전서 5-6장, 민수기 5-10장"
   },
   {
     "date": "2027-08-26",
-    "weekday": "목",
-    "day": 136,
+    "day": 204,
     "round": 2,
-    "roundDay": 32,
-    "displayDay": "2독 32일차",
-    "audioFile": "day32",
-    "step": "Step 16 (하)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "민수기 7-17장, 유다서 1장",
-    "chapters": 12
+    "audio": "day204.mp3",
+    "title": "민수기 11-17장, 유다서 1장"
   },
   {
     "date": "2027-08-27",
-    "weekday": "금",
-    "day": 137,
+    "day": 205,
     "round": 2,
-    "roundDay": 33,
-    "displayDay": "2독 33일차",
-    "audioFile": "day33",
-    "step": "Step 17 (상)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "민수기 18-24장, 고린도전서 7-10장",
-    "chapters": 11
+    "audio": "day205.mp3",
+    "title": "민수기 18-24장, 고린도전서 7장"
+  },
+  {
+    "date": "2027-08-28",
+    "day": 206,
+    "round": 2,
+    "audio": "day206.mp3",
+    "title": "고린도전서 8-10장, 민수기 25-29장"
   },
   {
     "date": "2027-08-30",
-    "weekday": "월",
-    "day": 138,
+    "day": 207,
     "round": 2,
-    "roundDay": 34,
-    "displayDay": "2독 34일차",
-    "audioFile": "day34",
-    "step": "Step 17 (하)",
-    "part": "Part III. 하나님의 나라가 이 땅에 이루어지이다",
-    "title": "민수기 25-36장",
-    "chapters": 12
+    "audio": "day207.mp3",
+    "title": "민수기 30-36장"
   },
   {
     "date": "2027-08-31",
-    "weekday": "화",
-    "day": 139,
+    "day": 208,
     "round": 2,
-    "roundDay": 35,
-    "displayDay": "2독 35일차",
-    "audioFile": "day35",
-    "step": "Step 18 (상)",
-    "part": "Part IV. 하나님의 통치 안에 거하는 삶",
-    "title": "시편 81장, 고린도후서 1-10장",
-    "chapters": 11
+    "audio": "day208.mp3",
+    "title": "시편 81편, 고린도후서 1-7장"
+  },
+  {
+    "date": "2027-09-01",
+    "day": 209,
+    "round": 2,
+    "audio": "day209.mp3",
+    "title": "고린도후서 8-13장, 시편 68편"
   },
   {
     "date": "2027-09-02",
-    "weekday": "목",
-    "day": 140,
+    "day": 210,
     "round": 2,
-    "roundDay": 36,
-    "displayDay": "2독 36일차",
-    "audioFile": "day36",
-    "step": "Step 18 (하)",
-    "part": "Part IV. 하나님의 통치 안에 거하는 삶",
-    "title": "고린도후서 11-13장, 시편 68장, 시편 107장, 고린도전서 11-16장",
-    "chapters": 11
+    "audio": "day210.mp3",
+    "title": "시편 107편, 고린도전서 11-16장"
   },
   {
     "date": "2027-09-03",
-    "weekday": "금",
-    "day": 141,
+    "day": 211,
     "round": 2,
-    "roundDay": 37,
-    "displayDay": "2독 37일차",
-    "audioFile": "day37",
-    "step": "Step 19 (상)",
-    "part": "Part IV. 하나님의 통치 안에 거하는 삶",
-    "title": "시편 90장, 신명기 1-3장, 잠언 1-4장, 신명기 4-6장",
-    "chapters": 11
+    "audio": "day211.mp3",
+    "title": "시편 90편, 신명기 1-3장, 잠언 1-4장"
+  },
+  {
+    "date": "2027-09-04",
+    "day": 212,
+    "round": 2,
+    "audio": "day212.mp3",
+    "title": "신명기 4-6장, 잠언 5-7장, 신명기 7-8장"
   },
   {
     "date": "2027-09-06",
-    "weekday": "월",
-    "day": 142,
+    "day": 213,
     "round": 2,
-    "roundDay": 38,
-    "displayDay": "2독 38일차",
-    "audioFile": "day38",
-    "step": "Step 19 (하)",
-    "part": "Part IV. 하나님의 통치 안에 거하는 삶",
-    "title": "잠언 5-7장, 신명기 7-11장, 잠언 8-10장, 시편 91장",
-    "chapters": 12
+    "audio": "day213.mp3",
+    "title": "신명기 9-11장, 잠언 8-10장, 시편 91편"
   },
   {
     "date": "2027-09-07",
-    "weekday": "화",
-    "day": 143,
+    "day": 214,
     "round": 2,
-    "roundDay": 39,
-    "displayDay": "2독 39일차",
-    "audioFile": "day39",
-    "step": "Step 20 (상)",
-    "part": "Part IV. 하나님의 통치 안에 거하는 삶",
-    "title": "신명기 12-16장, 잠언 11-13장, 신명기 17-19장",
-    "chapters": 11
+    "audio": "day214.mp3",
+    "title": "신명기 12-16장, 잠언 11-13장"
+  },
+  {
+    "date": "2027-09-08",
+    "day": 215,
+    "round": 2,
+    "audio": "day215.mp3",
+    "title": "신명기 17-22장, 잠언 14-15장"
   },
   {
     "date": "2027-09-09",
-    "weekday": "목",
-    "day": 144,
+    "day": 216,
     "round": 2,
-    "roundDay": 40,
-    "displayDay": "2독 40일차",
-    "audioFile": "day40",
-    "step": "Step 20 (하)",
-    "part": "Part IV. 하나님의 통치 안에 거하는 삶",
-    "title": "신명기 20-22장, 잠언 14-15장, 신명기 23-26장, 잠언 16-18장",
-    "chapters": 12
+    "audio": "day216.mp3",
+    "title": "신명기 23-26장, 잠언 16-18장"
   },
   {
     "date": "2027-09-10",
-    "weekday": "금",
-    "day": 145,
+    "day": 217,
     "round": 2,
-    "roundDay": 41,
-    "displayDay": "2독 41일차",
-    "audioFile": "day41",
-    "step": "Step 21 (상)",
-    "part": "Part IV. 하나님의 통치 안에 거하는 삶",
-    "title": "신명기 27-30장, 잠언 19-24장, 신명기 31장",
-    "chapters": 11
+    "audio": "day217.mp3",
+    "title": "신명기 27-30장, 잠언 19-22장"
+  },
+  {
+    "date": "2027-09-11",
+    "day": 218,
+    "round": 2,
+    "audio": "day218.mp3",
+    "title": "잠언 23-24장, 신명기 31-32장, 잠언 25-28장"
   },
   {
     "date": "2027-09-13",
-    "weekday": "월",
-    "day": 146,
+    "day": 219,
     "round": 2,
-    "roundDay": 42,
-    "displayDay": "2독 42일차",
-    "audioFile": "day42",
-    "step": "Step 21 (하)",
-    "part": "Part IV. 하나님의 통치 안에 거하는 삶",
-    "title": "신명기 32장, 잠언 25-30장, 신명기 33-34장, 시편 111-112장, 시편 116장",
-    "chapters": 12
+    "audio": "day219.mp3",
+    "title": "잠언 29-30장, 신명기 33-34장, 시편 111-112편, 시편 116편"
   },
   {
     "date": "2027-09-14",
-    "weekday": "화",
-    "day": 147,
+    "day": 220,
     "round": 2,
-    "roundDay": 43,
-    "displayDay": "2독 43일차",
-    "audioFile": "day43",
-    "step": "Step 22 (상)",
-    "part": "Part IV. 하나님의 통치 안에 거하는 삶",
-    "title": "여호수아 1-12장",
-    "chapters": 12
+    "audio": "day220.mp3",
+    "title": "여호수아 1-8장"
+  },
+  {
+    "date": "2027-09-15",
+    "day": 221,
+    "round": 2,
+    "audio": "day221.mp3",
+    "title": "여호수아 9-16장"
   },
   {
     "date": "2027-09-16",
-    "weekday": "목",
-    "day": 148,
+    "day": 222,
     "round": 2,
-    "roundDay": 44,
-    "displayDay": "2독 44일차",
-    "audioFile": "day44",
-    "step": "Step 22 (하)",
-    "part": "Part IV. 하나님의 통치 안에 거하는 삶",
-    "title": "여호수아 13-24장",
-    "chapters": 12
+    "audio": "day222.mp3",
+    "title": "여호수아 17-24장"
   },
   {
     "date": "2027-09-17",
-    "weekday": "금",
-    "day": 149,
+    "day": 223,
     "round": 2,
-    "roundDay": 45,
-    "displayDay": "2독 45일차",
-    "audioFile": "day45",
-    "step": "Step 23 (상)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "사사기 1-11장",
-    "chapters": 11
+    "audio": "day223.mp3",
+    "title": "사사기 1-8장"
+  },
+  {
+    "date": "2027-09-18",
+    "day": 224,
+    "round": 2,
+    "audio": "day224.mp3",
+    "title": "사사기 9-15장"
   },
   {
     "date": "2027-09-20",
-    "weekday": "월",
-    "day": 150,
+    "day": 225,
     "round": 2,
-    "roundDay": 46,
-    "displayDay": "2독 46일차",
-    "audioFile": "day46",
-    "step": "Step 23 (하)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "사사기 12-16장, 시편 106장, 사사기 17-21장",
-    "chapters": 11
+    "audio": "day225.mp3",
+    "title": "사사기 16장, 시편 106편, 사사기 17-21장"
   },
   {
     "date": "2027-09-21",
-    "weekday": "화",
-    "day": 151,
+    "day": 226,
     "round": 2,
-    "roundDay": 47,
-    "displayDay": "2독 47일차",
-    "audioFile": "day47",
-    "step": "Step 24 (상)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "룻기 1-4장, 사무엘상 1-2장, 시편 113장, 사무엘상 3-6장",
-    "chapters": 11
+    "audio": "day226.mp3",
+    "title": "룻기 1-4장, 사무엘상 1-2장, 시편 113편, 사무엘상 3장"
+  },
+  {
+    "date": "2027-09-22",
+    "day": 227,
+    "round": 2,
+    "audio": "day227.mp3",
+    "title": "사무엘상 4-10장"
   },
   {
     "date": "2027-09-23",
-    "weekday": "목",
-    "day": 152,
+    "day": 228,
     "round": 2,
-    "roundDay": 48,
-    "displayDay": "2독 48일차",
-    "audioFile": "day48",
-    "step": "Step 24 (하)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "사무엘상 7-16장, 시편 23장",
-    "chapters": 11
+    "audio": "day228.mp3",
+    "title": "사무엘상 11-16장, 시편 23편"
   },
   {
     "date": "2027-09-24",
-    "weekday": "금",
-    "day": 153,
+    "day": 229,
     "round": 2,
-    "roundDay": 49,
-    "displayDay": "2독 49일차",
-    "audioFile": "day49",
-    "step": "Step 25 (상)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "역대상 1-2장, 마태복음 1-9장",
-    "chapters": 11
+    "audio": "day229.mp3",
+    "title": "역대상 1-2장, 마태복음 1-6장"
+  },
+  {
+    "date": "2027-09-25",
+    "day": 230,
+    "round": 2,
+    "audio": "day230.mp3",
+    "title": "마태복음 7-13장"
   },
   {
     "date": "2027-09-27",
-    "weekday": "월",
-    "day": 154,
+    "day": 231,
     "round": 2,
-    "roundDay": 50,
-    "displayDay": "2독 50일차",
-    "audioFile": "day50",
-    "step": "Step 25 (하)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "마태복음 10-20장",
-    "chapters": 11
+    "audio": "day231.mp3",
+    "title": "마태복음 14-20장"
   },
   {
     "date": "2027-09-28",
-    "weekday": "화",
-    "day": 155,
+    "day": 232,
     "round": 2,
-    "roundDay": 51,
-    "displayDay": "2독 51일차",
-    "audioFile": "day51",
-    "step": "Step 26 (상)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "시편 118장, 마태복음 21-28장, 역대상 3-5장",
-    "chapters": 12
+    "audio": "day232.mp3",
+    "title": "시편 118편, 마태복음 21-27장"
+  },
+  {
+    "date": "2027-09-29",
+    "day": 233,
+    "round": 2,
+    "audio": "day233.mp3",
+    "title": "마태복음 28장, 역대상 3-9장"
   },
   {
     "date": "2027-09-30",
-    "weekday": "목",
-    "day": 156,
+    "day": 234,
     "round": 2,
-    "roundDay": 52,
-    "displayDay": "2독 52일차",
-    "audioFile": "day52",
-    "step": "Step 26 (하)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "역대상 6-9장, 시편 139장, 사무엘상 17-19장, 시편 59장, 사무엘상 20장, 시편 11장, 시편 141장",
-    "chapters": 12
+    "audio": "day234.mp3",
+    "title": "시편 139편, 사무엘상 17-19장, 시편 59편, 사무엘상 20장, 시편 11편, 시편 141편"
   },
   {
     "date": "2027-10-01",
-    "weekday": "금",
-    "day": 157,
+    "day": 235,
     "round": 2,
-    "roundDay": 53,
-    "displayDay": "2독 53일차",
-    "audioFile": "day53",
-    "step": "Step 27 (상)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "사무엘상 21장, 시편 56장, 시편 34장, 시편 27장, 사무엘상 22장, 시편 142장, 시편 52장, 시편 58장, 시편 12장, 사무엘상 23장, 시편 54장, 시편 70장",
-    "chapters": 12
+    "audio": "day235.mp3",
+    "title": "사무엘상 21장, 시편 56편, 시편 34편, 시편 27편, 사무엘상 22장, 시편 142편, 시편 52편, 시편 58편"
+  },
+  {
+    "date": "2027-10-02",
+    "day": 236,
+    "round": 2,
+    "audio": "day236.mp3",
+    "title": "시편 12편, 사무엘상 23장, 시편 54편, 시편 70편, 사무엘상 24장, 시편 57편, 시편 31편, 시편 26편"
   },
   {
     "date": "2027-10-04",
-    "weekday": "월",
-    "day": 158,
+    "day": 237,
     "round": 2,
-    "roundDay": 54,
-    "displayDay": "2독 54일차",
-    "audioFile": "day54",
-    "step": "Step 27 (하)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "사무엘상 24장, 시편 57장, 시편 31장, 시편 26장, 시편 40장, 사무엘상 25장, 시편 53장, 사무엘상 26장, 시편 7장, 시편 17장, 시편 35-36장",
-    "chapters": 12
+    "audio": "day237.mp3",
+    "title": "시편 40편, 사무엘상 25장, 시편 53편, 사무엘상 26장, 시편 7편, 시편 17편, 시편 35-36편"
   },
   {
     "date": "2027-10-05",
-    "weekday": "화",
-    "day": 159,
+    "day": 238,
     "round": 2,
-    "roundDay": 55,
-    "displayDay": "2독 55일차",
-    "audioFile": "day55",
-    "step": "Step 28 (상)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "사무엘상 27-30장, 시편 6장, 시편 13장, 사무엘상 31장, 시편 28장, 사무엘하 1장, 역대상 10장, 사무엘하 2장",
-    "chapters": 11
+    "audio": "day238.mp3",
+    "title": "사무엘상 27-30장, 시편 6편, 시편 13편, 사무엘상 31장, 시편 28편"
+  },
+  {
+    "date": "2027-10-06",
+    "day": 239,
+    "round": 2,
+    "audio": "day239.mp3",
+    "title": "사무엘하 1장, 역대상 10장, 사무엘하 2-5장, 역대상 11-12장"
   },
   {
     "date": "2027-10-07",
-    "weekday": "목",
-    "day": 160,
+    "day": 240,
     "round": 2,
-    "roundDay": 56,
-    "displayDay": "2독 56일차",
-    "audioFile": "day56",
-    "step": "Step 28 (하)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "사무엘하 3-5장, 역대상 11-15장, 사무엘하 6장, 역대상 16장, 시편 98장, 시편 16장",
-    "chapters": 12
+    "audio": "day240.mp3",
+    "title": "역대상 13-15장, 사무엘하 6장, 역대상 16장, 시편 98편, 시편 16편"
   },
   {
     "date": "2027-10-08",
-    "weekday": "금",
-    "day": 161,
+    "day": 241,
     "round": 2,
-    "roundDay": 57,
-    "displayDay": "2독 57일차",
-    "audioFile": "day57",
-    "step": "Step 29 (상)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "시편 24장, 사무엘하 7장, 역대상 17장, 시편 89장, 시편 132장, 시편 101장, 시편 96장, 사무엘하 8-10장, 역대상 18장",
-    "chapters": 11
+    "audio": "day241.mp3",
+    "title": "시편 24편, 사무엘하 7장, 역대상 17장, 시편 89편, 시편 132편, 시편 101편, 시편 96편, 사무엘하 8장"
+  },
+  {
+    "date": "2027-10-09",
+    "day": 242,
+    "round": 2,
+    "audio": "day242.mp3",
+    "title": "사무엘하 9-10장, 역대상 18-20장, 시편 60편, 시편 21편"
   },
   {
     "date": "2027-10-11",
-    "weekday": "월",
-    "day": 162,
+    "day": 243,
     "round": 2,
-    "roundDay": 58,
-    "displayDay": "2독 58일차",
-    "audioFile": "day58",
-    "step": "Step 29 (하)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "역대상 19-20장, 시편 60장, 시편 21장, 시편 66장, 사무엘하 11-12장, 시편 51장, 시편 25장, 역대상 21-22장",
-    "chapters": 11
+    "audio": "day243.mp3",
+    "title": "시편 66편, 사무엘하 11-12장, 시편 51편, 시편 25편, 역대상 21-22장"
   },
   {
     "date": "2027-10-12",
-    "weekday": "화",
-    "day": 163,
+    "day": 244,
     "round": 2,
-    "roundDay": 59,
-    "displayDay": "2독 59일차",
-    "audioFile": "day59",
-    "step": "Step 30 (상)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "사무엘하 13-14장, 시편 62장, 시편 64장, 사무엘하 15장, 시편 3장, 사무엘하 16장, 시편 63장, 시편 55장, 시편 109장, 사무엘하 17장",
-    "chapters": 11
+    "audio": "day244.mp3",
+    "title": "사무엘하 13-14장, 시편 62편, 시편 64편, 사무엘하 15장, 시편 3편, 사무엘하 16장, 시편 63편"
+  },
+  {
+    "date": "2027-10-13",
+    "day": 245,
+    "round": 2,
+    "audio": "day245.mp3",
+    "title": "시편 55편, 시편 109편, 사무엘하 17장, 시편 4편, 사무엘하 18장, 시편 143편, 사무엘하 19장"
   },
   {
     "date": "2027-10-14",
-    "weekday": "목",
-    "day": 164,
+    "day": 246,
     "round": 2,
-    "roundDay": 60,
-    "displayDay": "2독 60일차",
-    "audioFile": "day60",
-    "step": "Step 30 (하)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "시편 4장, 사무엘하 18장, 시편 143장, 사무엘하 19장, 시편 5장, 시편 61장, 시편 71장, 사무엘하 20-22장, 시편 18장",
-    "chapters": 11
+    "audio": "day246.mp3",
+    "title": "시편 5편, 시편 61편, 시편 71편, 사무엘하 20-22장, 시편 18편"
   },
   {
     "date": "2027-10-15",
-    "weekday": "금",
-    "day": 165,
+    "day": 247,
     "round": 2,
-    "roundDay": 61,
-    "displayDay": "2독 61일차",
-    "audioFile": "day61",
-    "step": "Step 31 (상)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "사무엘하 23-24장, 시편 30장, 시편 144장, 시편 140장, 시편 138장, 역대상 23-27장",
-    "chapters": 11
+    "audio": "day247.mp3",
+    "title": "사무엘하 23-24장, 시편 30편, 시편 144편, 시편 140편, 시편 138편, 역대상 23-24장"
+  },
+  {
+    "date": "2027-10-16",
+    "day": 248,
+    "round": 2,
+    "audio": "day248.mp3",
+    "title": "역대상 25-29장, 시편 145편, 열왕기상 1-2장"
   },
   {
     "date": "2027-10-18",
-    "weekday": "월",
-    "day": 166,
+    "day": 249,
     "round": 2,
-    "roundDay": 62,
-    "displayDay": "2독 62일차",
-    "audioFile": "day62",
-    "step": "Step 31 (하)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "역대상 28-29장, 시편 145장, 열왕기상 1-3장, 시편 72장, 열왕기상 4-8장",
-    "chapters": 12
+    "audio": "day249.mp3",
+    "title": "열왕기상 3장, 시편 72편, 열왕기상 4-8장"
   },
   {
     "date": "2027-10-19",
-    "weekday": "화",
-    "day": 167,
+    "day": 250,
     "round": 2,
-    "roundDay": 63,
-    "displayDay": "2독 63일차",
-    "audioFile": "day63",
-    "step": "Step 32 (상)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "시편 93장, 아가 1-8장, 역대하 1-2장",
-    "chapters": 11
+    "audio": "day250.mp3",
+    "title": "시편 93편, 아가 1-7장"
+  },
+  {
+    "date": "2027-10-20",
+    "day": 251,
+    "round": 2,
+    "audio": "day251.mp3",
+    "title": "아가 8장, 역대하 1-6장"
   },
   {
     "date": "2027-10-21",
-    "weekday": "목",
-    "day": 168,
+    "day": 252,
     "round": 2,
-    "roundDay": 64,
-    "displayDay": "2독 64일차",
-    "audioFile": "day64",
-    "step": "Step 32 (하)",
-    "part": "Part V. 이스라엘 왕국이 시작되다",
-    "title": "역대하 3-9장, 열왕기상 9-10장, 시편 45장, 열왕기상 11장",
-    "chapters": 11
+    "audio": "day252.mp3",
+    "title": "역대하 7-9장, 열왕기상 9-10장, 시편 45편, 열왕기상 11장"
   },
   {
     "date": "2027-10-22",
-    "weekday": "금",
-    "day": 169,
+    "day": 253,
     "round": 2,
-    "roundDay": 65,
-    "displayDay": "2독 65일차",
-    "audioFile": "day65",
-    "step": "Step 33 (상)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "열왕기상 12장, 역대하 10-11장, 열왕기상 13-14장, 역대하 12-13장, 열왕기상 15장, 역대하 14-16장",
-    "chapters": 11
+    "audio": "day253.mp3",
+    "title": "열왕기상 12장, 역대하 10-11장, 열왕기상 13-14장, 역대하 12-13장, 열왕기상 15장"
+  },
+  {
+    "date": "2027-10-23",
+    "day": 254,
+    "round": 2,
+    "audio": "day254.mp3",
+    "title": "역대하 14-16장, 열왕기상 16-20장"
   },
   {
     "date": "2027-10-25",
-    "weekday": "월",
-    "day": 170,
+    "day": 255,
     "round": 2,
-    "roundDay": 66,
-    "displayDay": "2독 66일차",
-    "audioFile": "day66",
-    "step": "Step 33 (하)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "열왕기상 16-21장, 역대하 17장, 열왕기상 22장, 역대하 18-20장, 시편 83장",
-    "chapters": 12
+    "audio": "day255.mp3",
+    "title": "열왕기상 21장, 역대하 17장, 열왕기상 22장, 역대하 18-20장, 시편 83편"
   },
   {
     "date": "2027-10-26",
-    "weekday": "화",
-    "day": 171,
+    "day": 256,
     "round": 2,
-    "roundDay": 67,
-    "displayDay": "2독 67일차",
-    "audioFile": "day67",
-    "step": "Step 34 (상)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "열왕기하 1-8장, 역대하 21-22장, 열왕기하 9장",
-    "chapters": 11
+    "audio": "day256.mp3",
+    "title": "열왕기하 1-8장"
+  },
+  {
+    "date": "2027-10-27",
+    "day": 257,
+    "round": 2,
+    "audio": "day257.mp3",
+    "title": "역대하 21-22장, 열왕기하 9-11장, 역대하 23장, 열왕기하 12장, 역대하 24장"
   },
   {
     "date": "2027-10-28",
-    "weekday": "목",
-    "day": 172,
+    "day": 258,
     "round": 2,
-    "roundDay": 68,
-    "displayDay": "2독 68일차",
-    "audioFile": "day68",
-    "step": "Step 34 (하)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "열왕기하 10-11장, 역대하 23장, 열왕기하 12장, 역대하 24장, 열왕기하 13-14장, 역대하 25장, 요나 1-4장",
-    "chapters": 12
+    "audio": "day258.mp3",
+    "title": "열왕기하 13-14장, 역대하 25장, 요나 1-4장"
   },
   {
     "date": "2027-10-29",
-    "weekday": "금",
-    "day": 173,
+    "day": 259,
     "round": 2,
-    "roundDay": 69,
-    "displayDay": "2독 69일차",
-    "audioFile": "day69",
-    "step": "Step 35 (상)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "역대하 26장, 열왕기하 15장, 아모스 1-5장, 시편 82장, 아모스 6-9장",
-    "chapters": 12
+    "audio": "day259.mp3",
+    "title": "역대하 26장, 열왕기하 15장, 아모스 1-5장, 시편 82편, 아모스 6장"
+  },
+  {
+    "date": "2027-10-30",
+    "day": 260,
+    "round": 2,
+    "audio": "day260.mp3",
+    "title": "아모스 7-9장, 호세아 1-3장, 이사야 1-2장"
   },
   {
     "date": "2027-11-01",
-    "weekday": "월",
-    "day": 174,
+    "day": 261,
     "round": 2,
-    "roundDay": 70,
-    "displayDay": "2독 70일차",
-    "audioFile": "day70",
-    "step": "Step 35 (하)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "호세아 1-3장, 이사야 1-6장, 미가 1-4장",
-    "chapters": 13
+    "audio": "day261.mp3",
+    "title": "이사야 3-6장, 미가 1-4장"
   },
   {
     "date": "2027-11-02",
-    "weekday": "화",
-    "day": 175,
+    "day": 262,
     "round": 2,
-    "roundDay": 71,
-    "displayDay": "2독 71일차",
-    "audioFile": "day71",
-    "step": "Step 36 (상)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "역대하 27-28장, 열왕기하 16장, 이사야 7-8장, 미가 5-7장, 시편 46장, 이사야 9-11장",
-    "chapters": 12
+    "audio": "day262.mp3",
+    "title": "역대하 27-28장, 열왕기하 16장, 이사야 7-8장, 미가 5-7장, 시편 46편"
+  },
+  {
+    "date": "2027-11-03",
+    "day": 263,
+    "round": 2,
+    "audio": "day263.mp3",
+    "title": "이사야 9-12장, 호세아 4-7장"
   },
   {
     "date": "2027-11-04",
-    "weekday": "목",
-    "day": 176,
+    "day": 264,
     "round": 2,
-    "roundDay": 72,
-    "displayDay": "2독 72일차",
-    "audioFile": "day72",
-    "step": "Step 36 (하)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "이사야 12장, 호세아 4-14장, 열왕기하 17장",
-    "chapters": 13
+    "audio": "day264.mp3",
+    "title": "호세아 8-14장, 열왕기하 17장"
   },
   {
     "date": "2027-11-05",
-    "weekday": "금",
-    "day": 177,
+    "day": 265,
     "round": 2,
-    "roundDay": 73,
-    "displayDay": "2독 73일차",
-    "audioFile": "day73",
-    "step": "Step 37 (상)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "역대하 29-31장, 열왕기하 18장, 시편 42-44장, 시편 80장, 이사야 13-14장",
-    "chapters": 10
+    "audio": "day265.mp3",
+    "title": "역대하 29-31장, 열왕기하 18장, 시편 42-44편"
+  },
+  {
+    "date": "2027-11-06",
+    "day": 266,
+    "round": 2,
+    "audio": "day266.mp3",
+    "title": "시편 80편, 이사야 13-18장"
   },
   {
     "date": "2027-11-08",
-    "weekday": "월",
-    "day": 178,
+    "day": 267,
     "round": 2,
-    "roundDay": 74,
-    "displayDay": "2독 74일차",
-    "audioFile": "day74",
-    "step": "Step 37 (하)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "이사야 15-23장, 시편 47장, 시편 75장",
-    "chapters": 11
+    "audio": "day267.mp3",
+    "title": "이사야 19-23장, 시편 47편, 시편 75편"
   },
   {
     "date": "2027-11-09",
-    "weekday": "화",
-    "day": 179,
+    "day": 268,
     "round": 2,
-    "roundDay": 75,
-    "displayDay": "2독 75일차",
-    "audioFile": "day75",
-    "step": "Step 38 (상)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "역대하 32장, 이사야 24-34장",
-    "chapters": 12
+    "audio": "day268.mp3",
+    "title": "역대하 32장, 이사야 24-30장"
+  },
+  {
+    "date": "2027-11-10",
+    "day": 269,
+    "round": 2,
+    "audio": "day269.mp3",
+    "title": "이사야 31-36장, 열왕기하 19장, 이사야 37장"
   },
   {
     "date": "2027-11-11",
-    "weekday": "목",
-    "day": 180,
+    "day": 270,
     "round": 2,
-    "roundDay": 76,
-    "displayDay": "2독 76일차",
-    "audioFile": "day76",
-    "step": "Step 38 (하)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "이사야 35-36장, 열왕기하 19장, 이사야 37장, 시편 48장, 시편 76장, 시편 115장, 이사야 38-39장, 열왕기하 20-21장, 역대하 33장",
-    "chapters": 12
+    "audio": "day270.mp3",
+    "title": "시편 48편, 시편 76편, 시편 115편, 이사야 38-39장, 열왕기하 20-21장, 역대하 33장"
   },
   {
     "date": "2027-11-12",
-    "weekday": "금",
-    "day": 181,
+    "day": 271,
     "round": 2,
-    "roundDay": 77,
-    "displayDay": "2독 77일차",
-    "audioFile": "day77",
-    "step": "Step 39 (상)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "스바냐 1-3장, 예레미야 1-6장, 나훔 1장",
-    "chapters": 10
+    "audio": "day271.mp3",
+    "title": "스바냐 1-3장, 예레미야 1-4장"
+  },
+  {
+    "date": "2027-11-13",
+    "day": 272,
+    "round": 2,
+    "audio": "day272.mp3",
+    "title": "예레미야 5-6장, 나훔 1-3장, 역대하 34장, 열왕기하 22장"
   },
   {
     "date": "2027-11-15",
-    "weekday": "월",
-    "day": 182,
+    "day": 273,
     "round": 2,
-    "roundDay": 78,
-    "displayDay": "2독 78일차",
-    "audioFile": "day78",
-    "step": "Step 39 (하)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "나훔 2-3장, 역대하 34장, 열왕기하 22-23장, 역대하 35장, 하박국 1-3장, 시편 94장",
-    "chapters": 10
+    "audio": "day273.mp3",
+    "title": "열왕기하 23장, 역대하 35장, 하박국 1-3장, 시편 94편"
   },
   {
     "date": "2027-11-16",
-    "weekday": "화",
-    "day": 183,
+    "day": 274,
     "round": 2,
-    "roundDay": 79,
-    "displayDay": "2독 79일차",
-    "audioFile": "day79",
-    "step": "Step 40 (상)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "예레미야 22장, 예레미야 26장, 예레미야 7-15장",
-    "chapters": 11
+    "audio": "day274.mp3",
+    "title": "예레미야 22장, 예레미야 26장, 예레미야 7-12장"
+  },
+  {
+    "date": "2027-11-17",
+    "day": 275,
+    "round": 2,
+    "audio": "day275.mp3",
+    "title": "예레미야 13-19장"
   },
   {
     "date": "2027-11-18",
-    "weekday": "목",
-    "day": 184,
+    "day": 276,
     "round": 2,
-    "roundDay": 80,
-    "displayDay": "2독 80일차",
-    "audioFile": "day80",
-    "step": "Step 40 (하)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "예레미야 16-20장, 예레미야 23장, 예레미야 25장, 예레미야 45장, 예레미야 36장, 예레미야 35장, 열왕기하 24장",
-    "chapters": 11
+    "audio": "day276.mp3",
+    "title": "예레미야 20장, 예레미야 23장, 예레미야 25장, 예레미야 45장, 예레미야 36장, 예레미야 35장, 열왕기하 24장"
   },
   {
     "date": "2027-11-19",
-    "weekday": "금",
-    "day": 185,
+    "day": 277,
     "round": 2,
-    "roundDay": 81,
-    "displayDay": "2독 81일차",
-    "audioFile": "day81",
-    "step": "Step 41 (상)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "예레미야 24장, 예레미야 29장, 다니엘 1-4장, 예레미야 27-28장, 에스겔 1-3장",
-    "chapters": 11
+    "audio": "day277.mp3",
+    "title": "예레미야 24장, 예레미야 29장, 다니엘 1-4장, 예레미야 27-28장"
+  },
+  {
+    "date": "2027-11-20",
+    "day": 278,
+    "round": 2,
+    "audio": "day278.mp3",
+    "title": "에스겔 1-8장"
   },
   {
     "date": "2027-11-22",
-    "weekday": "월",
-    "day": 186,
+    "day": 279,
     "round": 2,
-    "roundDay": 82,
-    "displayDay": "2독 82일차",
-    "audioFile": "day82",
-    "step": "Step 41 (하)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "에스겔 4-15장",
-    "chapters": 12
+    "audio": "day279.mp3",
+    "title": "에스겔 9-15장"
   },
   {
     "date": "2027-11-23",
-    "weekday": "화",
-    "day": 187,
+    "day": 280,
     "round": 2,
-    "roundDay": 83,
-    "displayDay": "2독 83일차",
-    "audioFile": "day83",
-    "step": "Step 42 (상)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "에스겔 16-24장, 예레미야 21장, 예레미야 34장, 예레미야 37장",
-    "chapters": 12
+    "audio": "day280.mp3",
+    "title": "에스겔 16-24장"
+  },
+  {
+    "date": "2027-11-24",
+    "day": 281,
+    "round": 2,
+    "audio": "day281.mp3",
+    "title": "예레미야 21장, 예레미야 34장, 예레미야 37장, 에스겔 25-29장"
   },
   {
     "date": "2027-11-25",
-    "weekday": "목",
-    "day": 188,
+    "day": 282,
     "round": 2,
-    "roundDay": 84,
-    "displayDay": "2독 84일차",
-    "audioFile": "day84",
-    "step": "Step 42 (하)",
-    "part": "Part VI. 분열된 왕국, 분리된 왕국",
-    "title": "에스겔 25-32장, 예레미야 30-33장, 예레미야 38장",
-    "chapters": 13
+    "audio": "day282.mp3",
+    "title": "에스겔 30-32장, 예레미야 30-33장, 예레미야 38장"
   },
   {
     "date": "2027-11-26",
-    "weekday": "금",
-    "day": 189,
+    "day": 283,
     "round": 2,
-    "roundDay": 85,
-    "displayDay": "2독 85일차",
-    "audioFile": "day85",
-    "step": "Step 43 (상)",
-    "part": "Part VII. 절망 속에서 보는 소망",
-    "title": "예레미야 39장, 열왕기하 25장, 시편 74장, 시편 79장, 오바댜 1장, 시편 137장, 예레미야 40-44장",
-    "chapters": 11
+    "audio": "day283.mp3",
+    "title": "예레미야 39장, 열왕기하 25장, 시편 74편, 시편 79편, 오바댜 1장, 시편 137편, 예레미야 40-41장"
+  },
+  {
+    "date": "2027-11-27",
+    "day": 284,
+    "round": 2,
+    "audio": "day284.mp3",
+    "title": "예레미야 42-44장, 예레미야 46-50장"
   },
   {
     "date": "2027-11-29",
-    "weekday": "월",
-    "day": 190,
+    "day": 285,
     "round": 2,
-    "roundDay": 86,
-    "displayDay": "2독 86일차",
-    "audioFile": "day86",
-    "step": "Step 43 (하)",
-    "part": "Part VII. 절망 속에서 보는 소망",
-    "title": "예레미야 46-52장, 예레미야애가 1-5장",
-    "chapters": 12
+    "audio": "day285.mp3",
+    "title": "예레미야 51-52장, 예레미야애가 1-5장"
   },
   {
     "date": "2027-11-30",
-    "weekday": "화",
-    "day": 191,
+    "day": 286,
     "round": 2,
-    "roundDay": 87,
-    "displayDay": "2독 87일차",
-    "audioFile": "day87",
-    "step": "Step 44 (상)",
-    "part": "Part VII. 절망 속에서 보는 소망",
-    "title": "다니엘 7-8장, 요한계시록 1-10장",
-    "chapters": 12
+    "audio": "day286.mp3",
+    "title": "다니엘 7-8장, 요한계시록 1-6장"
+  },
+  {
+    "date": "2027-12-01",
+    "day": 287,
+    "round": 2,
+    "audio": "day287.mp3",
+    "title": "요한계시록 7-14장"
   },
   {
     "date": "2027-12-02",
-    "weekday": "목",
-    "day": 192,
+    "day": 288,
     "round": 2,
-    "roundDay": 88,
-    "displayDay": "2독 88일차",
-    "audioFile": "day88",
-    "step": "Step 44 (하)",
-    "part": "Part VII. 절망 속에서 보는 소망",
-    "title": "요한계시록 11-22장",
-    "chapters": 12
+    "audio": "day288.mp3",
+    "title": "요한계시록 15-22장"
   },
   {
     "date": "2027-12-03",
-    "weekday": "금",
-    "day": 193,
+    "day": 289,
     "round": 2,
-    "roundDay": 89,
-    "displayDay": "2독 89일차",
-    "audioFile": "day89",
-    "step": "Step 45 (상)",
-    "part": "Part VII. 절망 속에서 보는 소망",
-    "title": "에스겔 33-42장",
-    "chapters": 10
+    "audio": "day289.mp3",
+    "title": "에스겔 33-39장"
+  },
+  {
+    "date": "2027-12-04",
+    "day": 290,
+    "round": 2,
+    "audio": "day290.mp3",
+    "title": "에스겔 40-46장"
   },
   {
     "date": "2027-12-06",
-    "weekday": "월",
-    "day": 194,
+    "day": 291,
     "round": 2,
-    "roundDay": 90,
-    "displayDay": "2독 90일차",
-    "audioFile": "day90",
-    "step": "Step 45 (하)",
-    "part": "Part VII. 절망 속에서 보는 소망",
-    "title": "에스겔 43-48장, 다니엘 5-6장, 다니엘 9장, 시편 102장, 역대하 36장",
-    "chapters": 11
+    "audio": "day291.mp3",
+    "title": "에스겔 47-48장, 다니엘 5-6장, 다니엘 9장, 시편 102편, 역대하 36장"
   },
   {
     "date": "2027-12-07",
-    "weekday": "화",
-    "day": 195,
+    "day": 292,
     "round": 2,
-    "roundDay": 91,
-    "displayDay": "2독 91일차",
-    "audioFile": "day91",
-    "step": "Step 46 (상)",
-    "part": "Part VII. 절망 속에서 보는 소망",
-    "title": "이사야 40-45장, 에스라 1장, 시편 126장, 이사야 46-48장",
-    "chapters": 11
+    "audio": "day292.mp3",
+    "title": "이사야 40-45장, 에스라 1장, 시편 126편"
+  },
+  {
+    "date": "2027-12-08",
+    "day": 293,
+    "round": 2,
+    "audio": "day293.mp3",
+    "title": "이사야 46-53장"
   },
   {
     "date": "2027-12-09",
-    "weekday": "목",
-    "day": 196,
+    "day": 294,
     "round": 2,
-    "roundDay": 92,
-    "displayDay": "2독 92일차",
-    "audioFile": "day92",
-    "step": "Step 46 (하)",
-    "part": "Part VII. 절망 속에서 보는 소망",
-    "title": "이사야 49-55장, 시편 84장, 에스라 2장, 시편 122장, 에스라 3장, 시편 85장",
-    "chapters": 12
+    "audio": "day294.mp3",
+    "title": "이사야 54-55장, 시편 84편, 에스라 2장, 시편 122편, 에스라 3장, 시편 85편"
   },
   {
     "date": "2027-12-10",
-    "weekday": "금",
-    "day": 197,
+    "day": 295,
     "round": 2,
-    "roundDay": 93,
-    "displayDay": "2독 93일차",
-    "audioFile": "day93",
-    "step": "Step 47 (상)",
-    "part": "Part VII. 절망 속에서 보는 소망",
-    "title": "에스라 4장, 시편 124장, 시편 146장, 학개 1장, 시편 127장, 학개 2장, 스가랴 1-5장",
-    "chapters": 11
+    "audio": "day295.mp3",
+    "title": "에스라 4장, 시편 124편, 시편 146편, 학개 1장, 시편 127편, 학개 2장, 스가랴 1-2장"
+  },
+  {
+    "date": "2027-12-11",
+    "day": 296,
+    "round": 2,
+    "audio": "day296.mp3",
+    "title": "스가랴 3-6장, 시편 121편, 에스라 5장, 스가랴 7-8장"
   },
   {
     "date": "2027-12-13",
-    "weekday": "월",
-    "day": 198,
+    "day": 297,
     "round": 2,
-    "roundDay": 94,
-    "displayDay": "2독 94일차",
-    "audioFile": "day94",
-    "step": "Step 47 (하)",
-    "part": "Part VII. 절망 속에서 보는 소망",
-    "title": "스가랴 6장, 시편 121장, 에스라 5장, 스가랴 7-8장, 시편 128장, 에스라 6장, 시편 147장, 시편 87장, 시편 100장, 시편 134장, 시편 92장",
-    "chapters": 12
+    "audio": "day297.mp3",
+    "title": "시편 128편, 에스라 6장, 시편 147편, 시편 87편, 시편 100편, 시편 134편, 시편 92편"
   },
   {
     "date": "2027-12-14",
-    "weekday": "화",
-    "day": 199,
+    "day": 298,
     "round": 2,
-    "roundDay": 95,
-    "displayDay": "2독 95일차",
-    "audioFile": "day95",
-    "step": "Step 48 (상)",
-    "part": "Part VIII. 메시아가 오시다",
-    "title": "시편 120장, 에스더 1-4장, 시편 129장, 에스더 5-10장",
-    "chapters": 12
+    "audio": "day298.mp3",
+    "title": "시편 120편, 에스더 1-4장, 시편 129편, 에스더 5-7장"
+  },
+  {
+    "date": "2027-12-15",
+    "day": 299,
+    "round": 2,
+    "audio": "day299.mp3",
+    "title": "에스더 8-10장, 시편 125편, 이사야 56-59장"
   },
   {
     "date": "2027-12-16",
-    "weekday": "목",
-    "day": 200,
+    "day": 300,
     "round": 2,
-    "roundDay": 96,
-    "displayDay": "2독 96일차",
-    "audioFile": "day96",
-    "step": "Step 48 (하)",
-    "part": "Part VIII. 메시아가 오시다",
-    "title": "시편 125장, 이사야 56-59장, 시편 130장, 이사야 60-66장",
-    "chapters": 13
+    "audio": "day300.mp3",
+    "title": "시편 130편, 이사야 60-66장"
   },
   {
     "date": "2027-12-17",
-    "weekday": "금",
-    "day": 201,
+    "day": 301,
     "round": 2,
-    "roundDay": 97,
-    "displayDay": "2독 97일차",
-    "audioFile": "day97",
-    "step": "Step 49 (상)",
-    "part": "Part VIII. 메시아가 오시다",
-    "title": "에스라 7-10장, 시편 133장, 느헤미야 1-2장, 시편 123장, 느헤미야 3-5장",
-    "chapters": 11
+    "audio": "day301.mp3",
+    "title": "에스라 7-10장, 시편 133편, 느헤미야 1-2장, 시편 123편"
+  },
+  {
+    "date": "2027-12-18",
+    "day": 302,
+    "round": 2,
+    "audio": "day302.mp3",
+    "title": "느헤미야 3-6장, 시편 108편, 느헤미야 7-9장"
   },
   {
     "date": "2027-12-20",
-    "weekday": "월",
-    "day": 202,
+    "day": 303,
     "round": 2,
-    "roundDay": 98,
-    "displayDay": "2독 98일차",
-    "audioFile": "day98",
-    "step": "Step 49 (하)",
-    "part": "Part VIII. 메시아가 오시다",
-    "title": "느헤미야 6장, 시편 108장, 느헤미야 7-13장, 시편 135장, 시편 149-150장",
-    "chapters": 12
+    "audio": "day303.mp3",
+    "title": "느헤미야 10-13장, 시편 135편, 시편 149-150편"
   },
   {
     "date": "2027-12-21",
-    "weekday": "화",
-    "day": 203,
+    "day": 304,
     "round": 2,
-    "roundDay": 99,
-    "displayDay": "2독 99일차",
-    "audioFile": "day99",
-    "step": "Step 50 (상)",
-    "part": "Part VIII. 메시아가 오시다",
-    "title": "다니엘 10-12장, 스가랴 9-14장, 말라기 1-3장",
-    "chapters": 12
+    "audio": "day304.mp3",
+    "title": "다니엘 10-12장, 스가랴 9-14장"
+  },
+  {
+    "date": "2027-12-22",
+    "day": 305,
+    "round": 2,
+    "audio": "day305.mp3",
+    "title": "말라기 1-4장, 요엘 1-3장, 누가복음 1장"
   },
   {
     "date": "2027-12-23",
-    "weekday": "목",
-    "day": 204,
+    "day": 306,
     "round": 2,
-    "roundDay": 100,
-    "displayDay": "2독 100일차",
-    "audioFile": "day100",
-    "step": "Step 50 (하)",
-    "part": "Part VIII. 메시아가 오시다",
-    "title": "말라기 4장, 요엘 1-3장, 누가복음 1-9장",
-    "chapters": 13
+    "audio": "day306.mp3",
+    "title": "누가복음 2-9장"
   },
   {
     "date": "2027-12-24",
-    "weekday": "금",
-    "day": 205,
+    "day": 307,
     "round": 2,
-    "roundDay": 101,
-    "displayDay": "2독 101일차",
-    "audioFile": "day101",
-    "step": "Step 51 (상)",
-    "part": "Part VIII. 메시아가 오시다",
-    "title": "누가복음 10-20장",
-    "chapters": 11
+    "audio": "day307.mp3",
+    "title": "누가복음 10-17장"
+  },
+  {
+    "date": "2027-12-25",
+    "day": 308,
+    "round": 2,
+    "audio": "day308.mp3",
+    "title": "누가복음 18-24장, 사도행전 1장"
   },
   {
     "date": "2027-12-27",
-    "weekday": "월",
-    "day": 206,
+    "day": 309,
     "round": 2,
-    "roundDay": 102,
-    "displayDay": "2독 102일차",
-    "audioFile": "day102",
-    "step": "Step 51 (하)",
-    "part": "Part VIII. 메시아가 오시다",
-    "title": "누가복음 21-24장, 사도행전 1-8장",
-    "chapters": 12
+    "audio": "day309.mp3",
+    "title": "사도행전 2-8장"
   },
   {
     "date": "2027-12-28",
-    "weekday": "화",
-    "day": 207,
+    "day": 310,
     "round": 2,
-    "roundDay": 103,
-    "displayDay": "2독 103일차",
-    "audioFile": "day103",
-    "step": "Step 52 (상)",
-    "part": "Part VIII. 메시아가 오시다",
-    "title": "사도행전 9-19장",
-    "chapters": 11
+    "audio": "day310.mp3",
+    "title": "사도행전 9-16장"
+  },
+  {
+    "date": "2027-12-29",
+    "day": 311,
+    "round": 2,
+    "audio": "day311.mp3",
+    "title": "사도행전 17-24장"
   },
   {
     "date": "2027-12-30",
-    "weekday": "목",
-    "day": 208,
+    "day": 312,
     "round": 2,
-    "roundDay": 104,
-    "displayDay": "2독 104일차",
-    "audioFile": "day104",
-    "step": "Step 52 (하)",
-    "part": "Part VIII. 메시아가 오시다",
-    "title": "사도행전 20-28장, 디도서 1-3장",
-    "chapters": 12
+    "audio": "day312.mp3",
+    "title": "사도행전 25-28장, 디도서 1-3장"
   }
 ]
