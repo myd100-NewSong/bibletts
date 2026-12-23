@@ -151,11 +151,14 @@ def normalize_for_tts(text: str, strip_headings: bool = True) -> str:
         text = re.sub(r'<[^>]+>\s*', '', text)
         text = re.sub(r'\((남자|여자|합창|친구들|여인들|솔로몬|왕|신부|신랑)\)\s*', '', text)
     text = re.sub(r'(^|[\s"\'‘“(\[,])네가(?=[\s.,?!"\'’”)\]]|$)', r'\1녜가', text)
+    
+    # 말풍선/인용구 및 종결 어미 띄어읽기 보정
     text = re.sub(r'(하사|하시되|이르시되|가라사대)\s+', r'\1, ', text)
+    text = re.sub(r'(두라|하라|되리라|지니라|하거라|삼으라|지으라|드리라|베푸라|알라)\s+', r'\1, ', text)
+
     for wrong, right in PRONUNCIATION_FIXES:
         text = text.replace(wrong, right)
     return text.strip()
-
 
 def num_to_sino_korean(n: int) -> str:
     digits = ["", "일", "이", "삼", "사", "오", "육", "칠", "팔", "구"]
