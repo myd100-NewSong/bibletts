@@ -19,7 +19,7 @@
     .pin-box { background: #fffbeb; border: 1px solid #fde68a; padding: 12px 14px; border-radius: 10px; margin-bottom: 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
     label { font-size: 14px; font-weight: 600; display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 120px; }
-    input, select { padding: 9px 10px; border: 1px solid #d0d5dd; border-radius: 8px; font-size: 14px; }
+    input, select, textarea { padding: 9px 10px; border: 1px solid #d0d5dd; border-radius: 8px; font-size: 14px; }
     button { padding: 10px 16px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; background: #2563eb; color: #fff; }
     button.secondary { background: #e5e7eb; color: #222; }
     button.danger { background: #ef4444; color: #fff; }
@@ -392,7 +392,6 @@
 
         const opt = document.createElement("option");
         opt.value = `${s}-${e}`;
-        // 🔥 주차 선택창에서 day 범위가 가장 먼저 보이도록 수정된 부분
         opt.textContent = `${w}주차 (day${s} ~ day${e})${tag}`;
         weekSel.appendChild(opt);
       }
