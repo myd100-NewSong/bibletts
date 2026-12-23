@@ -35,6 +35,11 @@
     .preview-item { margin: 4px 0; color: #1f2937; }
     .badge-done { display: inline-block; font-size: 11.5px; background: #dcfce7; color: #166534; padding: 1px 6px; border-radius: 4px; margin-left: 6px; font-weight: 700; }
     .status-box { margin-top: 16px; padding: 14px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 14px; line-height: 1.7; }
+    
+    /* 프로그래스바 스타일 */
+    .progress-bar-container { width: 100%; background: #e2e8f0; border-radius: 6px; height: 12px; margin-top: 10px; overflow: hidden; display: none; }
+    .progress-bar-fill { height: 100%; background: #2563eb; width: 0%; transition: width 0.4s ease; border-radius: 6px; }
+
     .download-btn { display: inline-block; margin-top: 10px; padding: 10px 18px; background: #10b981; color: #fff; font-weight: 700; border-radius: 8px; text-decoration: none; text-align: center; }
     .download-btn:hover { background: #059669; }
   </style>
@@ -103,7 +108,12 @@
       <button class="danger" style="flex:1;" onclick="cancelTtsWorkflow()">⏹️ 생성 중단</button>
     </div>
 
-    <div id="tts-status" class="status-box">대기 중 — 주차를 선택하면 바로 생성을 시작할 수 있습니다.</div>
+    <div id="tts-status" class="status-box">
+      대기 중 — 주차를 선택하면 바로 생성을 시작할 수 있습니다.
+      <div id="p-container" class="progress-bar-container">
+        <div id="p-fill" class="progress-bar-fill"></div>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -163,7 +173,7 @@
         setTimeout(async () => {
           if (confirm(`📖 에레우나오 요청: [${customRef}]\n지금 바로 음원 생성을 시작할까요?`)) {
             const statusEl = document.getElementById("tts-status");
-            statusEl.textContent = `⏳ [${customRef}] 음원 생성 요청 중...`;
+            statusEl.childNodes[0].nodeName === "#text" ? statusEl.childNodes[0].textContent = `⏳ [${customRef}] 음원 생성 요청 중...` : null;
             const res = await apiFetch("/dispatch", {
               method: "POST",
               body: JSON.stringify({
@@ -176,15 +186,40 @@
               }),
             });
             if (res.ok) {
-              statusEl.textContent = `✅ [${customRef}] 백그라운드 생성 시작됨! 상태 확인 중...`;
+              showProgressUI(true, 3 * 60); // 단일 구절은 약 3분 예상
               POLL_TIMER = setTimeout(pollLatestRun, 4000);
             } else {
-              statusEl.textContent = `❌ 요청 실패 (${res.status})`;
+              statusEl.innerHTML = `❌ 요청 실패 (${res.status})`;
             }
           }
         }, 300);
       }
     })();
+
+    function showProgressUI(show, estimatedSec = 18 * 60) {
+      const container = document.getElementById("p-container");
+      const fill = document.getElementById("p-fill");
+      container.style.display = show ? "block" : "none";
+      if (!show) {
+        fill.style.width = "0%";
+        return;
+      }
+      // 시간에 따라 부드럽게 차오르되 95%에서 멈춤 (완료되면 100%)
+      window._pStartTime = Date.now();
+      window._pEstSec = estimatedSec;
+      if (window._pInterval) clearInterval(window._pInterval);
+      window._pInterval = setInterval(() => {
+        const elapsed = (Date.now() - window._pStartTime) / 1000;
+        let pct = Math.min(95, Math.floor((elapsed / window._pEstSec) * 100));
+        fill.style.width = pct + "%";
+      }, 1000);
+    }
+
+    function completeProgressUI() {
+      if (window._pInterval) clearInterval(window._pInterval);
+      const fill = document.getElementById("p-fill");
+      fill.style.width = "100%";
+    }
 
     function apiFetch(path, options = {}) {
       const pin = getPin();
@@ -219,7 +254,7 @@
         const res = await apiFetch("/artifacts");
         if (res.status === 401) {
           document.getElementById("pin-box").style.display = "flex";
-          document.getElementById("tts-status").textContent = "🔑 비밀번호가 틀렸습니다. 다시 입력해 주세요.";
+          document.getElementById("tts-status").innerHTML = "🔑 비밀번호가 틀렸습니다. 다시 입력해 주세요.";
           return;
         }
         if (!res.ok) return;
@@ -349,21 +384,25 @@
       const speed = document.getElementById("tts-speed").value;
       const statusEl = document.getElementById("tts-status");
 
-      statusEl.textContent = "⏳ 작업 요청 중...";
+      statusEl.innerHTML = `⏳ 작업 요청 중...<div id="p-container" class="progress-bar-container"><div id="p-fill" class="progress-bar-fill"></div></div>`;
       const res = await apiFetch("/dispatch", {
         method: "POST",
         body: JSON.stringify({ ref: "main", inputs: { start_day, end_day, voice, speed } }),
       });
       if (res.status === 401) {
         document.getElementById("pin-box").style.display = "flex";
-        statusEl.textContent = "🔑 비밀번호가 틀렸습니다. 다시 입력해 주세요.";
+        statusEl.innerHTML = "🔑 비밀번호가 틀렸습니다. 다시 입력해 주세요.";
         return;
       }
       if (!res.ok) {
-        statusEl.textContent = `❌ 요청 실패 (${res.status}) — Worker 설정을 확인하세요.`;
+        statusEl.innerHTML = `❌ 요청 실패 (${res.status}) — Worker 설정을 확인하세요.`;
         return;
       }
-      statusEl.textContent = "✅ 백그라운드 생성 시작됨! 이제 맥북을 덮거나 창을 닫으셔도 됩니다. 상태 확인 중...";
+      
+      const dayCount = (eNum - sNum + 1);
+      showProgressUI(true, dayCount * 4.5 * 60); // 1일당 약 4.5분 소요 기준 예상치 계산
+      statusEl.innerHTML = `✅ 백그라운드 생성 시작됨! (창을 닫으셔도 됩니다)<br>🔄 <b>생성 진행 중...</b> (경과 시간: <b id="elapsed-time">0초</b>)<div id="p-container" class="progress-bar-container" style="display:block;"><div id="p-fill" class="progress-bar-fill" style="width:2%;"></div></div>`;
+      
       POLL_TIMER = setTimeout(pollLatestRun, 4000);
     }
 
@@ -378,11 +417,12 @@
       if (!confirm("진행 중인 음원 생성을 중단할까요? (만들던 임시 파일은 저장되지 않습니다.)")) return;
 
       clearTimeout(POLL_TIMER);
+      showProgressUI(false);
       const cancelRes = await apiFetch("/cancel", {
         method: "POST",
         body: JSON.stringify({ run_id: run.id }),
       });
-      statusEl.textContent = cancelRes.ok
+      statusEl.innerHTML = cancelRes.ok
         ? "⏹️ 음원 생성이 중단되었습니다. (임시 파일은 저장되지 않고 취소됨)"
         : `❌ 중단 요청 실패 (${cancelRes.status})`;
     }
@@ -399,16 +439,25 @@
         const startTime = run.run_started_at || run.created_at;
         if (run.status !== "completed") {
           const elapsed = formatDuration(startTime);
-          statusEl.innerHTML = `🔄 <b>생성 진행 중...</b> (경과 시간: <b>${elapsed}</b>)<br>👉 <a href="${run.html_url}" target="_blank">실시간 로그 보기</a>`;
+          const el = document.getElementById("elapsed-time");
+          if (el) el.textContent = elapsed;
+          else {
+            // 페이지를 새로 켰을 때 진행 중 상태 복구용
+            statusEl.innerHTML = `🔄 <b>생성 진행 중...</b> (경과 시간: <b>${elapsed}</b>)<div id="p-container" class="progress-bar-container" style="display:block;"><div id="p-fill" class="progress-bar-fill" style="width:40%;"></div></div>`;
+          }
           POLL_TIMER = setTimeout(pollLatestRun, 10000);
         } else if (run.conclusion === "success") {
+          completeProgressUI();
           const duration = formatDuration(startTime, run.updated_at);
           await fetchGeneratedArtifacts();
           statusEl.innerHTML = `🎉 <b>음원 생성이 완료되었습니다!</b> (총 소요시간: <b>${duration}</b>)<br><a href="${GH_RELEASE_URL}" target="_blank" class="download-btn">📥 음원 ZIP 다운로드</a>`;
         } else if (run.conclusion === "cancelled") {
-          statusEl.textContent = "⏹️ 최근 음원 생성이 중단되었습니다. (임시 파일은 저장되지 않고 취소됨)";
+          showProgressUI(false);
+          statusEl.innerHTML = "⏹️ 최근 음원 생성이 중단되었습니다. (임시 파일은 저장되지 않고 취소됨)";
         } else {
-          statusEl.innerHTML = `❌ 실패 (${run.conclusion} · 소요시간: ${formatDuration(startTime, run.updated_at)}) — <a href="${run.html_url}" target="_blank">오류 로그 확인</a>`;
+          showProgressUI(false);
+          const duration = formatDuration(startTime, run.updated_at);
+          statusEl.innerHTML = `❌ 실패 (${run.conclusion} · 소요시간: ${duration})`;
         }
       } catch (e) {
         console.error("상태 조회 실패:", e);
