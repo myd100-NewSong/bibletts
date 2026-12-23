@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Make Audio Bible v0.2 — 성경 음원 자동 생성기</title>
+  <title>Bible TTS v.0.3 — 성경 음원 자동 생성기</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; font-family: 'Gowun Dodum', -apple-system, BlinkMacSystemFont, sans-serif; }
+    *, *::before, *::after { box-sizing: border-box; font-family: 'Gowun Dodum', -apple-system, BlinkMacSystemFont, sans-serif; }
     body { background: #f6f7f9; margin: 0; padding: 24px; color: #222; }
-    .card { max-width: 700px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .card { max-width: 780px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
     .top-bar { display: flex; justify-content: space-between; align-items: center; }
     h1 { margin: 0 0 6px; font-size: 24px; display: flex; align-items: center; gap: 8px; }
     .ver { font-size: 13px; font-weight: 600; color: #2563eb; background: #eff6ff; border: 1px solid #bfdbfe; padding: 2px 9px; border-radius: 999px; }
@@ -25,24 +25,35 @@
     button.danger { background: #ef4444; color: #fff; }
     button:hover { opacity: 0.92; }
     .progress-wrap { margin: 14px 0; padding: 14px; border-radius: 10px; background: #f9fafb; border: 1px solid #e5e7eb; }
-    .progress-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 14px; font-weight: 700; }
-    .week-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 6px; }
+    .progress-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 14px; font-weight: 700; gap: 8px; flex-wrap: wrap; }
+    .week-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; max-height: 180px; overflow-y: auto; }
     .week-chip { padding: 6px 4px; font-size: 12px; border-radius: 6px; border: 1px solid #d1d5db; background: #fff; color: #374151; text-align: center; cursor: pointer; }
     .week-chip.done-m { background: #dbeafe; border-color: #93c5fd; color: #1e40af; font-weight: 700; }
     .week-chip.done-f { background: #fce7f3; border-color: #f472b6; color: #9d174d; font-weight: 700; }
     .week-chip.partial { background: #fef9c3; border-color: #fde047; color: #854d0e; font-weight: 700; }
-    .preview-box { margin: 14px 0; padding: 14px; border-radius: 10px; background: #f0f6ff; border: 1px solid #cfe0ff; font-size: 14px; line-height: 1.65; }
+
+    .schedule-panel { margin: 14px 0; border: 1px solid #dbeafe; border-radius: 12px; background: #f8fbff; overflow: hidden; }
+    .schedule-toolbar { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 12px; background: #eff6ff; border-bottom: 1px solid #dbeafe; align-items: center; }
+    .schedule-toolbar input, .schedule-toolbar select { padding: 7px 10px; font-size: 13px; background: #fff; }
+    .schedule-toolbar input { flex: 1; min-width: 160px; }
+    .toggle-inline { display: flex; flex-direction: row; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; min-width: auto; flex: 0 0 auto; cursor: pointer; }
+    .schedule-list { max-height: 340px; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .schedule-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 9px; background: #fff; border: 1px solid #e5e7eb; cursor: pointer; transition: border-color 0.15s, background 0.15s; text-align: left; width: 100%; color: #1f2937; }
+    .schedule-item:hover { border-color: #2563eb; background: #eff6ff; }
+    .schedule-item.selected { border-color: #1d4ed8; background: #dbeafe; }
+    .schedule-meta { font-size: 12px; color: #4b5563; white-space: nowrap; }
+    .schedule-title { font-size: 14px; font-weight: 700; flex: 1; }
+    .schedule-action { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 6px; background: #2563eb; color: #fff; white-space: nowrap; }
+
+    .preview-box { margin: 14px 0; padding: 14px; border-radius: 10px; background: #f0f6ff; border: 1px solid #cfe0ff; font-size: 14px; line-height: 1.65; max-height: 200px; overflow-y: auto; }
     .preview-title { font-weight: 700; color: #1e40af; margin-bottom: 6px; }
     .preview-item { margin: 4px 0; color: #1f2937; }
     .badge-done { display: inline-block; font-size: 11.5px; background: #dcfce7; color: #166534; padding: 1px 6px; border-radius: 4px; margin-left: 6px; font-weight: 700; }
     .status-box { margin-top: 16px; padding: 14px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 14px; line-height: 1.7; }
-    
     .progress-bar-container { width: 100%; background: #e2e8f0; border-radius: 6px; height: 12px; margin-top: 10px; overflow: hidden; display: none; }
     .progress-bar-fill { height: 100%; background: #2563eb; width: 0%; transition: width 0.4s ease; border-radius: 6px; }
-
     .fix-box { margin-top: 18px; padding: 14px; border-radius: 10px; background: #fdf4ff; border: 1px solid #f5d0fe; }
     .fix-title { font-weight: 700; color: #86198f; margin-bottom: 8px; font-size: 14px; }
-
     .download-btn { display: inline-block; margin-top: 10px; padding: 10px 18px; background: #10b981; color: #fff; font-weight: 700; border-radius: 8px; text-decoration: none; text-align: center; }
     .download-btn:hover { background: #059669; }
   </style>
@@ -50,10 +61,10 @@
 <body>
   <div class="card">
     <div class="top-bar">
-      <h1>🎙️ Make Audio Bible <span class="ver">v0.2</span></h1>
+      <h1>🎙️ Bible TTS <span class="ver">v.0.3</span></h1>
       <button type="button" class="lock-btn" onclick="togglePinBox()">🔒 비밀번호</button>
     </div>
-    <div class="sub">Supertonic TTS · 백그라운드 성경 음원 생성기 (1년 2회독 · 104일 기준)</div>
+    <div class="sub">Supertonic TTS · 백그라운드 성경 음원 생성기 (2027년 1~2회독 · 총 312일)</div>
 
     <div id="pin-box" class="pin-box" style="display:none;">
       <span style="font-size:13.5px;font-weight:700;">🔑 접속 비밀번호(4자리):</span>
@@ -73,7 +84,14 @@
     </div>
 
     <div class="row">
-      <label>주차 선택 (선택하면 성경 범위 표시 & 생성 시작)
+      <label>회독 선택
+        <select id="tts-round" onchange="onRoundChange()">
+          <option value="all">전체 (day1 ~ day312)</option>
+          <option value="1">1회독 (day1 ~ day156)</option>
+          <option value="2">2회독 (day157 ~ day312)</option>
+        </select>
+      </label>
+      <label>블록 선택 (6일 단위)
         <select id="tts-week" onchange="onWeekSelect()"></select>
       </label>
       <label>목소리
@@ -92,12 +110,38 @@
       </label>
     </div>
 
+    <div class="schedule-panel">
+      <div class="schedule-toolbar">
+        <select id="filter-month" onchange="renderScheduleList()">
+          <option value="">전체 월</option>
+          <option value="2027-01">2027-01</option>
+          <option value="2027-02">2027-02</option>
+          <option value="2027-03">2027-03</option>
+          <option value="2027-04">2027-04</option>
+          <option value="2027-05">2027-05</option>
+          <option value="2027-06">2027-06</option>
+          <option value="2027-07">2027-07</option>
+          <option value="2027-08">2027-08</option>
+          <option value="2027-09">2027-09</option>
+          <option value="2027-10">2027-10</option>
+          <option value="2027-11">2027-11</option>
+          <option value="2027-12">2027-12</option>
+        </select>
+        <input id="filter-keyword" type="text" placeholder="성경 책·장·날짜 검색 (예: 마가복음, 2027-01)" oninput="renderScheduleList()" />
+        <label class="toggle-inline">
+          <input id="auto-generate-on-select" type="checkbox" checked />
+          선택 시 바로 생성
+        </label>
+      </div>
+      <div id="schedule-list" class="schedule-list">통독 일정을 불러오는 중...</div>
+    </div>
+
     <div class="row">
-      <label>시작 일차 (1~104)
-        <input id="tts-start" type="number" min="1" max="104" value="1" oninput="renderRangePreview()" />
+      <label>시작 일차 (1~312)
+        <input id="tts-start" type="number" min="1" max="312" value="1" oninput="onRangeInput()" />
       </label>
-      <label>끝 일차 (1~104)
-        <input id="tts-end" type="number" min="1" max="104" value="4" oninput="renderRangePreview()" />
+      <label>끝 일차 (1~312)
+        <input id="tts-end" type="number" min="1" max="312" value="1" oninput="onRangeInput()" />
       </label>
       <label>말 속도
         <input id="tts-speed" type="number" step="0.02" min="0.75" max="1.25" value="1.00" />
@@ -107,7 +151,7 @@
     <div id="tts-preview" class="preview-box">진도표를 불러오는 중...</div>
 
     <div class="row">
-      <button style="flex:2;" onclick="triggerTtsWorkflow()">🚀 백그라운드 음원 생성 시작</button>
+      <button style="flex:2;" onclick="triggerTtsWorkflow()">🚀 선택한 범위 음원 생성 시작</button>
       <button class="danger" style="flex:1;" onclick="cancelTtsWorkflow()">⏹️ 생성 중단</button>
     </div>
 
@@ -125,7 +169,7 @@
     </div>
 
     <div id="tts-status" class="status-box">
-      대기 중 — 주차를 선택하면 바로 생성을 시작할 수 있습니다.
+      대기 중 — 통독 일정에서 날짜를 선택하면 음원 생성을 시작할 수 있습니다.
       <div id="p-container" class="progress-bar-container">
         <div id="p-fill" class="progress-bar-fill"></div>
       </div>
@@ -135,10 +179,10 @@
   <script>
     const WORKER_URL = "https://bibletts.myd100.workers.dev";
     const PIN_KEY = "make_audio_bible_pin";
-    const DONE_STORAGE_KEY = "gh_make_audio_bible_done_days_meta_v2";
-    const GH_RELEASE_URL = "https://github.com/myd100-newsong/bibletts/releases/tag/audio-release";
+    const DONE_STORAGE_KEY = "gh_make_audio_bible_done_days_meta_v4";
+    const GH_RELEASE_URL = "https://github.com/myd100-NewSong/bibletts/releases/tag/audio-release";
 
-    let SCHEDULE_R1 = [];
+    let SCHEDULE = [];
     let POLL_TIMER = null;
     let DONE_META = JSON.parse(localStorage.getItem(DONE_STORAGE_KEY) || "{}");
 
@@ -168,110 +212,216 @@
       try {
         const res = await fetch("./schedule_2027.json");
         const data = await res.json();
-        SCHEDULE_R1 = data.filter(item => item.round === 1);
+        SCHEDULE = Array.isArray(data) ? data : (data.schedule || []);
       } catch (e) {
         console.error("진도표 로딩 실패:", e);
+        document.getElementById("schedule-list").textContent = "schedule_2027.json을 불러오지 못했습니다.";
       }
 
       renderWeekOptions();
       renderProgressGrid();
+      renderScheduleList();
       renderRangePreview();
 
       if (getPin()) {
         await fetchGeneratedArtifacts();
       }
-
-      const params = new URLSearchParams(location.search);
-      const customRef = params.get("custom_ref");
-      if (customRef && getPin()) {
-        setTimeout(async () => {
-          if (confirm(`📖 에레우나오 요청: [${customRef}]\n지금 바로 음원 생성을 시작할까요?`)) {
-            const statusEl = document.getElementById("tts-status");
-            const res = await apiFetch("/dispatch", {
-              method: "POST",
-              body: JSON.stringify({
-                ref: "main",
-                inputs: {
-                  custom_ref: customRef,
-                  voice: document.getElementById("tts-voice").value,
-                  speed: document.getElementById("tts-speed").value,
-                },
-              }),
-            });
-            if (res.ok) {
-              showProgressUI(true, 3 * 60);
-              pollRunningStatus();
-            } else {
-              statusEl.innerHTML = `❌ 요청 실패 (${res.status})`;
-            }
-          }
-        }, 300);
-      }
     })();
 
-    async function submitPronunciationFix() {
-      if (!getPin()) { togglePinBox(); return alert("비밀번호를 먼저 입력해 주세요."); }
-      const wrong = document.getElementById("fix-wrong").value.trim();
-      const right = document.getElementById("fix-right").value.trim();
-      if (!wrong || !right) return alert("고칠 원래 문구와 바꿔서 읽을 문구를 모두 입력해 주세요.");
+    function getFilteredSchedule() {
+      const roundVal = document.getElementById("tts-round").value;
+      const monthVal = document.getElementById("filter-month").value;
+      const kw = (document.getElementById("filter-keyword").value || "").trim().toLowerCase();
 
-      if (!confirm(`[${wrong}] ➔ [${right}] 로 교정 규칙을 추가할까요?\n(GitHub 코드가 자동으로 수정됩니다.)`)) return;
-
-      const statusEl = document.getElementById("tts-status");
-      statusEl.innerHTML = "⏳ GitHub 코드를 수정하는 중...";
-
-      try {
-        const res = await apiFetch("/fix-pronunciation", {
-          method: "POST",
-          body: JSON.stringify({ wrong, right }),
-        });
-        const data = await res.json();
-        if (res.ok) {
-          alert("✅ 교정 규칙이 GitHub 코드에 성공적으로 반영되었습니다!\n(다음 생성부터 적용됩니다.)");
-          document.getElementById("fix-wrong").value = "";
-          document.getElementById("fix-right").value = "";
-          statusEl.innerHTML = "대기 중 — 주차를 선택하면 바로 생성을 시작할 수 있습니다.";
-        } else {
-          alert(`❌ 반영 실패: ${data.error || res.status}`);
-          statusEl.innerHTML = `❌ 교정 반영 실패 (${res.status})`;
+      return SCHEDULE.filter(item => {
+        if (roundVal !== "all" && item.round !== parseInt(roundVal, 10)) return false;
+        if (monthVal && !String(item.date || "").startsWith(monthVal)) return false;
+        if (kw) {
+          const hay = `${item.day} ${item.date} ${item.title} ${item.audio}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
         }
-      } catch (e) {
-        alert("통신 오류가 발생했습니다.");
-        console.error(e);
+        return true;
+      });
+    }
+
+    function renderScheduleList() {
+      const listEl = document.getElementById("schedule-list");
+      const items = getFilteredSchedule();
+      const s = parseInt(document.getElementById("tts-start").value, 10);
+      const e = parseInt(document.getElementById("tts-end").value, 10);
+
+      if (!items.length) {
+        listEl.innerHTML = `<div style="padding:12px;color:#666;font-size:13px;">조건에 맞는 통독 일정이 없습니다.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = "";
+      for (const item of items) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isSelected = !Number.isNaN(s) && !Number.isNaN(e) && item.day >= s && item.day <= e;
+        btn.className = "schedule-item" + (isSelected ? " selected" : "");
+
+        const g = DONE_META[item.day];
+        const doneBadge = g ? `<span class="badge-done">✅ ${g === "F" ? "여성[F]" : "남성[M]"}</span>` : "";
+
+        btn.innerHTML = `
+          <span class="schedule-meta">day${item.day} · ${item.date} · ${item.round}회독</span>
+          <span class="schedule-title">${item.title}${doneBadge}</span>
+          <span class="schedule-action">음원 생성</span>
+        `;
+        btn.onclick = () => selectDayAndGenerate(item.day);
+        listEl.appendChild(btn);
       }
     }
 
-    function showProgressUI(show, estimatedSec = 18 * 60) {
-      const container = document.getElementById("p-container");
-      const fill = document.getElementById("p-fill");
-      container.style.display = show ? "block" : "none";
-      if (!show) { fill.style.width = "0%"; return; }
-      window._pStartTime = Date.now();
-      window._pEstSec = estimatedSec;
-      if (window._pInterval) clearInterval(window._pInterval);
-      window._pInterval = setInterval(() => {
-        const elapsed = (Date.now() - window._pStartTime) / 1000;
-        let pct = Math.min(95, Math.floor((elapsed / window._pEstSec) * 100));
-        fill.style.width = pct + "%";
-      }, 1000);
+    async function selectDayAndGenerate(day) {
+      document.getElementById("tts-start").value = day;
+      document.getElementById("tts-end").value = day;
+      renderScheduleList();
+      renderRangePreview();
+
+      const autoRun = document.getElementById("auto-generate-on-select").checked;
+      if (!autoRun) return;
+
+      if (!getPin()) {
+        togglePinBox();
+        alert("비밀번호를 먼저 입력해 주세요. 선택한 day" + day + " 범위가 반영되었습니다.");
+        return;
+      }
+
+      const item = SCHEDULE.find(r => r.day === day);
+      const label = item ? `day${day} (${item.date}) - ${item.title}` : `day${day}`;
+      if (!confirm(`${label}\n선택한 통독 일정의 음원 생성을 시작할까요?`)) return;
+
+      await triggerTtsWorkflow(true);
     }
 
-    function completeProgressUI() {
-      if (window._pInterval) clearInterval(window._pInterval);
-      const fill = document.getElementById("p-fill");
-      fill.style.width = "100%";
+    function onRoundChange() {
+      renderWeekOptions();
+      renderProgressGrid();
+      const roundVal = document.getElementById("tts-round").value;
+      const baseList = roundVal === "all" ? SCHEDULE : SCHEDULE.filter(r => r.round === parseInt(roundVal, 10));
+      if (baseList.length) {
+        const s = baseList[0].day;
+        const e = Math.min(baseList[baseList.length - 1].day, s + 5);
+        document.getElementById("tts-start").value = s;
+        document.getElementById("tts-end").value = e;
+      }
+      renderScheduleList();
+      renderRangePreview();
     }
 
-    function apiFetch(path, options = {}) {
-      const pin = getPin();
-      return fetch(`${WORKER_URL}${path}`, {
-        ...options,
-        headers: {
-          "Content-Type": "application/json",
-          "X-App-Pin": pin,
-          ...(options.headers || {}),
-        },
-      });
+    function onRangeInput() {
+      renderScheduleList();
+      renderRangePreview();
+    }
+
+    function getRangeGender(s, e) {
+      let mCount = 0, fCount = 0, noneCount = 0;
+      for (let d = s; d <= e; d++) {
+        if (DONE_META[d] === "M") mCount++;
+        else if (DONE_META[d] === "F") fCount++;
+        else noneCount++;
+      }
+      const total = e - s + 1;
+      if (noneCount === total) return "none";
+      if (mCount > 0 && fCount === 0) return "M";
+      if (fCount > 0 && mCount === 0) return "F";
+      return "partial";
+    }
+
+    function renderWeekOptions() {
+      const weekSel = document.getElementById("tts-week");
+      const roundVal = document.getElementById("tts-round").value;
+      const list = roundVal === "all" ? SCHEDULE : SCHEDULE.filter(r => r.round === parseInt(roundVal, 10));
+      const maxDay = list.length ? list[list.length - 1].day : 312;
+      const minDay = list.length ? list[0].day : 1;
+      const prevVal = weekSel.value;
+
+      weekSel.innerHTML = "";
+      let idx = 1;
+      for (let s = minDay; s <= maxDay; s += 6) {
+        const e = Math.min(maxDay, s + 5);
+        const gender = getRangeGender(s, e);
+        let tag = gender === "M" ? " ✅ [남성 M]" : gender === "F" ? " ✅ [여성 F]" : gender === "partial" ? " ◐ [일부]" : "";
+        const opt = document.createElement("option");
+        opt.value = `${s}-${e}`;
+        opt.textContent = `${idx}구간 (day${s} ~ day${e})${tag}`;
+        weekSel.appendChild(opt);
+        idx++;
+      }
+      if (prevVal && [...weekSel.options].some(o => o.value === prevVal)) {
+        weekSel.value = prevVal;
+      }
+    }
+
+    function renderProgressGrid() {
+      const grid = document.getElementById("week-grid");
+      const summary = document.getElementById("progress-summary");
+      const roundVal = document.getElementById("tts-round").value;
+      const list = roundVal === "all" ? SCHEDULE : SCHEDULE.filter(r => r.round === parseInt(roundVal, 10));
+      const maxDay = list.length ? list[list.length - 1].day : 312;
+      const minDay = list.length ? list[0].day : 1;
+
+      grid.innerHTML = "";
+      const totalDays = SCHEDULE.length || 312;
+      const totalDone = Object.keys(DONE_META).length;
+
+      let idx = 1;
+      for (let s = minDay; s <= maxDay; s += 6) {
+        const e = Math.min(maxDay, s + 5);
+        const gender = getRangeGender(s, e);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "week-chip" + (gender === "M" ? " done-m" : gender === "F" ? " done-f" : gender === "partial" ? " partial" : "");
+        btn.textContent = `${idx}구간(${s}-${e})`;
+        btn.onclick = () => {
+          document.getElementById("tts-start").value = s;
+          document.getElementById("tts-end").value = e;
+          document.getElementById("tts-week").value = `${s}-${e}`;
+          renderScheduleList();
+          renderRangePreview();
+        };
+        grid.appendChild(btn);
+        idx++;
+      }
+      summary.textContent = `📊 생성 현황: 총 ${totalDone} / ${totalDays}일 완료 (${Math.round((totalDone / totalDays) * 100)}%)`;
+    }
+
+    function renderRangePreview() {
+      const box = document.getElementById("tts-preview");
+      const s = parseInt(document.getElementById("tts-start").value, 10);
+      const e = parseInt(document.getElementById("tts-end").value, 10);
+      if (!SCHEDULE.length) {
+        box.textContent = `선택 범위: day${s} ~ day${e}`;
+        return;
+      }
+      const items = SCHEDULE.filter(r => r.day >= s && r.day <= e);
+      if (!items.length) {
+        box.innerHTML = `<div class="preview-title">선택된 범위가 없습니다 (1~${SCHEDULE.length} 사이 입력)</div>`;
+        return;
+      }
+      const lines = items.map(r => {
+        const g = DONE_META[r.day];
+        const doneBadge = g ? `<span class="badge-done">✅ ${g === "F" ? "여성[F]" : "남성[M]"}</span>` : "";
+        return `<div class="preview-item">• <b>day${r.day}</b> (${r.date} · ${r.round}회독): ${r.title} <span style="color:#666;">(${r.audio})</span>${doneBadge}</div>`;
+      }).join("");
+      box.innerHTML = `<div class="preview-title">📖 선택된 성경 통독 범위 (총 ${items.length}일)</div>${lines}`;
+    }
+
+    function onWeekSelect() {
+      const [s, e] = document.getElementById("tts-week").value.split("-");
+      document.getElementById("tts-start").value = s;
+      document.getElementById("tts-end").value = e;
+      renderScheduleList();
+      renderRangePreview();
+    }
+
+    function hasAlreadyGenerated(s, e) {
+      let count = 0;
+      for (let d = s; d <= e; d++) if (DONE_META[d]) count++;
+      return count;
     }
 
     function saveDoneMeta() {
@@ -282,8 +432,21 @@
       if (!confirm("브라우저에 저장된 생성 완료 기록을 초기화할까요?")) return;
       DONE_META = {};
       saveDoneMeta();
-      renderAllStatusViews();
-      document.getElementById("tts-status").innerHTML = `대기 중 — 주차를 선택하면 바로 생성을 시작할 수 있습니다.<div id="p-container" class="progress-bar-container"><div id="p-fill" class="progress-bar-fill"></div></div>`;
+      renderWeekOptions();
+      renderProgressGrid();
+      renderScheduleList();
+      renderRangePreview();
+    }
+
+    function apiFetch(path, options = {}) {
+      return fetch(`${WORKER_URL}${path}`, {
+        ...options,
+        headers: {
+          "Content-Type": "application/json",
+          "X-App-Pin": getPin(),
+          ...(options.headers || {}),
+        },
+      });
     }
 
     async function refreshArtifacts() {
@@ -311,142 +474,41 @@
             const s = parseInt(m[1], 10);
             const e = parseInt(m[2], 10);
             const gender = m[3] || "M";
-            for (let d = s; d <= e; d++) {
-              DONE_META[d] = gender;
-            }
+            for (let d = s; d <= e; d++) DONE_META[d] = gender;
           }
         }
         saveDoneMeta();
-        renderAllStatusViews();
+        renderWeekOptions();
+        renderProgressGrid();
+        renderScheduleList();
+        renderRangePreview();
       } catch (e) {
         console.error("릴리스 자산 조회 실패:", e);
       }
     }
 
-    function renderAllStatusViews() {
-      renderWeekOptions();
-      renderProgressGrid();
-      renderRangePreview();
+    function showProgressUI(show, estimatedSec = 18 * 60) {
+      const container = document.getElementById("p-container");
+      const fill = document.getElementById("p-fill");
+      container.style.display = show ? "block" : "none";
+      if (!show) { fill.style.width = "0%"; return; }
+      window._pStartTime = Date.now();
+      window._pEstSec = estimatedSec;
+      if (window._pInterval) clearInterval(window._pInterval);
+      window._pInterval = setInterval(() => {
+        const elapsed = (Date.now() - window._pStartTime) / 1000;
+        const pct = Math.min(95, Math.floor((elapsed / window._pEstSec) * 100));
+        fill.style.width = pct + "%";
+      }, 1000);
     }
 
-    function getWeekGender(w) {
-      const s = (w - 1) * 4 + 1, e = w * 4;
-      let mCount = 0, fCount = 0, noneCount = 0;
-      for (let d = s; d <= e; d++) {
-        if (DONE_META[d] === "M") mCount++;
-        else if (DONE_META[d] === "F") fCount++;
-        else noneCount++;
-      }
-      if (noneCount === 4) return "none";
-      if (mCount > 0 && fCount === 0) return "M";
-      if (fCount > 0 && mCount === 0) return "F";
-      return "partial";
-    }
-
-    function renderProgressGrid() {
-      const grid = document.getElementById("week-grid");
-      const summary = document.getElementById("progress-summary");
-      grid.innerHTML = "";
-      
-      const totalDone = Object.keys(DONE_META).length;
-
-      for (let w = 1; w <= 26; w++) {
-        const gender = getWeekGender(w);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        
-        if (gender === "M") {
-          btn.className = "week-chip done-m";
-          btn.textContent = `${w}주[M]`;
-        } else if (gender === "F") {
-          btn.className = "week-chip done-f";
-          btn.textContent = `${w}주[F]`;
-        } else if (gender === "partial") {
-          btn.className = "week-chip partial";
-          btn.textContent = `${w}주[?]`;
-        } else {
-          btn.className = "week-chip";
-          btn.textContent = `${w}주`;
-        }
-
-        btn.onclick = () => {
-          document.getElementById("tts-week").value = `${(w - 1) * 4 + 1}-${w * 4}`;
-          onWeekSelect();
-        };
-        grid.appendChild(btn);
-      }
-      summary.textContent = `📊 생성 현황: 총 ${totalDone} / 104일 완료 (${Math.round((totalDone / 104) * 100)}%)`;
-    }
-
-    function renderWeekOptions() {
-      const weekSel = document.getElementById("tts-week");
-      const prevVal = weekSel.value || "1-4";
-      weekSel.innerHTML = "";
-      for (let w = 1; w <= 26; w++) {
-        const s = (w - 1) * 4 + 1, e = w * 4;
-        const gender = getWeekGender(w);
-        let tag = "";
-        if (gender === "M") tag = " ✅ [남성 M]";
-        else if (gender === "F") tag = " ✅ [여성 F]";
-        else if (gender === "partial") tag = " ◐ [일부]";
-
-        const opt = document.createElement("option");
-        opt.value = `${s}-${e}`;
-        opt.textContent = `${w}주차 (day${s} ~ day${e})${tag}`;
-        weekSel.appendChild(opt);
-      }
-      weekSel.value = prevVal;
-    }
-
-    function formatDuration(startIso, endIso) {
-      if (!startIso) return "-";
-      const start = new Date(startIso);
-      const end = endIso ? new Date(endIso) : new Date();
-      const sec = Math.max(0, Math.floor((end - start) / 1000));
-      const m = Math.floor(sec / 60), s = sec % 60;
-      return m > 0 ? `${m}분 ${s}초` : `${s}초`;
-    }
-
-    function renderRangePreview() {
-      const box = document.getElementById("tts-preview");
-      const s = parseInt(document.getElementById("tts-start").value, 10);
-      const e = parseInt(document.getElementById("tts-end").value, 10);
-      if (!SCHEDULE_R1.length) { box.textContent = `선택 범위: day${s} ~ day${e}`; return; }
-      const items = SCHEDULE_R1.filter(r => r.roundDay >= s && r.roundDay <= e);
-      if (!items.length) { box.innerHTML = `<div class="preview-title">선택된 범위가 없습니다 (1~104 사이 입력)</div>`; return; }
-      const totalChapters = items.reduce((acc, cur) => acc + (cur.chapters || 0), 0);
-      const lines = items.map(r => {
-        const g = DONE_META[r.roundDay];
-        const doneBadge = g ? `<span class="badge-done">✅ ${g === "F" ? "여성[F]" : "남성[M]"}</span>` : "";
-        return `<div class="preview-item">• <b>day${r.roundDay}</b> (${r.date} ${r.weekday} · ${r.step}): ${r.title} <span style="color:#666;">(${r.chapters}장)</span>${doneBadge}</div>`;
-      }).join("");
-      box.innerHTML = `<div class="preview-title">📖 선택된 성경 통독 범위 (총 ${items.length}일 · ${totalChapters}장)</div>${lines}`;
-    }
-
-    function hasAlreadyGenerated(s, e) {
-      let count = 0;
-      for (let d = s; d <= e; d++) if (DONE_META[d]) count++;
-      return count;
-    }
-
-    function onWeekSelect() {
-      const [s, e] = document.getElementById("tts-week").value.split("-");
-      document.getElementById("tts-start").value = s;
-      document.getElementById("tts-end").value = e;
-      renderRangePreview();
-      if (!getPin()) return;
-
-      const doneCnt = hasAlreadyGenerated(parseInt(s, 10), parseInt(e, 10));
-      const weekText = document.getElementById("tts-week").selectedOptions[0].textContent;
-      const msg = doneCnt > 0
-        ? `⚠️ ${weekText}\n이미 생성된 날짜(${doneCnt}일)가 포함되어 있습니다.\n그래도 다시 생성할까요?`
-        : `${weekText}\n지금 바로 백그라운드 음원 생성을 시작할까요?`;
-      setTimeout(() => { if (confirm(msg)) triggerTtsWorkflow(true); }, 50);
+    function completeProgressUI() {
+      if (window._pInterval) clearInterval(window._pInterval);
+      document.getElementById("p-fill").style.width = "100%";
     }
 
     async function triggerTtsWorkflow(skipDupCheck = false) {
       if (!getPin()) { document.getElementById("pin-box").style.display = "flex"; return alert("비밀번호를 먼저 입력해 주세요."); }
-
       const start_day = document.getElementById("tts-start").value;
       const end_day = document.getElementById("tts-end").value;
       const sNum = parseInt(start_day, 10), eNum = parseInt(end_day, 10);
@@ -475,11 +537,10 @@
         statusEl.innerHTML = `❌ 요청 실패 (${res.status}) — Worker 설정을 확인하세요.`;
         return;
       }
-      
-      const dayCount = (eNum - sNum + 1);
+
+      const dayCount = Math.max(1, eNum - sNum + 1);
       showProgressUI(true, dayCount * 4.5 * 60);
-      statusEl.innerHTML = `✅ 백그라운드 생성 시작됨! (창을 닫으셔도 됩니다)<br>🔄 <b>생성 진행 중...</b> (경과 시간: <b id="elapsed-time">0초</b>)<div id="p-container" class="progress-bar-container" style="display:block;"><div id="p-fill" class="progress-bar-fill" style="width:2%;"></div></div>`;
-      
+      statusEl.innerHTML = `✅ 백그라운드 생성 시작됨! (창을 닫으셔도 됩니다)<br>🔄 <b>생성 진행 중...</b><div id="p-container" class="progress-bar-container" style="display:block;"><div id="p-fill" class="progress-bar-fill" style="width:2%;"></div></div>`;
       POLL_TIMER = setTimeout(pollRunningStatus, 4000);
     }
 
@@ -489,9 +550,8 @@
       const res = await apiFetch("/runs");
       const data = await res.json();
       const run = data.workflow_runs?.[0];
-
       if (!run || run.status === "completed") return alert("현재 진행 중인 음원 생성 작업이 없습니다.");
-      if (!confirm("진행 중인 음원 생성을 중단할까요? (만들던 임시 파일은 저장되지 않습니다.)")) return;
+      if (!confirm("진행 중인 음원 생성을 중단할까요?")) return;
 
       clearTimeout(POLL_TIMER);
       showProgressUI(false);
@@ -500,7 +560,7 @@
         body: JSON.stringify({ run_id: run.id }),
       });
       statusEl.innerHTML = cancelRes.ok
-        ? "⏹️ 음원 생성이 중단되었습니다. (임시 파일은 저장되지 않고 취소됨)"
+        ? "⏹️ 음원 생성이 중단되었습니다."
         : `❌ 중단 요청 실패 (${cancelRes.status})`;
     }
 
@@ -513,30 +573,42 @@
         const run = data.workflow_runs?.[0];
         if (!run) return;
 
-        const startTime = run.run_started_at || run.created_at;
         if (run.status !== "completed") {
-          const elapsed = formatDuration(startTime);
-          const el = document.getElementById("elapsed-time");
-          if (el) el.textContent = elapsed;
-          else {
-            statusEl.innerHTML = `🔄 <b>생성 진행 중...</b> (경과 시간: <b>${elapsed}</b>)<div id="p-container" class="progress-bar-container" style="display:block;"><div id="p-fill" class="progress-bar-fill" style="width:40%;"></div></div>`;
-          }
           POLL_TIMER = setTimeout(pollRunningStatus, 10000);
         } else if (run.conclusion === "success") {
           completeProgressUI();
-          const duration = formatDuration(startTime, run.updated_at);
           await fetchGeneratedArtifacts();
-          statusEl.innerHTML = `🎉 <b>음원 생성이 완료되었습니다!</b> (총 소요시간: <b>${duration}</b>)<br><a href="${GH_RELEASE_URL}" target="_blank" class="download-btn">📥 음원 ZIP 다운로드</a>`;
+          statusEl.innerHTML = `🎉 <b>음원 생성이 완료되었습니다!</b><br><a href="${GH_RELEASE_URL}" target="_blank" class="download-btn">📥 음원 ZIP 다운로드</a>`;
         } else if (run.conclusion === "cancelled") {
           showProgressUI(false);
-          statusEl.innerHTML = "⏹️ 최근 음원 생성이 중단되었습니다. (임시 파일은 저장되지 않고 취소됨)";
+          statusEl.innerHTML = "⏹️ 최근 음원 생성이 중단되었습니다.";
         } else {
           showProgressUI(false);
-          const duration = formatDuration(startTime, run.updated_at);
-          statusEl.innerHTML = `❌ 실패 (${run.conclusion} · 소요시간: ${duration})`;
+          statusEl.innerHTML = `❌ 실패 (${run.conclusion})`;
         }
       } catch (e) {
         console.error("상태 조회 실패:", e);
+      }
+    }
+
+    async function submitPronunciationFix() {
+      if (!getPin()) { togglePinBox(); return alert("비밀번호를 먼저 입력해 주세요."); }
+      const wrong = document.getElementById("fix-wrong").value.trim();
+      const right = document.getElementById("fix-right").value.trim();
+      if (!wrong || !right) return alert("고칠 원래 문구와 바꿔서 읽을 문구를 모두 입력해 주세요.");
+      if (!confirm(`[${wrong}] ➔ [${right}] 로 교정 규칙을 추가할까요?`)) return;
+
+      const res = await apiFetch("/fix-pronunciation", {
+        method: "POST",
+        body: JSON.stringify({ wrong, right }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        alert("✅ 교정 규칙이 GitHub 코드에 반영되었습니다!");
+        document.getElementById("fix-wrong").value = "";
+        document.getElementById("fix-right").value = "";
+      } else {
+        alert(`❌ 반영 실패: ${data.error || res.status}`);
       }
     }
   </script>
