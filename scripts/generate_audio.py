@@ -156,11 +156,28 @@ def normalize_for_tts(text: str, strip_headings: bool = True) -> str:
     return text.strip()
 
 
+def num_to_sino_korean(n: int) -> str:
+    digits = ["", "일", "이", "삼", "사", "오", "육", "칠", "팔", "구"]
+    if n <= 0:
+        return str(n)
+    parts = []
+    hundreds, rem = divmod(n, 100)
+    tens, ones = divmod(rem, 10)
+    if hundreds:
+        parts.append(("" if hundreds == 1 else digits[hundreds]) + "백")
+    if tens:
+        parts.append(("" if tens == 1 else digits[tens]) + "십")
+    if ones:
+        parts.append(digits[ones])
+    return "".join(parts)
+
+
 def build_chunks(ch_item: dict, add_intro: bool = True, strip_headings: bool = True) -> list[str]:
     chunks = []
     if add_intro:
         unit = "편" if ch_item["book"] == "시편" else "장"
-        chunks.append(f"{ch_item['book']} {ch_item['ch']}{unit}입니다.")
+        ch_kor = num_to_sino_korean(int(ch_item["ch"]))
+        chunks.append(f"{ch_item['book']} {ch_kor}{unit}입니다.")
     for v in ch_item["verses"]:
         v = normalize_for_tts(v, strip_headings=strip_headings)
         if not v:
@@ -173,7 +190,6 @@ def build_chunks(ch_item: dict, add_intro: bool = True, strip_headings: bool = T
             if s:
                 chunks.append(s)
     return chunks
-
 
 def chapters_to_mp3(tts, style, ch_list, out_mp3_path: Path, speed: float, total_steps: int):
     with tempfile.TemporaryDirectory() as tmp:
