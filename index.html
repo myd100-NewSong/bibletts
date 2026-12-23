@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Make Audio Bible v0.1 — 성경 음원 자동 생성기</title>
+  <title>Make Audio Bible v0.2 — 성경 음원 자동 생성기</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet" />
@@ -26,9 +26,10 @@
     button:hover { opacity: 0.92; }
     .progress-wrap { margin: 14px 0; padding: 14px; border-radius: 10px; background: #f9fafb; border: 1px solid #e5e7eb; }
     .progress-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 14px; font-weight: 700; }
-    .week-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; }
-    .week-chip { padding: 6px 4px; font-size: 12.5px; border-radius: 6px; border: 1px solid #d1d5db; background: #fff; color: #374151; text-align: center; cursor: pointer; }
-    .week-chip.done { background: #dcfce7; border-color: #86efac; color: #166534; font-weight: 700; }
+    .week-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 6px; }
+    .week-chip { padding: 6px 4px; font-size: 12px; border-radius: 6px; border: 1px solid #d1d5db; background: #fff; color: #374151; text-align: center; cursor: pointer; }
+    .week-chip.done-m { background: #dbeafe; border-color: #93c5fd; color: #1e40af; font-weight: 700; } /* 남성(파란색) */
+    .week-chip.done-f { background: #fce7f3; border-color: #f472b6; color: #9d174d; font-weight: 700; } /* 여성(분홍색) */
     .week-chip.partial { background: #fef9c3; border-color: #fde047; color: #854d0e; font-weight: 700; }
     .preview-box { margin: 14px 0; padding: 14px; border-radius: 10px; background: #f0f6ff; border: 1px solid #cfe0ff; font-size: 14px; line-height: 1.65; }
     .preview-title { font-weight: 700; color: #1e40af; margin-bottom: 6px; }
@@ -110,7 +111,6 @@
       <button class="danger" style="flex:1;" onclick="cancelTtsWorkflow()">⏹️ 생성 중단</button>
     </div>
 
-    <!-- ✍️ 발음/띄어읽기 실시간 교정 등록 박스 -->
     <div class="fix-box">
       <div class="fix-title">✍️ 발음 및 띄어읽기 어색한 부분 교정 등록</div>
       <div class="row" style="margin-bottom:8px;">
@@ -135,12 +135,12 @@
   <script>
     const WORKER_URL = "https://bibletts.myd100.workers.dev";
     const PIN_KEY = "make_audio_bible_pin";
-    const DONE_STORAGE_KEY = "gh_make_audio_bible_done_days";
+    const DONE_STORAGE_KEY = "gh_make_audio_bible_done_days_meta_v2";
     const GH_RELEASE_URL = "https://github.com/myd100-newsong/bibletts/releases/tag/audio-release";
 
     let SCHEDULE_R1 = [];
     let POLL_TIMER = null;
-    let DONE_DAYS = new Set(JSON.parse(localStorage.getItem(DONE_STORAGE_KEY) || "[]"));
+    let DONE_META = JSON.parse(localStorage.getItem(DONE_STORAGE_KEY) || "{}"); // { dayNum: "M" 또는 "F" }
 
     function getPin() {
       return localStorage.getItem(PIN_KEY) || "";
@@ -276,14 +276,14 @@
       });
     }
 
-    function saveDoneDays() {
-      localStorage.setItem(DONE_STORAGE_KEY, JSON.stringify([...DONE_DAYS].sort((a, b) => a - b)));
+    function saveDoneMeta() {
+      localStorage.setItem(DONE_STORAGE_KEY, JSON.stringify(DONE_META));
     }
 
     function clearDoneHistory() {
       if (!confirm("브라우저에 저장된 생성 완료 기록을 초기화할까요?")) return;
-      DONE_DAYS.clear();
-      saveDoneDays();
+      DONE_META = {};
+      saveDoneMeta();
       renderAllStatusViews();
     }
 
@@ -302,17 +302,25 @@
         }
         if (!res.ok) return;
         const data = await res.json();
-        for (const a of (data.artifacts || [])) {
-          if (a.expired) continue;
-          const m = a.name.match(/^bible-audio-day(\d+)-(\d+)$/);
+        const assets = data.assets || [];
+
+        for (const asset of assets) {
+          const name = asset.name || "";
+          // 예: bible-audio-day1-4.zip 또는 bible-audio-day1-4_M.zip 형태 파싱
+          const m = name.match(/^bible-audio-day(\d+)-(\d+)(?:_([MF]))?\.zip$/);
           if (m) {
-            for (let d = parseInt(m[1], 10); d <= parseInt(m[2], 10); d++) DONE_DAYS.add(d);
+            const s = parseInt(m[1], 10);
+            const e = parseInt(m[2], 10);
+            const gender = m[3] || "M"; // 표시가 없으면 기본 M으로 간주
+            for (let d = s; d <= e; d++) {
+              DONE_META[d] = gender;
+            }
           }
         }
-        saveDoneDays();
+        saveDoneMeta();
         renderAllStatusViews();
       } catch (e) {
-        console.error("아티팩트 조회 실패:", e);
+        console.error("릴리스 자산 조회 실패:", e);
       }
     }
 
@@ -322,30 +330,53 @@
       renderRangePreview();
     }
 
-    function isWeekDone(w) {
+    function getWeekGender(w) {
       const s = (w - 1) * 4 + 1, e = w * 4;
-      let cnt = 0;
-      for (let d = s; d <= e; d++) if (DONE_DAYS.has(d)) cnt++;
-      return cnt === 4 ? "done" : cnt > 0 ? "partial" : "none";
+      let mCount = 0, fCount = 0, noneCount = 0;
+      for (let d = s; d <= e; d++) {
+        if (DONE_META[d] === "M") mCount++;
+        else if (DONE_META[d] === "F") fCount++;
+        else noneCount++;
+      }
+      if (noneCount === 4) return "none";
+      if (mCount > 0 && fCount === 0) return "M";
+      if (fCount > 0 && mCount === 0) return "F";
+      return "partial"; // 섞여 있거나 일부만 된 경우
     }
 
     function renderProgressGrid() {
       const grid = document.getElementById("week-grid");
       const summary = document.getElementById("progress-summary");
       grid.innerHTML = "";
+      
+      const totalDone = Object.keys(DONE_META).length;
+
       for (let w = 1; w <= 26; w++) {
-        const state = isWeekDone(w);
+        const gender = getWeekGender(w);
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = `week-chip ${state === "done" ? "done" : state === "partial" ? "partial" : ""}`;
-        btn.textContent = state === "done" ? `✅ ${w}주` : state === "partial" ? `◐ ${w}주` : `${w}주`;
+        
+        if (gender === "M") {
+          btn.className = "week-chip done-m";
+          btn.textContent = `${w}주[M]`;
+        } else if (gender === "F") {
+          btn.className = "week-chip done-f";
+          btn.textContent = `${w}주[F]`;
+        } else if (gender === "partial") {
+          btn.className = "week-chip partial";
+          btn.textContent = `${w}주[?]`;
+        } else {
+          btn.className = "week-chip";
+          btn.textContent = `${w}주`;
+        }
+
         btn.onclick = () => {
           document.getElementById("tts-week").value = `${(w - 1) * 4 + 1}-${w * 4}`;
           onWeekSelect();
         };
         grid.appendChild(btn);
       }
-      summary.textContent = `📊 생성 현황: 총 ${DONE_DAYS.size} / 104일 완료 (${Math.round((DONE_DAYS.size / 104) * 100)}%)`;
+      summary.textContent = `📊 생성 현황: 총 ${totalDone} / 104일 완료 (${Math.round((totalDone / 104) * 100)}%)`;
     }
 
     function renderWeekOptions() {
@@ -355,8 +386,12 @@
       for (let w = 1; w <= 26; w++) {
         const s = (w - 1) * 4 + 1, e = w * 4;
         const stepStart = (w - 1) * 2 + 1, stepEnd = w * 2;
-        const state = isWeekDone(w);
-        const tag = state === "done" ? " ✅ 생성됨" : state === "partial" ? " (일부 생성)" : "";
+        const gender = getWeekGender(w);
+        let tag = "";
+        if (gender === "M") tag = " ✅ [남성 M]";
+        else if (gender === "F") tag = " ✅ [여성 F]";
+        else if (gender === "partial") tag = " ◐ [일부]";
+
         const opt = document.createElement("option");
         opt.value = `${s}-${e}`;
         opt.textContent = `${w}주차 (day${s}~${e} · Step ${stepStart}~${stepEnd})${tag}`;
@@ -383,7 +418,8 @@
       if (!items.length) { box.innerHTML = `<div class="preview-title">선택된 범위가 없습니다 (1~104 사이 입력)</div>`; return; }
       const totalChapters = items.reduce((acc, cur) => acc + (cur.chapters || 0), 0);
       const lines = items.map(r => {
-        const doneBadge = DONE_DAYS.has(r.roundDay) ? `<span class="badge-done">✅ 생성됨</span>` : "";
+        const g = DONE_META[r.roundDay];
+        const doneBadge = g ? `<span class="badge-done">✅ ${g === "F" ? "여성[F]" : "남성[M]"}</span>` : "";
         return `<div class="preview-item">• <b>day${r.roundDay}</b> (${r.date} ${r.weekday} · ${r.step}): ${r.title} <span style="color:#666;">(${r.chapters}장)</span>${doneBadge}</div>`;
       }).join("");
       box.innerHTML = `<div class="preview-title">📖 선택된 성경 통독 범위 (총 ${items.length}일 · ${totalChapters}장)</div>${lines}`;
@@ -391,7 +427,7 @@
 
     function hasAlreadyGenerated(s, e) {
       let count = 0;
-      for (let d = s; d <= e; d++) if (DONE_DAYS.has(d)) count++;
+      for (let d = s; d <= e; d++) if (DONE_META[d]) count++;
       return count;
     }
 
