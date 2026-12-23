@@ -50,7 +50,7 @@
 <body>
   <div class="card">
     <div class="top-bar">
-      <h1>🎙️ Make Audio Bible <span class="ver">v0.1</span></h1>
+      <h1>🎙️ Make Audio Bible <span class="ver">v0.2</span></h1>
       <button type="button" class="lock-btn" onclick="togglePinBox()">🔒 비밀번호</button>
     </div>
     <div class="sub">Supertonic TTS · 백그라운드 성경 음원 생성기 (1년 2회독 · 104일 기준)</div>
@@ -384,7 +384,6 @@
       weekSel.innerHTML = "";
       for (let w = 1; w <= 26; w++) {
         const s = (w - 1) * 4 + 1, e = w * 4;
-        const stepStart = (w - 1) * 2 + 1, stepEnd = w * 2;
         const gender = getWeekGender(w);
         let tag = "";
         if (gender === "M") tag = " ✅ [남성 M]";
@@ -393,7 +392,8 @@
 
         const opt = document.createElement("option");
         opt.value = `${s}-${e}`;
-        opt.textContent = `${w}주차 (day${s}~${e} · Step ${stepStart}~${stepEnd})${tag}`;
+        // 🔥 주차 선택창에서 day 범위가 가장 먼저 보이도록 수정된 부분
+        opt.textContent = `${w}주차 (day${s} ~ day${e})${tag}`;
         weekSel.appendChild(opt);
       }
       weekSel.value = prevVal;
