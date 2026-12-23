@@ -24,7 +24,7 @@
     .preview-box { margin: 14px 0; padding: 14px; border-radius: 10px; background: #f0f6ff; border: 1px solid #cfe0ff; font-size: 14px; line-height: 1.65; }
     .preview-title { font-weight: 700; color: #1e40af; margin-bottom: 6px; }
     .preview-item { margin: 4px 0; color: #1f2937; }
-    .status-box { margin-top: 16px; padding: 14px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 14px; line-height: 1.6; }
+    .status-box { margin-top: 16px; padding: 14px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 14px; line-height: 1.7; }
   </style>
 </head>
 <body>
@@ -114,11 +114,26 @@
       }
 
       renderRangePreview();
+
+      // 토큰이 이미 저장되어 있으면 최근 작업 상태 자동 확인
+      if (pat) pollLatestRun(pat);
     })();
 
+    function formatDuration(startIso, endIso) {
+      if (!startIso) return "-";
+      const start = new Date(startIso);
+      const end = endIso ? new Date(endIso) : new Date();
+      const sec = Math.max(0, Math.floor((end - start) / 1000));
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return m > 0 ? `${m}분 ${s}초` : `${s}초`;
+    }
+
     function savePat() {
-      localStorage.setItem("gh_make_audio_bible_pat", document.getElementById("gh-pat").value.trim());
+      const pat = document.getElementById("gh-pat").value.trim();
+      localStorage.setItem("gh_make_audio_bible_pat", pat);
       alert("브라우저(localStorage)에 안전하게 저장되었습니다.");
+      if (pat) pollLatestRun(pat);
     }
 
     function renderRangePreview() {
@@ -232,23 +247,32 @@
 
     async function pollLatestRun(pat) {
       const statusEl = document.getElementById("tts-status");
-      const res = await fetch(
-        `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${WORKFLOW_FILE}/runs?per_page=1`,
-        { headers: { Authorization: `Bearer ${pat}`, Accept: "application/vnd.github+json" } }
-      );
-      const data = await res.json();
-      const run = data.workflow_runs?.[0];
-      if (!run) return;
+      try {
+        const res = await fetch(
+          `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${WORKFLOW_FILE}/runs?per_page=1`,
+          { headers: { Authorization: `Bearer ${pat}`, Accept: "application/vnd.github+json" } }
+        );
+        const data = await res.json();
+        const run = data.workflow_runs?.[0];
+        if (!run) return;
 
-      if (run.status !== "completed") {
-        statusEl.innerHTML = `🔄 생성 진행 중 (${run.status})... <a href="${run.html_url}" target="_blank">실시간 로그 보기</a>`;
-        POLL_TIMER = setTimeout(() => pollLatestRun(pat), 10000);
-      } else if (run.conclusion === "success") {
-        statusEl.innerHTML = `🎉 <b>생성 완료!</b> 👉 <a href="${run.html_url}" target="_blank"><b>여기를 눌러 페이지 하단 Artifacts에서 ZIP 다운로드</b></a>`;
-      } else if (run.conclusion === "cancelled") {
-        statusEl.textContent = "⏹️ 음원 생성이 중단되었습니다. (임시 파일은 저장되지 않고 취소됨)";
-      } else {
-        statusEl.innerHTML = `❌ 실패 (${run.conclusion}) — <a href="${run.html_url}" target="_blank">오류 로그 확인</a>`;
+        const startTime = run.run_started_at || run.created_at;
+
+        if (run.status !== "completed") {
+          const elapsed = formatDuration(startTime);
+          statusEl.innerHTML = `🔄 <b>생성 진행 중...</b> (경과 시간: <b>${elapsed}</b>)<br>👉 <a href="${run.html_url}" target="_blank">실시간 로그 보기</a>`;
+          POLL_TIMER = setTimeout(() => pollLatestRun(pat), 10000);
+        } else if (run.conclusion === "success") {
+          const duration = formatDuration(startTime, run.updated_at);
+          statusEl.innerHTML = `🎉 <b>음원 생성이 완료되었습니다!</b> (총 소요시간: <b>${duration}</b>)<br>👉 <a href="${run.html_url}" target="_blank"><b>여기를 눌러 페이지 하단 Artifacts에서 ZIP 다운로드</b></a>`;
+        } else if (run.conclusion === "cancelled") {
+          statusEl.textContent = "⏹️ 최근 음원 생성이 중단되었습니다. (임시 파일은 저장되지 않고 취소됨)";
+        } else {
+          const duration = formatDuration(startTime, run.updated_at);
+          statusEl.innerHTML = `❌ 실패 (${run.conclusion} · 소요시간: ${duration}) — <a href="${run.html_url}" target="_blank">오류 로그 확인</a>`;
+        }
+      } catch (e) {
+        console.error("상태 조회 실패:", e);
       }
     }
   </script>
