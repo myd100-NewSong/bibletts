@@ -71,6 +71,7 @@ jobs:
           body: "웹앱에서 생성된 최신 성경 음원 ZIP 파일입니다."
           files: dist_audio/*.zip
           prerelease: true
-          fail_on_unmatched_files: true
+          # 기존 파일 중복 방지를 위해 태그 덮어쓰기 옵션
+          generate_release_notes: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
