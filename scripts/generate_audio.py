@@ -236,15 +236,24 @@ def chapters_to_mp3(tts, style, ch_list, out_mp3_path: Path, speed: float, total
 
 
 def parse_custom_ref(custom_ref: str, chapter_map: dict) -> list[dict]:
-    m = re.match(r"^(.+?)\s+(\d+):(\d+)(?:-(\d+))?$", custom_ref.strip())
-    if m:
-        book = BOOK_FIX.get(m.group(1), m.group(1))
-        ch = int(m.group(2))
-        v1 = int(m.group(3))
-        v2 = int(m.group(4) or v1)
+    # 1) "출애굽기 30장" 형태인 경우
+    m_ch = re.match(r"^(.+?)\s+(\d+)\s*장?$", custom_ref.strip())
+    if m_ch and ":" not in custom_ref:
+        book = BOOK_FIX.get(m_ch.group(1), m_ch.group(1))
+        ch = int(m_ch.group(2))
+        return [chapter_map[(book, ch)]]
+
+    # 2) "출애굽기 30:1-38" 형태인 경우
+    m_v = re.match(r"^(.+?)\s+(\d+):(\d+)(?:-(\d+))?$", custom_ref.strip())
+    if m_v:
+        book = BOOK_FIX.get(m_v.group(1), m_v.group(1))
+        ch = int(m_v.group(2))
+        v1 = int(m_v.group(3))
+        v2 = int(m_v.group(4) or v1)
         ch_item = chapter_map[(book, ch)]
         picked_verses = ch_item["verses"][v1 - 1:v2]
         return [{"book": book, "ch": ch, "verses": picked_verses}]
+
     chs = parse_range(custom_ref)
     return [chapter_map[(b, c)] for b, c in chs]
 
