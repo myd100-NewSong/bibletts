@@ -5,12 +5,16 @@ on:
     inputs:
       start_day:
         description: "시작 일차 (1~104)"
-        required: true
+        required: false
         default: "1"
       end_day:
         description: "끝 일차 (1~104, 1주=4일)"
-        required: true
+        required: false
         default: "4"
+      custom_ref:
+        description: "직접 지정 구절 (예: 요한복음 3:16)"
+        required: false
+        default: ""
       voice:
         description: "목소리"
         required: true
@@ -30,6 +34,8 @@ jobs:
   build-audio:
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    permissions:
+      contents: write # Releases 업로드를 위해 필수
 
     steps:
       - name: Checkout repository
@@ -51,14 +57,20 @@ jobs:
             --schedule schedule_2027.json \
             --start-day "${{ inputs.start_day }}" \
             --end-day "${{ inputs.end_day }}" \
+            --custom-ref "${{ inputs.custom_ref }}" \
             --voice "${{ inputs.voice }}" \
             --speed "${{ inputs.speed }}" \
             --steps "${{ inputs.steps }}" \
             --out-dir dist_audio
 
-      - name: Upload ZIP Artifact
-        uses: actions/upload-artifact@v4
+      - name: Upload to GitHub Releases
+        uses: softprops/action-gh-release@v1
         with:
-          name: bible-audio-day${{ inputs.start_day }}-${{ inputs.end_day }}
-          path: dist_audio/*.zip
-          retention-days: 14
+          tag_name: audio-release
+          name: "성경 음원 임시 보관함"
+          body: "웹앱에서 생성된 최신 성경 음원 ZIP 파일입니다."
+          files: dist_audio/*.zip
+          prerelease: true
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
