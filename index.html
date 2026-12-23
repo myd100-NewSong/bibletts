@@ -11,9 +11,12 @@
     * { box-sizing: border-box; font-family: 'Gowun Dodum', -apple-system, BlinkMacSystemFont, sans-serif; }
     body { background: #f6f7f9; margin: 0; padding: 24px; color: #222; }
     .card { max-width: 700px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; }
     h1 { margin: 0 0 6px; font-size: 24px; display: flex; align-items: center; gap: 8px; }
     .ver { font-size: 13px; font-weight: 600; color: #2563eb; background: #eff6ff; border: 1px solid #bfdbfe; padding: 2px 9px; border-radius: 999px; }
-    .sub { color: #666; font-size: 14px; margin-bottom: 20px; }
+    .lock-btn { background: transparent; border: 1px solid #e5e7eb; color: #666; padding: 6px 10px; border-radius: 8px; font-size: 13px; cursor: pointer; }
+    .sub { color: #666; font-size: 14px; margin-bottom: 18px; }
+    .pin-box { background: #fffbeb; border: 1px solid #fde68a; padding: 12px 14px; border-radius: 10px; margin-bottom: 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
     label { font-size: 14px; font-weight: 600; display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 120px; }
     input, select { padding: 9px 10px; border: 1px solid #d0d5dd; border-radius: 8px; font-size: 14px; }
@@ -36,17 +39,18 @@
 </head>
 <body>
   <div class="card">
-    <h1>🎙️ Make Audio Bible <span class="ver">v0.1</span></h1>
-    <div class="sub">Supertonic TTS · GitHub Actions 백그라운드 음원 생성기 (1년 2회독 · 104일 기준)</div>
+    <div class="top-bar">
+      <h1>🎙️ Make Audio Bible <span class="ver">v0.1</span></h1>
+      <button type="button" class="lock-btn" onclick="togglePinBox()">🔒 비밀번호</button>
+    </div>
+    <div class="sub">Supertonic TTS · 백그라운드 성경 음원 생성기 (1년 2회독 · 104일 기준)</div>
 
-    <div class="row">
-      <label style="flex:3;">GitHub PAT (브라우저에만 저장 · Actions Read/Write 권한)
-        <input id="gh-pat" type="password" placeholder="github_pat_..." />
-      </label>
-      <button class="secondary" style="margin-top:18px;" onclick="savePat()">토큰 저장</button>
+    <div id="pin-box" class="pin-box" style="display:none;">
+      <span style="font-size:13.5px;font-weight:700;">🔑 접속 비밀번호(4자리):</span>
+      <input id="app-pin" type="password" inputmode="numeric" maxlength="10" placeholder="비밀번호 입력" style="width:140px;background:#fff;" />
+      <button type="button" onclick="savePin()">확인</button>
     </div>
 
-    <!-- 생성 현황판 (1~26주차) -->
     <div class="progress-wrap">
       <div class="progress-head">
         <span id="progress-summary">📊 생성 현황 확인 중...</span>
@@ -90,7 +94,6 @@
       </label>
     </div>
 
-    <!-- 선택한 주차/일차 성경 범위 미리보기 -->
     <div id="tts-preview" class="preview-box">진도표를 불러오는 중...</div>
 
     <div class="row">
@@ -102,18 +105,37 @@
   </div>
 
   <script>
-    const GH_OWNER = "myd100-newsong";
-    const GH_REPO = "make-audio-bible";
-    const WORKFLOW_FILE = "tts-generate.yml";
+    const WORKER_URL = "https://bibletts.myd100.workers.dev";
+    const PIN_KEY = "make_audio_bible_pin";
     const DONE_STORAGE_KEY = "gh_make_audio_bible_done_days";
 
     let SCHEDULE_R1 = [];
     let POLL_TIMER = null;
     let DONE_DAYS = new Set(JSON.parse(localStorage.getItem(DONE_STORAGE_KEY) || "[]"));
 
+    function getPin() {
+      return localStorage.getItem(PIN_KEY) || "";
+    }
+
+    function togglePinBox() {
+      const box = document.getElementById("pin-box");
+      box.style.display = box.style.display === "none" ? "flex" : "none";
+      if (box.style.display === "flex") document.getElementById("app-pin").focus();
+    }
+
+    async function savePin() {
+      const pin = document.getElementById("app-pin").value.trim();
+      if (!pin) return alert("비밀번호를 입력해 주세요.");
+      localStorage.setItem(PIN_KEY, pin);
+      document.getElementById("pin-box").style.display = "none";
+      await fetchGeneratedArtifacts();
+      pollLatestRun();
+    }
+
     (async function init() {
-      const pat = localStorage.getItem("gh_make_audio_bible_pat");
-      if (pat) document.getElementById("gh-pat").value = pat;
+      if (!getPin()) {
+        document.getElementById("pin-box").style.display = "flex";
+      }
 
       try {
         const res = await fetch("./schedule_2027.json");
@@ -127,46 +149,83 @@
       renderProgressGrid();
       renderRangePreview();
 
-      if (pat) {
-        await fetchGeneratedArtifacts(pat);
-        pollLatestRun(pat);
+      if (getPin()) {
+        await fetchGeneratedArtifacts();
+        pollLatestRun();
+      }
+
+      const params = new URLSearchParams(location.search);
+      const customRef = params.get("custom_ref");
+      if (customRef && getPin()) {
+        setTimeout(async () => {
+          if (confirm(`📖 에레우나오 요청: [${customRef}]\n지금 바로 음원 생성을 시작할까요?`)) {
+            const statusEl = document.getElementById("tts-status");
+            statusEl.textContent = `⏳ [${customRef}] 음원 생성 요청 중...`;
+            const res = await apiFetch("/dispatch", {
+              method: "POST",
+              body: JSON.stringify({
+                ref: "main",
+                inputs: {
+                  custom_ref: customRef,
+                  voice: document.getElementById("tts-voice").value,
+                  speed: document.getElementById("tts-speed").value,
+                },
+              }),
+            });
+            if (res.ok) {
+              statusEl.textContent = `✅ [${customRef}] 백그라운드 생성 시작됨! 상태 확인 중...`;
+              POLL_TIMER = setTimeout(pollLatestRun, 4000);
+            } else {
+              statusEl.textContent = `❌ 요청 실패 (${res.status})`;
+            }
+          }
+        }, 300);
       }
     })();
+
+    function apiFetch(path, options = {}) {
+      const pin = getPin();
+      return fetch(`${WORKER_URL}${path}`, {
+        ...options,
+        headers: {
+          "Content-Type": "application/json",
+          "X-App-Pin": pin,
+          ...(options.headers || {}),
+        },
+      });
+    }
 
     function saveDoneDays() {
       localStorage.setItem(DONE_STORAGE_KEY, JSON.stringify([...DONE_DAYS].sort((a, b) => a - b)));
     }
 
     function clearDoneHistory() {
-      if (!confirm("브라우저에 저장된 생성 완료 기록을 초기화할까요?\n(GitHub에 보관 중인 파일은 자동 새로고침 시 다시 표시됩니다.)")) return;
+      if (!confirm("브라우저에 저장된 생성 완료 기록을 초기화할까요?")) return;
       DONE_DAYS.clear();
       saveDoneDays();
       renderAllStatusViews();
     }
 
     async function refreshArtifacts() {
-      const pat = document.getElementById("gh-pat").value.trim();
-      if (!pat) return alert("GitHub PAT 토큰을 먼저 입력해 주세요.");
-      await fetchGeneratedArtifacts(pat);
+      if (!getPin()) { togglePinBox(); return alert("비밀번호를 먼저 입력해 주세요."); }
+      await fetchGeneratedArtifacts();
     }
 
-    async function fetchGeneratedArtifacts(pat) {
+    async function fetchGeneratedArtifacts() {
       try {
-        const res = await fetch(
-          `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/artifacts?per_page=100`,
-          { headers: { Authorization: `Bearer ${pat}`, Accept: "application/vnd.github+json" } }
-        );
+        const res = await apiFetch("/artifacts");
+        if (res.status === 401) {
+          document.getElementById("pin-box").style.display = "flex";
+          document.getElementById("tts-status").textContent = "🔑 비밀번호가 틀렸습니다. 다시 입력해 주세요.";
+          return;
+        }
         if (!res.ok) return;
         const data = await res.json();
-        const artifacts = data.artifacts || [];
-
-        for (const a of artifacts) {
+        for (const a of (data.artifacts || [])) {
           if (a.expired) continue;
           const m = a.name.match(/^bible-audio-day(\d+)-(\d+)$/);
           if (m) {
-            const s = parseInt(m[1], 10);
-            const e = parseInt(m[2], 10);
-            for (let d = s; d <= e; d++) DONE_DAYS.add(d);
+            for (let d = parseInt(m[1], 10); d <= parseInt(m[2], 10); d++) DONE_DAYS.add(d);
           }
         }
         saveDoneDays();
@@ -183,34 +242,28 @@
     }
 
     function isWeekDone(w) {
-      const s = (w - 1) * 4 + 1;
-      const e = w * 4;
+      const s = (w - 1) * 4 + 1, e = w * 4;
       let cnt = 0;
       for (let d = s; d <= e; d++) if (DONE_DAYS.has(d)) cnt++;
-      if (cnt === 4) return "done";
-      if (cnt > 0) return "partial";
-      return "none";
+      return cnt === 4 ? "done" : cnt > 0 ? "partial" : "none";
     }
 
     function renderProgressGrid() {
       const grid = document.getElementById("week-grid");
       const summary = document.getElementById("progress-summary");
       grid.innerHTML = "";
-
       for (let w = 1; w <= 26; w++) {
         const state = isWeekDone(w);
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = `week-chip ${state === "done" ? "done" : state === "partial" ? "partial" : ""}`;
         btn.textContent = state === "done" ? `✅ ${w}주` : state === "partial" ? `◐ ${w}주` : `${w}주`;
-        btn.title = `${w}주차 선택 (day${(w - 1) * 4 + 1}~${w * 4})`;
         btn.onclick = () => {
           document.getElementById("tts-week").value = `${(w - 1) * 4 + 1}-${w * 4}`;
           onWeekSelect();
         };
         grid.appendChild(btn);
       }
-
       summary.textContent = `📊 생성 현황: 총 ${DONE_DAYS.size} / 104일 완료 (${Math.round((DONE_DAYS.size / 104) * 100)}%)`;
     }
 
@@ -219,10 +272,8 @@
       const prevVal = weekSel.value || "1-4";
       weekSel.innerHTML = "";
       for (let w = 1; w <= 26; w++) {
-        const s = (w - 1) * 4 + 1;
-        const e = w * 4;
-        const stepStart = (w - 1) * 2 + 1;
-        const stepEnd = w * 2;
+        const s = (w - 1) * 4 + 1, e = w * 4;
+        const stepStart = (w - 1) * 2 + 1, stepEnd = w * 2;
         const state = isWeekDone(w);
         const tag = state === "done" ? " ✅ 생성됨" : state === "partial" ? " (일부 생성)" : "";
         const opt = document.createElement("option");
@@ -238,47 +289,23 @@
       const start = new Date(startIso);
       const end = endIso ? new Date(endIso) : new Date();
       const sec = Math.max(0, Math.floor((end - start) / 1000));
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
+      const m = Math.floor(sec / 60), s = sec % 60;
       return m > 0 ? `${m}분 ${s}초` : `${s}초`;
-    }
-
-    function savePat() {
-      const pat = document.getElementById("gh-pat").value.trim();
-      localStorage.setItem("gh_make_audio_bible_pat", pat);
-      alert("브라우저(localStorage)에 안전하게 저장되었습니다.");
-      if (pat) {
-        fetchGeneratedArtifacts(pat);
-        pollLatestRun(pat);
-      }
     }
 
     function renderRangePreview() {
       const box = document.getElementById("tts-preview");
       const s = parseInt(document.getElementById("tts-start").value, 10);
       const e = parseInt(document.getElementById("tts-end").value, 10);
-
-      if (!SCHEDULE_R1.length) {
-        box.textContent = `선택 범위: day${s} ~ day${e}`;
-        return;
-      }
-
+      if (!SCHEDULE_R1.length) { box.textContent = `선택 범위: day${s} ~ day${e}`; return; }
       const items = SCHEDULE_R1.filter(r => r.roundDay >= s && r.roundDay <= e);
-      if (!items.length) {
-        box.innerHTML = `<div class="preview-title">선택된 범위가 없습니다 (1~104 사이 입력)</div>`;
-        return;
-      }
-
+      if (!items.length) { box.innerHTML = `<div class="preview-title">선택된 범위가 없습니다 (1~104 사이 입력)</div>`; return; }
       const totalChapters = items.reduce((acc, cur) => acc + (cur.chapters || 0), 0);
       const lines = items.map(r => {
         const doneBadge = DONE_DAYS.has(r.roundDay) ? `<span class="badge-done">✅ 생성됨</span>` : "";
         return `<div class="preview-item">• <b>day${r.roundDay}</b> (${r.date} ${r.weekday} · ${r.step}): ${r.title} <span style="color:#666;">(${r.chapters}장)</span>${doneBadge}</div>`;
       }).join("");
-
-      box.innerHTML = `
-        <div class="preview-title">📖 선택된 성경 통독 범위 (총 ${items.length}일 · ${totalChapters}장)</div>
-        ${lines}
-      `;
+      box.innerHTML = `<div class="preview-title">📖 선택된 성경 통독 범위 (총 ${items.length}일 · ${totalChapters}장)</div>${lines}`;
     }
 
     function hasAlreadyGenerated(s, e) {
@@ -292,27 +319,18 @@
       document.getElementById("tts-start").value = s;
       document.getElementById("tts-end").value = e;
       renderRangePreview();
+      if (!getPin()) return;
 
-      const pat = document.getElementById("gh-pat").value.trim();
-      if (!pat) return;
-
-      const sNum = parseInt(s, 10), eNum = parseInt(e, 10);
-      const doneCnt = hasAlreadyGenerated(sNum, eNum);
+      const doneCnt = hasAlreadyGenerated(parseInt(s, 10), parseInt(e, 10));
       const weekText = document.getElementById("tts-week").selectedOptions[0].textContent;
       const msg = doneCnt > 0
         ? `⚠️ ${weekText}\n이미 생성된 날짜(${doneCnt}일)가 포함되어 있습니다.\n그래도 다시 생성할까요?`
         : `${weekText}\n지금 바로 백그라운드 음원 생성을 시작할까요?`;
-
-      setTimeout(() => {
-        if (confirm(msg)) {
-          triggerTtsWorkflow(true);
-        }
-      }, 50);
+      setTimeout(() => { if (confirm(msg)) triggerTtsWorkflow(true); }, 50);
     }
 
     async function triggerTtsWorkflow(skipDupCheck = false) {
-      const pat = document.getElementById("gh-pat").value.trim();
-      if (!pat) return alert("GitHub PAT 토큰을 먼저 입력해 주세요.");
+      if (!getPin()) { document.getElementById("pin-box").style.display = "flex"; return alert("비밀번호를 먼저 입력해 주세요."); }
 
       const start_day = document.getElementById("tts-start").value;
       const end_day = document.getElementById("tts-end").value;
@@ -320,9 +338,7 @@
 
       if (!skipDupCheck) {
         const doneCnt = hasAlreadyGenerated(sNum, eNum);
-        if (doneCnt > 0 && !confirm(`⚠️ 선택한 범위(day${sNum}~day${eNum})에 이미 생성된 날짜(${doneCnt}일)가 있습니다.\n중복으로 다시 생성할까요?`)) {
-          return;
-        }
+        if (doneCnt > 0 && !confirm(`⚠️ 선택한 범위(day${sNum}~day${eNum})에 이미 생성된 날짜(${doneCnt}일)가 있습니다.\n중복으로 다시 생성할까요?`)) return;
       }
 
       clearTimeout(POLL_TIMER);
@@ -330,86 +346,66 @@
       const speed = document.getElementById("tts-speed").value;
       const statusEl = document.getElementById("tts-status");
 
-      statusEl.textContent = "⏳ GitHub Actions 작업 요청 중...";
-      const res = await fetch(
-        `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${WORKFLOW_FILE}/dispatches`,
-        {
-          method: "POST",
-          headers: { Authorization: `Bearer ${pat}`, Accept: "application/vnd.github+json" },
-          body: JSON.stringify({ ref: "main", inputs: { start_day, end_day, voice, speed } })
-        }
-      );
+      statusEl.textContent = "⏳ 작업 요청 중...";
+      const res = await apiFetch("/dispatch", {
+        method: "POST",
+        body: JSON.stringify({ ref: "main", inputs: { start_day, end_day, voice, speed } }),
+      });
+      if (res.status === 401) {
+        document.getElementById("pin-box").style.display = "flex";
+        statusEl.textContent = "🔑 비밀번호가 틀렸습니다. 다시 입력해 주세요.";
+        return;
+      }
       if (!res.ok) {
-        statusEl.textContent = `❌ 요청 실패 (${res.status}) — 저장소명(${GH_REPO}) 또는 토큰 권한(Actions: Read & Write)을 확인하세요.`;
+        statusEl.textContent = `❌ 요청 실패 (${res.status}) — Worker 설정을 확인하세요.`;
         return;
       }
       statusEl.textContent = "✅ 백그라운드 생성 시작됨! 이제 맥북을 덮거나 창을 닫으셔도 됩니다. 상태 확인 중...";
-      POLL_TIMER = setTimeout(() => pollLatestRun(pat), 4000);
+      POLL_TIMER = setTimeout(pollLatestRun, 4000);
     }
 
     async function cancelTtsWorkflow() {
-      const pat = document.getElementById("gh-pat").value.trim();
-      if (!pat) return alert("GitHub PAT 토큰을 먼저 입력해 주세요.");
-
+      if (!getPin()) { document.getElementById("pin-box").style.display = "flex"; return alert("비밀번호를 먼저 입력해 주세요."); }
       const statusEl = document.getElementById("tts-status");
-      const res = await fetch(
-        `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${WORKFLOW_FILE}/runs?per_page=1`,
-        { headers: { Authorization: `Bearer ${pat}`, Accept: "application/vnd.github+json" } }
-      );
+      const res = await apiFetch("/runs");
       const data = await res.json();
       const run = data.workflow_runs?.[0];
 
-      if (!run || run.status === "completed") {
-        alert("현재 진행 중인 음원 생성 작업이 없습니다.");
-        return;
-      }
-
-      if (!confirm("진행 중인 음원 생성을 중단할까요? (만들던 임시 파일은 저장되지 않습니다.)")) {
-        return;
-      }
+      if (!run || run.status === "completed") return alert("현재 진행 중인 음원 생성 작업이 없습니다.");
+      if (!confirm("진행 중인 음원 생성을 중단할까요? (만들던 임시 파일은 저장되지 않습니다.)")) return;
 
       clearTimeout(POLL_TIMER);
-      const cancelRes = await fetch(
-        `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/runs/${run.id}/cancel`,
-        {
-          method: "POST",
-          headers: { Authorization: `Bearer ${pat}`, Accept: "application/vnd.github+json" }
-        }
-      );
-
-      if (cancelRes.ok) {
-        statusEl.textContent = "⏹️ 음원 생성이 중단되었습니다. (임시 파일은 저장되지 않고 취소됨)";
-      } else {
-        statusEl.textContent = `❌ 중단 요청 실패 (${cancelRes.status}) — 잠시 후 다시 시도하거나 GitHub Actions에서 직접 취소해 주세요.`;
-      }
+      const cancelRes = await apiFetch("/cancel", {
+        method: "POST",
+        body: JSON.stringify({ run_id: run.id }),
+      });
+      statusEl.textContent = cancelRes.ok
+        ? "⏹️ 음원 생성이 중단되었습니다. (임시 파일은 저장되지 않고 취소됨)"
+        : `❌ 중단 요청 실패 (${cancelRes.status})`;
     }
 
-    async function pollLatestRun(pat) {
+    async function pollLatestRun() {
       const statusEl = document.getElementById("tts-status");
       try {
-        const res = await fetch(
-          `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${WORKFLOW_FILE}/runs?per_page=1`,
-          { headers: { Authorization: `Bearer ${pat}`, Accept: "application/vnd.github+json" } }
-        );
+        const res = await apiFetch("/runs");
+        if (!res.ok) return;
         const data = await res.json();
         const run = data.workflow_runs?.[0];
         if (!run) return;
 
         const startTime = run.run_started_at || run.created_at;
-
         if (run.status !== "completed") {
           const elapsed = formatDuration(startTime);
           statusEl.innerHTML = `🔄 <b>생성 진행 중...</b> (경과 시간: <b>${elapsed}</b>)<br>👉 <a href="${run.html_url}" target="_blank">실시간 로그 보기</a>`;
-          POLL_TIMER = setTimeout(() => pollLatestRun(pat), 10000);
+          POLL_TIMER = setTimeout(pollLatestRun, 10000);
         } else if (run.conclusion === "success") {
           const duration = formatDuration(startTime, run.updated_at);
-          await fetchGeneratedArtifacts(pat);
+          await fetchGeneratedArtifacts();
           statusEl.innerHTML = `🎉 <b>음원 생성이 완료되었습니다!</b> (총 소요시간: <b>${duration}</b>)<br>👉 <a href="${run.html_url}" target="_blank"><b>여기를 눌러 페이지 하단 Artifacts에서 ZIP 다운로드</b></a>`;
         } else if (run.conclusion === "cancelled") {
           statusEl.textContent = "⏹️ 최근 음원 생성이 중단되었습니다. (임시 파일은 저장되지 않고 취소됨)";
         } else {
-          const duration = formatDuration(startTime, run.updated_at);
-          statusEl.innerHTML = `❌ 실패 (${run.conclusion} · 소요시간: ${duration}) — <a href="${run.html_url}" target="_blank">오류 로그 확인</a>`;
+          statusEl.innerHTML = `❌ 실패 (${run.conclusion} · 소요시간: ${formatDuration(startTime, run.updated_at)}) — <a href="${run.html_url}" target="_blank">오류 로그 확인</a>`;
         }
       } catch (e) {
         console.error("상태 조회 실패:", e);
