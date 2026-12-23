@@ -19,6 +19,7 @@
     input, select { padding: 9px 10px; border: 1px solid #d0d5dd; border-radius: 8px; font-size: 14px; }
     button { padding: 10px 16px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; background: #2563eb; color: #fff; }
     button.secondary { background: #e5e7eb; color: #222; }
+    button.danger { background: #ef4444; color: #fff; }
     button:hover { opacity: 0.92; }
     .preview-box { margin: 14px 0; padding: 14px; border-radius: 10px; background: #f0f6ff; border: 1px solid #cfe0ff; font-size: 14px; line-height: 1.65; }
     .preview-title { font-weight: 700; color: #1e40af; margin-bottom: 6px; }
@@ -74,7 +75,8 @@
     <div id="tts-preview" class="preview-box">진도표를 불러오는 중...</div>
 
     <div class="row">
-      <button style="width:100%;" onclick="triggerTtsWorkflow()">🚀 백그라운드 음원 생성 시작</button>
+      <button style="flex:2;" onclick="triggerTtsWorkflow()">🚀 백그라운드 음원 생성 시작</button>
+      <button class="danger" style="flex:1;" onclick="cancelTtsWorkflow()">⏹️ 생성 중단</button>
     </div>
 
     <div id="tts-status" class="status-box">대기 중 — 주차를 선택하면 바로 생성을 시작할 수 있습니다.</div>
@@ -85,6 +87,7 @@
     const GH_REPO = "make-audio-bible";
     const WORKFLOW_FILE = "tts-generate.yml";
     let SCHEDULE_R1 = [];
+    let POLL_TIMER = null;
 
     (async function init() {
       const pat = localStorage.getItem("gh_make_audio_bible_pat");
@@ -166,6 +169,7 @@
       const pat = document.getElementById("gh-pat").value.trim();
       if (!pat) return alert("GitHub PAT 토큰을 먼저 입력해 주세요.");
 
+      clearTimeout(POLL_TIMER);
       const start_day = document.getElementById("tts-start").value;
       const end_day = document.getElementById("tts-end").value;
       const voice = document.getElementById("tts-voice").value;
@@ -186,7 +190,44 @@
         return;
       }
       statusEl.textContent = "✅ 백그라운드 생성 시작됨! 이제 맥북을 덮거나 창을 닫으셔도 됩니다. 상태 확인 중...";
-      setTimeout(() => pollLatestRun(pat), 4000);
+      POLL_TIMER = setTimeout(() => pollLatestRun(pat), 4000);
+    }
+
+    async function cancelTtsWorkflow() {
+      const pat = document.getElementById("gh-pat").value.trim();
+      if (!pat) return alert("GitHub PAT 토큰을 먼저 입력해 주세요.");
+
+      const statusEl = document.getElementById("tts-status");
+      const res = await fetch(
+        `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${WORKFLOW_FILE}/runs?per_page=1`,
+        { headers: { Authorization: `Bearer ${pat}`, Accept: "application/vnd.github+json" } }
+      );
+      const data = await res.json();
+      const run = data.workflow_runs?.[0];
+
+      if (!run || run.status === "completed") {
+        alert("현재 진행 중인 음원 생성 작업이 없습니다.");
+        return;
+      }
+
+      if (!confirm("진행 중인 음원 생성을 중단할까요? (만들던 임시 파일은 저장되지 않습니다.)")) {
+        return;
+      }
+
+      clearTimeout(POLL_TIMER);
+      const cancelRes = await fetch(
+        `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/runs/${run.id}/cancel`,
+        {
+          method: "POST",
+          headers: { Authorization: `Bearer ${pat}`, Accept: "application/vnd.github+json" }
+        }
+      );
+
+      if (cancelRes.ok) {
+        statusEl.textContent = "⏹️ 음원 생성이 중단되었습니다. (임시 파일은 저장되지 않고 취소됨)";
+      } else {
+        statusEl.textContent = `❌ 중단 요청 실패 (${cancelRes.status}) — 잠시 후 다시 시도하거나 GitHub Actions에서 직접 취소해 주세요.`;
+      }
     }
 
     async function pollLatestRun(pat) {
@@ -201,9 +242,11 @@
 
       if (run.status !== "completed") {
         statusEl.innerHTML = `🔄 생성 진행 중 (${run.status})... <a href="${run.html_url}" target="_blank">실시간 로그 보기</a>`;
-        setTimeout(() => pollLatestRun(pat), 10000);
+        POLL_TIMER = setTimeout(() => pollLatestRun(pat), 10000);
       } else if (run.conclusion === "success") {
         statusEl.innerHTML = `🎉 <b>생성 완료!</b> 👉 <a href="${run.html_url}" target="_blank"><b>여기를 눌러 페이지 하단 Artifacts에서 ZIP 다운로드</b></a>`;
+      } else if (run.conclusion === "cancelled") {
+        statusEl.textContent = "⏹️ 음원 생성이 중단되었습니다. (임시 파일은 저장되지 않고 취소됨)";
       } else {
         statusEl.innerHTML = `❌ 실패 (${run.conclusion}) — <a href="${run.html_url}" target="_blank">오류 로그 확인</a>`;
       }
