@@ -151,6 +151,7 @@ def normalize_for_tts(text: str, strip_headings: bool = True) -> str:
         text = re.sub(r'<[^>]+>\s*', '', text)
         text = re.sub(r'\((남자|여자|합창|친구들|여인들|솔로몬|왕|신부|신랑)\)\s*', '', text)
     text = re.sub(r'(^|[\s"\'‘“(\[,])네가(?=[\s.,?!"\'’”)\]]|$)', r'\1녜가', text)
+    text = re.sub(r'(하사|하시되|이르시되|가라사대)\s+', r'\1, ', text)
     for wrong, right in PRONUNCIATION_FIXES:
         text = text.replace(wrong, right)
     return text.strip()
@@ -190,6 +191,7 @@ def build_chunks(ch_item: dict, add_intro: bool = True, strip_headings: bool = T
             if s:
                 chunks.append(s)
     return chunks
+
 
 def chapters_to_mp3(tts, style, ch_list, out_mp3_path: Path, speed: float, total_steps: int):
     with tempfile.TemporaryDirectory() as tmp:
@@ -233,12 +235,27 @@ def chapters_to_mp3(tts, style, ch_list, out_mp3_path: Path, speed: float, total
         part.replace(out_mp3_path)
 
 
+def parse_custom_ref(custom_ref: str, chapter_map: dict) -> list[dict]:
+    m = re.match(r"^(.+?)\s+(\d+):(\d+)(?:-(\d+))?$", custom_ref.strip())
+    if m:
+        book = BOOK_FIX.get(m.group(1), m.group(1))
+        ch = int(m.group(2))
+        v1 = int(m.group(3))
+        v2 = int(m.group(4) or v1)
+        ch_item = chapter_map[(book, ch)]
+        picked_verses = ch_item["verses"][v1 - 1:v2]
+        return [{"book": book, "ch": ch, "verses": picked_verses}]
+    chs = parse_range(custom_ref)
+    return [chapter_map[(b, c)] for b, c in chs]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--bible", default="bible.json")
     parser.add_argument("--schedule", default="schedule_2027.json")
-    parser.add_argument("--start-day", type=int, required=True)
-    parser.add_argument("--end-day", type=int, required=True)
+    parser.add_argument("--start-day", type=int, default=1)
+    parser.add_argument("--end-day", type=int, default=4)
+    parser.add_argument("--custom-ref", default="")
     parser.add_argument("--voice", default="M2")
     parser.add_argument("--speed", type=float, default=1.00)
     parser.add_argument("--steps", type=int, default=6)
@@ -247,8 +264,25 @@ def main():
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-
     chapter_map = load_bible_map(Path(args.bible))
+
+    print(f"Supertonic TTS 초기화 중... (목소리: {args.voice})")
+    tts = TTS(auto_download=True)
+    style = tts.get_voice_style(voice_name=args.voice)
+
+    if args.custom_ref.strip():
+        ref = args.custom_ref.strip()
+        safe_ref = re.sub(r'[\\/:*?"<>|]+', "-", ref)
+        mp3_path = out_dir / f"{safe_ref}.mp3"
+        ch_list = parse_custom_ref(ref, chapter_map)
+        print(f"🎵 단일 구절 생성 시작: {ref}")
+        chapters_to_mp3(tts, style, ch_list, mp3_path, args.speed, args.steps)
+        zip_path = out_dir / f"bible_audio_{safe_ref}.zip"
+        with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
+            zf.write(mp3_path, arcname=mp3_path.name)
+        print(f"📦 ZIP 패키징 완료: {zip_path}")
+        return
+
     with open(args.schedule, "r", encoding="utf-8") as f:
         schedule = json.load(f)
 
@@ -258,10 +292,6 @@ def main():
     ]
     if not targets:
         raise ValueError(f"대상 일차가 없습니다: {args.start_day} ~ {args.end_day}")
-
-    print(f"Supertonic TTS 초기화 중... (목소리: {args.voice})")
-    tts = TTS(auto_download=True)
-    style = tts.get_voice_style(voice_name=args.voice)
 
     mp3_paths = []
     for r in targets:
