@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Make Audio Bible — 성경 음원 자동 생성기</title>
+  <title>Make Audio Bible</title>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; background: #f6f7f9; margin: 0; padding: 24px; color: #222; }
-    .card { max-width: 640px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .card { max-width: 680px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
     h1 { margin: 0 0 6px; font-size: 22px; }
     .sub { color: #666; font-size: 14px; margin-bottom: 20px; }
     .row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
@@ -15,6 +15,9 @@
     button { padding: 10px 16px; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; background: #2563eb; color: #fff; }
     button.secondary { background: #e5e7eb; color: #222; }
     button:hover { opacity: 0.92; }
+    .preview-box { margin: 14px 0; padding: 14px; border-radius: 10px; background: #f0f6ff; border: 1px solid #cfe0ff; font-size: 13.5px; line-height: 1.6; }
+    .preview-title { font-weight: 700; color: #1e40af; margin-bottom: 6px; }
+    .preview-item { margin: 4px 0; color: #1f2937; }
     .status-box { margin-top: 16px; padding: 14px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 14px; line-height: 1.5; }
   </style>
 </head>
@@ -31,8 +34,8 @@
     </div>
 
     <div class="row">
-      <label>주차 선택 (1주 = 4일)
-        <select id="tts-week" onchange="applyWeekPreset()"></select>
+      <label>주차 선택 (선택하면 성경 범위 표시 & 생성 시작)
+        <select id="tts-week" onchange="onWeekSelect()"></select>
       </label>
       <label>목소리
         <select id="tts-voice">
@@ -52,41 +55,57 @@
 
     <div class="row">
       <label>시작 일차 (1~104)
-        <input id="tts-start" type="number" min="1" max="104" value="1" />
+        <input id="tts-start" type="number" min="1" max="104" value="1" oninput="renderRangePreview()" />
       </label>
       <label>끝 일차 (1~104)
-        <input id="tts-end" type="number" min="1" max="104" value="4" />
+        <input id="tts-end" type="number" min="1" max="104" value="4" oninput="renderRangePreview()" />
       </label>
       <label>말 속도
         <input id="tts-speed" type="number" step="0.02" min="0.75" max="1.25" value="1.00" />
       </label>
     </div>
 
+    <!-- 선택한 주차/일차 성경 범위 미리보기 -->
+    <div id="tts-preview" class="preview-box">진도표를 불러오는 중...</div>
+
     <div class="row">
       <button style="width:100%;" onclick="triggerTtsWorkflow()">🚀 백그라운드 음원 생성 시작</button>
     </div>
 
-    <div id="tts-status" class="status-box">대기 중 — 주차를 선택하고 생성 시작을 누르세요.</div>
+    <div id="tts-status" class="status-box">대기 중 — 주차를 선택하면 바로 생성을 시작할 수 있습니다.</div>
   </div>
 
   <script>
     const GH_OWNER = "myd100-newsong";
-    const GH_REPO = "make-audio-bible"; // 실제 만든 저장소 이름과 일치시키세요
+    const GH_REPO = "make-audio-bible";
     const WORKFLOW_FILE = "tts-generate.yml";
+    let SCHEDULE_R1 = [];
 
-    (function init() {
+    (async function init() {
       const pat = localStorage.getItem("gh_make_audio_bible_pat");
       if (pat) document.getElementById("gh-pat").value = pat;
+
+      try {
+        const res = await fetch("./schedule_2027.json");
+        const data = await res.json();
+        SCHEDULE_R1 = data.filter(item => item.round === 1);
+      } catch (e) {
+        console.error("진도표 로딩 실패:", e);
+      }
 
       const weekSel = document.getElementById("tts-week");
       for (let w = 1; w <= 26; w++) {
         const s = (w - 1) * 4 + 1;
         const e = w * 4;
+        const stepStart = (w - 1) * 2 + 1;
+        const stepEnd = w * 2;
         const opt = document.createElement("option");
         opt.value = `${s}-${e}`;
-        opt.textContent = `${w}주차 (day${s} ~ day${e})`;
+        opt.textContent = `${w}주차 (day${s}~${e} · Step ${stepStart}~${stepEnd})`;
         weekSel.appendChild(opt);
       }
+
+      renderRangePreview();
     })();
 
     function savePat() {
@@ -94,10 +113,48 @@
       alert("브라우저(localStorage)에 안전하게 저장되었습니다.");
     }
 
-    function applyWeekPreset() {
+    function renderRangePreview() {
+      const box = document.getElementById("tts-preview");
+      const s = parseInt(document.getElementById("tts-start").value, 10);
+      const e = parseInt(document.getElementById("tts-end").value, 10);
+
+      if (!SCHEDULE_R1.length) {
+        box.textContent = `선택 범위: day${s} ~ day${e}`;
+        return;
+      }
+
+      const items = SCHEDULE_R1.filter(r => r.roundDay >= s && r.roundDay <= e);
+      if (!items.length) {
+        box.innerHTML = `<div class="preview-title">선택된 범위가 없습니다 (1~104 사이 입력)</div>`;
+        return;
+      }
+
+      const totalChapters = items.reduce((acc, cur) => acc + (cur.chapters || 0), 0);
+      const lines = items.map(r =>
+        `<div class="preview-item">• <b>day${r.roundDay}</b> (${r.date} ${r.weekday} · ${r.step}): ${r.title} <span style="color:#666;">(${r.chapters}장)</span></div>`
+      ).join("");
+
+      box.innerHTML = `
+        <div class="preview-title">📖 선택된 성경 통독 범위 (총 ${items.length}일 · ${totalChapters}장)</div>
+        ${lines}
+      `;
+    }
+
+    function onWeekSelect() {
       const [s, e] = document.getElementById("tts-week").value.split("-");
       document.getElementById("tts-start").value = s;
       document.getElementById("tts-end").value = e;
+      renderRangePreview();
+
+      const pat = document.getElementById("gh-pat").value.trim();
+      if (!pat) return; // 토큰 입력 전이면 범위만 미리 보여줌
+
+      const weekText = document.getElementById("tts-week").selectedOptions[0].textContent;
+      setTimeout(() => {
+        if (confirm(`${weekText}\n지금 바로 백그라운드 음원 생성을 시작할까요?`)) {
+          triggerTtsWorkflow();
+        }
+      }, 50);
     }
 
     async function triggerTtsWorkflow() {
