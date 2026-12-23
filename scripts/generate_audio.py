@@ -302,17 +302,18 @@ def main():
 
     targets = [
         r for r in schedule
-        if r["round"] == 1 and args.start_day <= r["roundDay"] <= args.end_day
+        if args.start_day <= r["day"] <= args.end_day
     ]
     if not targets:
         raise ValueError(f"대상 일차가 없습니다: {args.start_day} ~ {args.end_day}")
 
     mp3_paths = []
     for r in targets:
-        day_num = r["roundDay"]
-        mp3_path = out_dir / f"day{day_num}.mp3"
+        day_num = r["day"]
+        mp3_name = r.get("audio") or f"day{day_num}.mp3"
+        mp3_path = out_dir / mp3_name
         if mp3_path.exists() and mp3_path.stat().st_size > 0:
-            print(f"⏭️ day{day_num}.mp3 이미 존재함 (건너뜀)")
+            print(f"⏭️ {mp3_name} 이미 존재함 (건너뜀)")
             mp3_paths.append(mp3_path)
             continue
 
@@ -322,9 +323,9 @@ def main():
         for attempt in range(1, 3):
             try:
                 t0 = time.time()
-                print(f"🎵 생성 시작: day{day_num}.mp3 ({r['step']} - {r['title']})")
+                print(f"🎵 생성 시작: {mp3_name} ({r['round']}회독 - {r['title']})")
                 chapters_to_mp3(tts, style, ch_list, mp3_path, args.speed, args.steps)
-                print(f"✅ 완료: day{day_num}.mp3 ({time.time() - t0:.1f}초)")
+                print(f"✅ 완료: {mp3_name} ({time.time() - t0:.1f}초)")
                 mp3_paths.append(mp3_path)
                 break
             except Exception as e:
