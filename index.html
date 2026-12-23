@@ -28,8 +28,8 @@
     .progress-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 14px; font-weight: 700; }
     .week-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 6px; }
     .week-chip { padding: 6px 4px; font-size: 12px; border-radius: 6px; border: 1px solid #d1d5db; background: #fff; color: #374151; text-align: center; cursor: pointer; }
-    .week-chip.done-m { background: #dbeafe; border-color: #93c5fd; color: #1e40af; font-weight: 700; } /* 남성(파란색) */
-    .week-chip.done-f { background: #fce7f3; border-color: #f472b6; color: #9d174d; font-weight: 700; } /* 여성(분홍색) */
+    .week-chip.done-m { background: #dbeafe; border-color: #93c5fd; color: #1e40af; font-weight: 700; }
+    .week-chip.done-f { background: #fce7f3; border-color: #f472b6; color: #9d174d; font-weight: 700; }
     .week-chip.partial { background: #fef9c3; border-color: #fde047; color: #854d0e; font-weight: 700; }
     .preview-box { margin: 14px 0; padding: 14px; border-radius: 10px; background: #f0f6ff; border: 1px solid #cfe0ff; font-size: 14px; line-height: 1.65; }
     .preview-title { font-weight: 700; color: #1e40af; margin-bottom: 6px; }
@@ -140,7 +140,7 @@
 
     let SCHEDULE_R1 = [];
     let POLL_TIMER = null;
-    let DONE_META = JSON.parse(localStorage.getItem(DONE_STORAGE_KEY) || "{}"); // { dayNum: "M" 또는 "F" }
+    let DONE_META = JSON.parse(localStorage.getItem(DONE_STORAGE_KEY) || "{}");
 
     function getPin() {
       return localStorage.getItem(PIN_KEY) || "";
@@ -158,7 +158,6 @@
       localStorage.setItem(PIN_KEY, pin);
       document.getElementById("pin-box").style.display = "none";
       await fetchGeneratedArtifacts();
-      pollLatestRun();
     }
 
     (async function init() {
@@ -180,7 +179,6 @@
 
       if (getPin()) {
         await fetchGeneratedArtifacts();
-        pollLatestRun();
       }
 
       const params = new URLSearchParams(location.search);
@@ -202,7 +200,7 @@
             });
             if (res.ok) {
               showProgressUI(true, 3 * 60);
-              POLL_TIMER = setTimeout(pollLatestRun, 4000);
+              pollRunningStatus();
             } else {
               statusEl.innerHTML = `❌ 요청 실패 (${res.status})`;
             }
@@ -285,11 +283,13 @@
       DONE_META = {};
       saveDoneMeta();
       renderAllStatusViews();
+      document.getElementById("tts-status").innerHTML = `대기 중 — 주차를 선택하면 바로 생성을 시작할 수 있습니다.<div id="p-container" class="progress-bar-container"><div id="p-fill" class="progress-bar-fill"></div></div>`;
     }
 
     async function refreshArtifacts() {
       if (!getPin()) { togglePinBox(); return alert("비밀번호를 먼저 입력해 주세요."); }
       await fetchGeneratedArtifacts();
+      alert("🔄 생성 현황을 최신 상태로 새로고침했습니다.");
     }
 
     async function fetchGeneratedArtifacts() {
@@ -306,12 +306,11 @@
 
         for (const asset of assets) {
           const name = asset.name || "";
-          // 예: bible-audio-day1-4.zip 또는 bible-audio-day1-4_M.zip 형태 파싱
           const m = name.match(/^bible-audio-day(\d+)-(\d+)(?:_([MF]))?\.zip$/);
           if (m) {
             const s = parseInt(m[1], 10);
             const e = parseInt(m[2], 10);
-            const gender = m[3] || "M"; // 표시가 없으면 기본 M으로 간주
+            const gender = m[3] || "M";
             for (let d = s; d <= e; d++) {
               DONE_META[d] = gender;
             }
@@ -341,7 +340,7 @@
       if (noneCount === 4) return "none";
       if (mCount > 0 && fCount === 0) return "M";
       if (fCount > 0 && mCount === 0) return "F";
-      return "partial"; // 섞여 있거나 일부만 된 경우
+      return "partial";
     }
 
     function renderProgressGrid() {
@@ -482,7 +481,7 @@
       showProgressUI(true, dayCount * 4.5 * 60);
       statusEl.innerHTML = `✅ 백그라운드 생성 시작됨! (창을 닫으셔도 됩니다)<br>🔄 <b>생성 진행 중...</b> (경과 시간: <b id="elapsed-time">0초</b>)<div id="p-container" class="progress-bar-container" style="display:block;"><div id="p-fill" class="progress-bar-fill" style="width:2%;"></div></div>`;
       
-      POLL_TIMER = setTimeout(pollLatestRun, 4000);
+      POLL_TIMER = setTimeout(pollRunningStatus, 4000);
     }
 
     async function cancelTtsWorkflow() {
@@ -506,7 +505,7 @@
         : `❌ 중단 요청 실패 (${cancelRes.status})`;
     }
 
-    async function pollLatestRun() {
+    async function pollRunningStatus() {
       const statusEl = document.getElementById("tts-status");
       try {
         const res = await apiFetch("/runs");
@@ -523,7 +522,7 @@
           else {
             statusEl.innerHTML = `🔄 <b>생성 진행 중...</b> (경과 시간: <b>${elapsed}</b>)<div id="p-container" class="progress-bar-container" style="display:block;"><div id="p-fill" class="progress-bar-fill" style="width:40%;"></div></div>`;
           }
-          POLL_TIMER = setTimeout(pollLatestRun, 10000);
+          POLL_TIMER = setTimeout(pollRunningStatus, 10000);
         } else if (run.conclusion === "success") {
           completeProgressUI();
           const duration = formatDuration(startTime, run.updated_at);
