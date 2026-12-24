@@ -53,7 +53,7 @@ jobs:
       - name: Generate MP3 & ZIP
         run: |
           python scripts/generate_audio.py \
-            --bible bible.json \
+            --bible nkrv.json \
             --schedule schedule_2027.json \
             --start-day "${{ inputs.start_day }}" \
             --end-day "${{ inputs.end_day }}" \
