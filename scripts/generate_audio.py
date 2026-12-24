@@ -265,7 +265,7 @@ def parse_custom_ref(custom_ref: str, chapter_map: dict) -> list[dict]:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--bible", default="bible.json")
+    parser.add_argument("--bible", default="nkrv.json")
     parser.add_argument("--schedule", default="schedule_2027.json")
     parser.add_argument("--start-day", type=int, default=1)
     parser.add_argument("--end-day", type=int, default=4)
