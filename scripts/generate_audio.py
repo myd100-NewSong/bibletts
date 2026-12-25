@@ -242,28 +242,37 @@ def chapters_to_mp3(tts, style, ch_list, out_mp3_path: Path, speed: float, total
         part.replace(out_mp3_path)
 
 
+def _normalize_book_name(name: str) -> str:
+    cleaned = BOOK_FIX.get(name.strip(), name.strip())
+    bi = _resolve_book(cleaned)
+    if bi is not None:
+        return BASE_BIBLE_BOOKS[bi][0]
+    return cleaned
+
+
 def parse_custom_ref(custom_ref: str, chapter_map: dict) -> list[dict]:
-    # 1) "출애굽기 30장" 형태인 경우
-    m_ch = re.match(r"^(.+?)\s+(\d+)\s*장?$", custom_ref.strip())
-    if m_ch and ":" not in custom_ref:
-        book = BOOK_FIX.get(m_ch.group(1), m_ch.group(1))
+    s = re.sub(r"\s+", " ", custom_ref.strip())
+
+    # 1) "출애굽기 30장", "시편68편" 형태
+    m_ch = re.match(r"^(.+?)\s*(\d+)\s*[장편]?$", s)
+    if m_ch and ":" not in s:
+        book = _normalize_book_name(m_ch.group(1))
         ch = int(m_ch.group(2))
         return [chapter_map[(book, ch)]]
 
-    # 2) "출애굽기 30:1-38" 형태인 경우
-    m_v = re.match(r"^(.+?)\s+(\d+):(\d+)(?:-(\d+))?$", custom_ref.strip())
+    # 2) "출애굽기 30:1-38", "시편68:28" 형태 (공백 선택적)
+    m_v = re.match(r"^(.+?)\s*(\d+):(\d+)(?:\s*-\s*(\d+))?$", s)
     if m_v:
-        book = BOOK_FIX.get(m_v.group(1), m_v.group(1))
+        book = _normalize_book_name(m_v.group(1))
         ch = int(m_v.group(2))
         v1 = int(m_v.group(3))
         v2 = int(m_v.group(4) or v1)
         ch_item = chapter_map[(book, ch)]
-        picked_verses = ch_item["verses"][v1 - 1:v2]
+        picked_verses = ch_item["verses"][max(0, v1 - 1):v2]
         return [{"book": book, "ch": ch, "verses": picked_verses}]
 
-    chs = parse_range(custom_ref)
+    chs = parse_range(s)
     return [chapter_map[(b, c)] for b, c in chs]
-
 
 def main():
     parser = argparse.ArgumentParser()
