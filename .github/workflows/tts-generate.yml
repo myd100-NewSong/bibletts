@@ -64,7 +64,7 @@ jobs:
             --out-dir dist_audio
 
       - name: Upload to GitHub Releases
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v2
         with:
           tag_name: audio-release
           name: "성경 음원 임시 보관함"
