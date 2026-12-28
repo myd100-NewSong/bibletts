@@ -35,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     permissions:
-      contents: write # Releases 업로드를 위해 필수
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -52,8 +52,12 @@ jobs:
 
       - name: Generate MP3 & ZIP
         run: |
+          BIBLE_FILE="bible.json"
+          if [ ! -f "$BIBLE_FILE" ] && [ -f "nkrv.json" ]; then
+            BIBLE_FILE="nkrv.json"
+          fi
           python scripts/generate_audio.py \
-            --bible nkrv.json \
+            --bible "$BIBLE_FILE" \
             --schedule schedule_2027.json \
             --start-day "${{ inputs.start_day }}" \
             --end-day "${{ inputs.end_day }}" \
@@ -64,15 +68,19 @@ jobs:
             --out-dir dist_audio
 
       - name: Upload to GitHub Releases
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: audio-release
-          name: "성경 음원 임시 보관함"
-          body: "웹앱에서 생성된 최신 성경 음원 ZIP 파일입니다."
-          files: dist_audio/*.zip
-          prerelease: true
-          overwrite_files: true
-          # 기존 파일 중복 방지를 위해 태그 덮어쓰기 옵션
-          generate_release_notes: false
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CUSTOM_REF: ${{ inputs.custom_ref }}
+        run: |
+          if [ -n "$CUSTOM_REF" ]; then
+            for f in dist_audio/*.zip; do
+              mv "$f" "dist_audio/bible_audio_custom_${{ github.run_number }}.zip"
+              break
+            done
+          fi
+          gh release view audio-release >/dev/null 2>&1 || \
+            gh release create audio-release \
+              --title "성경 음원 임시 보관함" \
+              --notes "웹앱에서 생성된 최신 성경 음원 ZIP 파일입니다." \
+              --prerelease
+          gh release upload audio-release dist_audio/*.zip --clobber
