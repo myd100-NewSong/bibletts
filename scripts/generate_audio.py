@@ -14,13 +14,29 @@ from supertonic import TTS
 FFMPEG_EXE = imageio_ffmpeg.get_ffmpeg_exe()
 
 BOOK_FIX = {"요한1서": "요한일서", "요한2서": "요한이서", "요한3서": "요한삼서"}
-PRONUNCIATION_FIXES = [
-    ("것임", "거심"),
-    ("회막 안 증거궤", "회막 안, 증거궤"),
-    ("있을지어다 아멘", "있을지어다, 아멘"),
-    ("숫양", "순냥"),
-]
-BASE_BIBLE_BOOKS = [
+def _build_pronunciation_fixes():
+    base = [
+        ("것임", "거심"),
+        ("회막 안 증거궤", "회막 안, 증거궤"),
+        ("있을지어다 아멘", "있을지어다, 아멘"),
+        ("숫양", "순냥"),
+    ]
+    for p in (Path("pronunciation_fixes.json"), Path(__file__).resolve().parent.parent / "pronunciation_fixes.json"):
+        if p.exists():
+            try:
+                with open(p, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                if isinstance(data, dict):
+                    extra = [(str(k), str(v)) for k, v in data.items() if k and v and k != v]
+                    print(f"✅ {p} 로딩 완료 ({len(extra)}개 발음 교정 규칙)")
+                    merged = dict(base)
+                    merged.update(dict(extra))
+                    return sorted(merged.items(), key=lambda x: len(x[0]), reverse=True)
+            except Exception as e:
+                print(f"⚠️ {p} 로딩 실패: {e}")
+    return sorted(base, key=lambda x: len(x[0]), reverse=True)
+
+PRONUNCIATION_FIXES = _build_pronunciation_fixes()BASE_BIBLE_BOOKS = [
     ("창세기", [31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,38,18,34,24,20,67,34,35,46,22,35,43,55,32,20,31,29,43,36,30,23,23,57,38,34,34,28,34,31,22,33,26]),
     ("출애굽기", [22,25,22,31,23,30,25,32,35,29,10,51,22,31,27,36,16,27,25,26,36,31,33,18,40,37,21,43,46,38,18,35,23,35,35,38,29,31,43,38]),
     ("레위기", [17,16,17,35,19,30,38,36,24,20,47,8,59,57,33,34,16,30,37,27,24,33,44,23,55,46,34]),
