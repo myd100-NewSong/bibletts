@@ -24,13 +24,6 @@
     button.secondary { background: #e5e7eb; color: #222; }
     button.danger { background: #ef4444; color: #fff; }
     button:hover { opacity: 0.92; }
-    .progress-wrap { margin: 14px 0; padding: 14px; border-radius: 10px; background: #f9fafb; border: 1px solid #e5e7eb; }
-    .progress-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 14px; font-weight: 700; gap: 8px; flex-wrap: wrap; }
-    .week-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; max-height: 180px; overflow-y: auto; }
-    .week-chip { padding: 6px 4px; font-size: 12px; border-radius: 6px; border: 1px solid #d1d5db; background: #fff; color: #374151; text-align: center; cursor: pointer; }
-    .week-chip.done-m { background: #dbeafe; border-color: #93c5fd; color: #1e40af; font-weight: 700; }
-    .week-chip.done-f { background: #fce7f3; border-color: #f472b6; color: #9d174d; font-weight: 700; }
-    .week-chip.partial { background: #fef9c3; border-color: #fde047; color: #854d0e; font-weight: 700; }
 
     .schedule-panel { margin: 14px 0; border: 1px solid #dbeafe; border-radius: 12px; background: #f8fbff; overflow: hidden; }
     .schedule-toolbar { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 12px; background: #eff6ff; border-bottom: 1px solid #dbeafe; align-items: center; }
@@ -73,17 +66,6 @@
       <span style="font-size:13.5px;font-weight:700;">🔑 접속 비밀번호(4자리):</span>
       <input id="app-pin" type="password" inputmode="numeric" maxlength="10" placeholder="비밀번호 입력" style="width:140px;background:#fff;" />
       <button type="button" onclick="savePin()">확인</button>
-    </div>
-
-    <div class="progress-wrap">
-      <div class="progress-head">
-        <span id="progress-summary">📊 생성 현황 확인 중...</span>
-        <div>
-          <button class="secondary" style="padding:4px 10px;font-size:12px;" onclick="refreshArtifacts()">🔄 새로고침</button>
-          <button class="secondary" style="padding:4px 10px;font-size:12px;" onclick="clearDoneHistory()">초기화</button>
-        </div>
-      </div>
-      <div id="week-grid" class="week-grid"></div>
     </div>
 
     <div class="row">
@@ -188,12 +170,14 @@
     const PIN_KEY = "make_audio_bible_pin";
     const DONE_STORAGE_KEY = "gh_make_audio_bible_done_days_meta_v4";
     const FIXES_STORAGE_KEY = "bibletts_pronunciation_fixes_v1";
+    const DELETED_STORAGE_KEY = "bibletts_pronunciation_deleted_v1";
     const GH_RELEASE_URL = "https://github.com/myd100-NewSong/bibletts/releases/tag/audio-release";
 
     let SCHEDULE = [];
     let POLL_TIMER = null;
     let DONE_META = JSON.parse(localStorage.getItem(DONE_STORAGE_KEY) || "{}");
     let PRONUNCIATION_FIXES = JSON.parse(localStorage.getItem(FIXES_STORAGE_KEY) || "{}");
+    let DELETED_FIXES = JSON.parse(localStorage.getItem(DELETED_STORAGE_KEY) || "{}");
 
     function getPin() {
       return localStorage.getItem(PIN_KEY) || "";
@@ -230,7 +214,6 @@
       await loadRemoteFixesIfAvailable();
       renderFixesList();
       renderWeekOptions();
-      renderProgressGrid();
       renderScheduleList();
       renderRangePreview();
 
@@ -245,7 +228,11 @@
         if (!res.ok) return;
         const remote = await res.json();
         if (remote && typeof remote === "object") {
-          PRONUNCIATION_FIXES = { ...remote, ...PRONUNCIATION_FIXES };
+          const merged = { ...remote, ...PRONUNCIATION_FIXES };
+          for (const k of Object.keys(DELETED_FIXES)) {
+            delete merged[k];
+          }
+          PRONUNCIATION_FIXES = merged;
           localStorage.setItem(FIXES_STORAGE_KEY, JSON.stringify(PRONUNCIATION_FIXES));
         }
       } catch (_) {}
@@ -263,16 +250,21 @@
         el.innerHTML = `<div style="font-size:12.5px;color:#6b21a8;">등록된 교정 규칙이 없습니다.</div>`;
         return;
       }
-      el.innerHTML = entries.map(([wrong, right]) => `
+      el.innerHTML = entries.map(([wrong, right], idx) => `
         <div class="fix-item">
           <span><b>${escapeHtml(wrong)}</b> ➔ ${escapeHtml(right)}</span>
-          <button type="button" class="secondary" onclick="removeFix(${JSON.stringify(wrong)})">삭제</button>
+          <button type="button" class="secondary" onclick="removeFixByIndex(${idx})">삭제</button>
         </div>
       `).join("");
     }
 
-    function removeFix(wrong) {
+    function removeFixByIndex(idx) {
+      const keys = Object.keys(PRONUNCIATION_FIXES);
+      const wrong = keys[idx];
+      if (!wrong) return;
       delete PRONUNCIATION_FIXES[wrong];
+      DELETED_FIXES[wrong] = true;
+      localStorage.setItem(DELETED_STORAGE_KEY, JSON.stringify(DELETED_FIXES));
       saveFixesLocal();
     }
 
@@ -367,7 +359,6 @@
 
     function onRoundChange() {
       renderWeekOptions();
-      renderProgressGrid();
       const roundVal = document.getElementById("tts-round").value;
       const baseList = roundVal === "all" ? SCHEDULE : SCHEDULE.filter(r => r.round === parseInt(roundVal, 10));
       if (baseList.length) {
@@ -424,39 +415,6 @@
       }
     }
 
-    function renderProgressGrid() {
-      const grid = document.getElementById("week-grid");
-      const summary = document.getElementById("progress-summary");
-      const roundVal = document.getElementById("tts-round").value;
-      const list = roundVal === "all" ? SCHEDULE : SCHEDULE.filter(r => r.round === parseInt(roundVal, 10));
-      const maxDay = list.length ? list[list.length - 1].day : 312;
-      const minDay = list.length ? list[0].day : 1;
-
-      grid.innerHTML = "";
-      const totalDays = SCHEDULE.length || 312;
-      const totalDone = Object.keys(DONE_META).length;
-
-      let idx = 1;
-      for (let s = minDay; s <= maxDay; s += 6) {
-        const e = Math.min(maxDay, s + 5);
-        const gender = getRangeGender(s, e);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "week-chip" + (gender === "M" ? " done-m" : gender === "F" ? " done-f" : gender === "partial" ? " partial" : "");
-        btn.textContent = `${idx}구간(${s}-${e})`;
-        btn.onclick = () => {
-          document.getElementById("tts-start").value = s;
-          document.getElementById("tts-end").value = e;
-          document.getElementById("tts-week").value = `${s}-${e}`;
-          renderScheduleList();
-          renderRangePreview();
-        };
-        grid.appendChild(btn);
-        idx++;
-      }
-      summary.textContent = `📊 생성 현황: 총 ${totalDone} / ${totalDays}일 완료 (${Math.round((totalDone / totalDays) * 100)}%)`;
-    }
-
     function renderRangePreview() {
       const box = document.getElementById("tts-preview");
       const s = parseInt(document.getElementById("tts-start").value, 10);
@@ -496,16 +454,6 @@
       localStorage.setItem(DONE_STORAGE_KEY, JSON.stringify(DONE_META));
     }
 
-    function clearDoneHistory() {
-      if (!confirm("브라우저에 저장된 생성 완료 기록을 초기화할까요?")) return;
-      DONE_META = {};
-      saveDoneMeta();
-      renderWeekOptions();
-      renderProgressGrid();
-      renderScheduleList();
-      renderRangePreview();
-    }
-
     function apiFetch(path, options = {}) {
       return fetch(`${WORKER_URL}${path}`, {
         ...options,
@@ -515,12 +463,6 @@
           ...(options.headers || {}),
         },
       });
-    }
-
-    async function refreshArtifacts() {
-      if (!getPin()) { togglePinBox(); return alert("비밀번호를 먼저 입력해 주세요."); }
-      await fetchGeneratedArtifacts();
-      alert("🔄 생성 현황을 최신 상태로 새로고침했습니다.");
     }
 
     async function fetchGeneratedArtifacts() {
@@ -547,7 +489,6 @@
         }
         saveDoneMeta();
         renderWeekOptions();
-        renderProgressGrid();
         renderScheduleList();
         renderRangePreview();
       } catch (e) {
@@ -666,11 +607,11 @@
       if (!wrong || !right) return alert("고칠 원래 문구와 바꿔서 읽을 문구를 모두 입력해 주세요.");
       if (!confirm(`[${wrong}] ➔ [${right}] 로 교정 규칙을 추가할까요?`)) return;
 
-      // 1. 먼저 브라우저 로컬 목록에 저장
+      delete DELETED_FIXES[wrong];
+      localStorage.setItem(DELETED_STORAGE_KEY, JSON.stringify(DELETED_FIXES));
       PRONUNCIATION_FIXES[wrong] = right;
       saveFixesLocal();
 
-      // 2. Worker 반영 시도 (403이면 JSON 다운로드 fallback)
       try {
         const res = await apiFetch("/fix-pronunciation", {
           method: "POST",
