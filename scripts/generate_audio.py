@@ -2,6 +2,7 @@
 import argparse
 import json
 import re
+import shutil
 import subprocess
 import tempfile
 import time
@@ -40,6 +41,24 @@ def _build_pronunciation_fixes():
 
 
 PRONUNCIATION_FIXES = _build_pronunciation_fixes()
+
+# 직접 들어 보고 고른 음원으로 대체할 절: (책, 장, 문장에 포함된 문구, 파일 이름)
+AUDIO_OVERRIDES = [
+    ("마가복음", 2, "그의 집에", "mark_2_15"),
+]
+OVERRIDE_DIR = Path(__file__).resolve().parent.parent / "audio_overrides"
+VOICE_NAME = "M2"  # main()에서 선택한 목소리로 바뀜
+
+
+def find_override(ch_item: dict, text: str):
+    for book, ch, phrase, stem in AUDIO_OVERRIDES:
+        if ch_item["book"] == book and int(ch_item["ch"]) == ch and phrase in text and "세 리" in text:
+            path = OVERRIDE_DIR / f"{stem}_{VOICE_NAME}.wav"
+            if path.exists():
+                print(f"🔁 고정 음원 사용: {path.name}")
+                return path
+            print(f"⚠️ 고정 음원 없음, 새로 생성: {path.name}")
+    return None
 
 BASE_BIBLE_BOOKS = [
     ("창세기", [31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,38,18,34,24,20,67,34,35,46,22,35,43,55,32,20,31,29,43,36,30,23,23,57,38,34,34,28,34,31,22,33,26]),
@@ -232,12 +251,16 @@ def chapters_to_mp3(tts, style, ch_list, out_mp3_path: Path, speed: float, total
 
         wav_files, silence_wav, prev_ch_idx = [], None, None
         for i, (ch_idx, text) in enumerate(all_tasks):
-            wav_arr, _ = tts.synthesize(
-                text, voice_style=style, total_steps=total_steps,
-                speed=speed, silence_duration=0.35, lang="ko",
-            )
             c_wav = tmp_dir / f"c_{i:04d}.wav"
-            tts.save_audio(wav_arr, str(c_wav))
+            override = find_override(ch_list[ch_idx], text)
+            if override:
+                shutil.copyfile(override, c_wav)
+            else:
+                wav_arr, _ = tts.synthesize(
+                    text, voice_style=style, total_steps=total_steps,
+                    speed=speed, silence_duration=0.35, lang="ko",
+                )
+                tts.save_audio(wav_arr, str(c_wav))
 
             if silence_wav is None:
                 silence_wav = tmp_dir / "silence.wav"
@@ -309,6 +332,9 @@ def main():
     parser.add_argument("--steps", type=int, default=6)
     parser.add_argument("--out-dir", default="dist_audio")
     args = parser.parse_args()
+
+    global VOICE_NAME
+    VOICE_NAME = args.voice
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
